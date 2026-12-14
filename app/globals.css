@@ -28,7 +28,7 @@
   --step-display: clamp(5rem, 1.6rem + 12.5vw, 13.5rem);
 
   --margin: clamp(1.25rem, 0.8rem + 1.6vw, 2.5rem);
-  --rail: clamp(0rem, -6rem + 9vw, 5.5rem);
+  --rail: 5.5rem;
   --gap-section: clamp(7.5rem, 5rem + 8vw, 13rem);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -283,8 +283,9 @@ textarea {
   flex-direction: column;
   align-items: center;
   gap: 0.15rem;
+  width: calc(100% - 0.75rem);
   margin-top: 1rem;
-  padding: 0.55rem 0.35rem;
+  padding: 0.55rem 0.25rem;
   background: var(--ink);
   color: var(--field-ink);
   text-align: center;
@@ -359,7 +360,6 @@ textarea {
 .hero-film {
   grid-column: 7 / span 6;
   position: relative;
-  margin-right: calc(-1 * var(--rail));
   overflow: hidden;
   background: var(--field);
 }
