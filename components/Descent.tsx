@@ -11,11 +11,12 @@ import { useEffect, useRef, useState } from "react";
  */
 export default function Descent({ top, valley }: { top: number; valley: number }) {
   const rail = useRef<HTMLDivElement>(null);
-  const [state, setState] = useState({ p: 0, stop: "Top station" });
+  const [state, setState] = useState({ p: 0, stop: "Top station", tone: "snow" });
 
   useEffect(() => {
     let frame = 0;
     const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-station]"));
+    const panels = Array.from(document.querySelectorAll<HTMLElement>("[data-section]"));
     const read = () => {
       frame = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -25,7 +26,14 @@ export default function Descent({ top, valley }: { top: number; valley: number }
       for (const s of sections) {
         if (s.getBoundingClientRect().top <= mid) stop = s.dataset.station ?? stop;
       }
-      setState((prev) => (prev.p === p && prev.stop === stop ? prev : { p, stop }));
+      // the readout sits near the foot of the screen: match it to the colour of the field behind it
+      const foot = window.innerHeight - 48;
+      const behind = panels.find((s) => {
+        const r = s.getBoundingClientRect();
+        return r.top <= foot && r.bottom >= foot;
+      });
+      const tone = behind?.dataset.tone ?? "snow";
+      setState((prev) => (prev.p === p && prev.stop === stop && prev.tone === tone ? prev : { p, stop, tone }));
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(read);
@@ -43,7 +51,7 @@ export default function Descent({ top, valley }: { top: number; valley: number }
   const metres = Math.round(top - state.p * (top - valley));
 
   return (
-    <div ref={rail} className="descent" aria-hidden="true" style={{ "--p": state.p } as React.CSSProperties}>
+    <div ref={rail} className="descent" data-tone={state.tone} aria-hidden="true" style={{ "--p": state.p } as React.CSSProperties}>
       <div className="descent-cable">
         <span className="descent-cabin" />
       </div>

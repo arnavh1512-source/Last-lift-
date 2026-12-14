@@ -89,7 +89,7 @@ export default function Page() {
         </section>
 
         {/* Listen: the sleeve with the disc sliding out, and the places to hear it set large. */}
-        <section id="listen" className="listen-section" data-section data-station="Above the treeline" aria-labelledby="listen-title">
+        <section id="listen" className="listen-section" data-section data-tone="field" data-station="Above the treeline" aria-labelledby="listen-title">
           <div className="sleeve">
             <div className="disc" aria-hidden="true">
               <DiscRing text={`${r.title}, by ${r.artist}. Out ${r.releaseDateLabel}. `} />
@@ -135,7 +135,7 @@ export default function Page() {
           </dl>
         </section>
 
-        <section id="watch" className="watch" data-section data-station="Halfway" aria-labelledby="watch-title">
+        <section id="watch" className="watch" data-section data-tone="field" data-station="Halfway" aria-labelledby="watch-title">
           <Trailer src={r.trailer.src} poster="/media/still-valley.jpg" youtubeId={r.trailer.youtubeId} title={r.title} ambient={false}>
             <h2 id="watch-title" data-reveal>
               Watch the film
@@ -155,7 +155,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section id="launch-kit" className="kit" data-section data-station="Above the valley lights" aria-labelledby="kit-title">
+        <section id="launch-kit" className="kit" data-section data-tone="field" data-station="Above the valley lights" aria-labelledby="kit-title">
           <figure className="kit-still" aria-hidden="true">
             <img className="parallax-img" src="/media/still-snowline.jpg" alt="" width={1600} height={900} loading="lazy" />
           </figure>
@@ -192,7 +192,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section id="premiere" className="cta" data-section data-station="Valley station" aria-labelledby="cta-title">
+        <section id="premiere" className="cta" data-section data-tone="accent" data-station="Valley station" aria-labelledby="cta-title">
           <h2 id="cta-title" className="cta-title" data-reveal>
             {r.cta.heading}
           </h2>
@@ -210,7 +210,7 @@ export default function Page() {
         </section>
       </main>
 
-      <footer className="footer" data-section>
+      <footer className="footer" data-section data-tone="field">
         <div className="footer-top">
           <div className="footer-message" data-reveal>
             <h2>{r.footer.signoff}</h2>

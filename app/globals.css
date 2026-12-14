@@ -254,7 +254,7 @@ textarea {
   flex: 1;
   width: 2px;
   background: var(--ink);
-  opacity: 0.85;
+  transition: background-color 0.3s var(--ease);
 }
 
 .descent-cabin {
@@ -302,6 +302,25 @@ textarea {
   font-size: 0.75rem;
   line-height: 1.2;
   color: var(--field-soft);
+}
+
+/* over a navy field the cable and readout turn to snow; over the orange premiere the cabin turns navy */
+.descent[data-tone="field"] .descent-cable {
+  background: var(--field-soft);
+}
+
+.descent[data-tone="field"] .descent-readout {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.descent[data-tone="field"] .descent-stop {
+  color: var(--muted);
+}
+
+.descent[data-tone="accent"] .descent-cabin,
+.descent[data-tone="accent"] .descent-cabin::before {
+  background: var(--ink);
 }
 
 /* ---------- hero: the title on the snow, the ride framed beside it ---------- */
