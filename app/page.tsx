@@ -10,6 +10,18 @@ import CountUp from "@/components/react-bits/CountUp";
 import Noise from "@/components/react-bits/Noise";
 import DiscRing from "@/components/DiscRing";
 import VelocityBand from "@/components/VelocityBand";
+import { siteUrl } from "@/lib/site";
+
+// Structured data for search engines: the (sample) artist behind this release.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "MusicGroup",
+  name: r.artist,
+  url: siteUrl,
+  logo: `${siteUrl}${r.cover.src}`,
+  image: `${siteUrl}${r.cover.src}`,
+  description: r.summary,
+};
 
 export default function Page() {
   const base = {
@@ -21,6 +33,10 @@ export default function Page() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <a className="skip" href="#main">
         Skip to the release
       </a>

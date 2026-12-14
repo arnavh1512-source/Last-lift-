@@ -1,19 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import { EB_Garamond } from "next/font/google";
 import { release } from "@/content/release";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const garamond = EB_Garamond({ subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"], variable: "--font-garamond", display: "swap" });
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: `${release.title} by ${release.artist}: the single and the short film`,
   description: release.summary,
+  alternates: { canonical: "/" },
   openGraph: {
+    url: "/",
     title: `${release.artist} - ${release.title}`,
     description: release.summary,
     images: [{ url: release.cover.src, width: 1600, height: 1600, alt: release.cover.alt }],
