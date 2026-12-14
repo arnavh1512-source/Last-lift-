@@ -1,0 +1,26 @@
+{
+  "name": "last-lift-release",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A release page for a song and its short film, with a Launch kit that writes YouTube titles, a description and hashtags.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "art": "python3 scripts/make_art.py && node scripts/make_audio.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.15.1",
+    "motion": "^15.0.2",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}
