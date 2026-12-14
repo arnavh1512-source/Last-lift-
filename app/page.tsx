@@ -37,37 +37,61 @@ export default function Page() {
       </header>
 
       <main id="main">
-        {/* The first screen is the record itself: the sleeve, the disc, and the back-of-sleeve text. */}
+        {/* The first screen is the film itself: the ride down, full bleed, with the title set over it. */}
         <section className="hero" data-section aria-labelledby="release-title">
+          <video
+            className="hero-video"
+            src={r.trailer.src}
+            poster={r.trailer.poster}
+            muted
+            loop
+            playsInline
+            autoPlay
+            preload="metadata"
+            aria-hidden="true"
+          />
+          <div className="hero-shade" aria-hidden="true" />
+          <div className="hero-center">
+            <p className="hero-artist" data-reveal>
+              {r.artist}
+            </p>
+            <h1 id="release-title" className="hero-title">
+              <SplitText text={r.title} tag="span" splitType="chars" effect="rise" mask trigger="load" delay={45} duration={1.1} textAlign="center" />
+            </h1>
+            <p className="hero-sub" data-reveal>
+              A single and a short film, out <time dateTime={r.releaseDate}>{r.releaseDateLabel}</time>
+            </p>
+            <p className="hero-summary" data-reveal>
+              {r.summary}
+            </p>
+            <div className="hero-player" data-reveal>
+              <Player src={r.audio.src} title={r.title} artist={r.artist} label={r.audio.label} seconds={r.audio.seconds} />
+            </div>
+          </div>
+        </section>
+
+        {/* Listen: the sleeve with the disc sliding out, and the places to hear it set large. */}
+        <section id="listen" className="listen-section" data-section aria-labelledby="listen-title">
           <div className="sleeve">
             <div className="disc" aria-hidden="true">
               <DiscRing text={`${r.title}, by ${r.artist}. Out ${r.releaseDateLabel}. `} />
               <span className="disc-label" />
             </div>
             <div className="sleeve-cover">
-              <img src={r.cover.src} alt={r.cover.alt} width={r.cover.width} height={r.cover.height} fetchPriority="high" />
+              <img src={r.cover.src} alt={r.cover.alt} width={r.cover.width} height={r.cover.height} loading="lazy" />
             </div>
           </div>
-          <div className="hero-copy">
-            <p className="hero-artist" data-reveal>
-              {r.artist}
-            </p>
-            <h1 id="release-title" className="hero-title">
-              <SplitText text={r.title} tag="span" splitType="chars" effect="rise" mask trigger="load" delay={45} duration={1.1} textAlign="left" />
-            </h1>
-            <p className="hero-summary" data-reveal>
-              {r.summary}
-            </p>
-            <div data-reveal>
-              <Player src={r.audio.src} title={r.title} artist={r.artist} label={r.audio.label} seconds={r.audio.seconds} />
-            </div>
-            <p className="hero-date" data-reveal>
-              Out <time dateTime={r.releaseDate}>{r.releaseDateLabel}</time>
-            </p>
-            <ul id="listen" className="listen" aria-label="Listen on" data-reveal>
+          <div className="listen-stack">
+            <h2 id="listen-title" className="listen-title" data-reveal>
+              Listen to {r.title}
+            </h2>
+            <ul className="platforms" aria-label="Listen on">
               {r.listen.map((l) => (
-                <li key={l.name}>
-                  <a href={l.url}>{l.name}</a>
+                <li key={l.name} data-reveal>
+                  <a href={l.url}>
+                    <span className="platform-name">{l.name}</span>
+                    <span className="platform-note">From {r.releaseDateLabel.split(" ").slice(1, 3).join(" ")}</span>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -96,7 +120,7 @@ export default function Page() {
         <VelocityBand lines={[`${r.title}  ${r.artist}`, `Out ${r.releaseDateLabel}`]} />
 
         <section id="watch" className="watch" data-section aria-labelledby="watch-title">
-          <Trailer src={r.trailer.src} poster={r.trailer.poster} youtubeId={r.trailer.youtubeId} title={r.title}>
+          <Trailer src={r.trailer.src} poster="/media/still-valley.jpg" youtubeId={r.trailer.youtubeId} title={r.title} ambient={false}>
             <h2 id="watch-title" data-reveal>
               Watch the film
             </h2>
@@ -116,17 +140,19 @@ export default function Page() {
         </section>
 
         <section id="launch-kit" className="kit" data-section aria-labelledby="kit-title">
-          <img className="kit-photo" src="/media/still-snowline.jpg" alt="" width={1600} height={900} loading="lazy" />
-          <div className="kit-copy">
-            <h2 id="kit-title" data-reveal>
-              Launch kit
-            </h2>
-            <p data-reveal>
-              For the team putting it out: describe the release, pick the upload and the tone, and get YouTube titles, a description and hashtags ready to paste.
-            </p>
-            <div data-reveal>
-              <LaunchKit base={base} defaultTopic="The last cable car down the mountain on the night the lifts close for winter, filmed from inside the cabin." />
+          <figure className="kit-still" aria-hidden="true">
+            <img className="parallax-img" src="/media/still-snowline.jpg" alt="" width={1600} height={900} loading="lazy" />
+          </figure>
+          <div className="kit-grid">
+            <div className="kit-intro">
+              <h2 id="kit-title" data-reveal>
+                Launch kit
+              </h2>
+              <p data-reveal>
+                For the team putting it out: describe the release, pick the upload and the tone, and get YouTube titles, a description and hashtags ready to paste.
+              </p>
             </div>
+            <LaunchKit base={base} defaultTopic="The last cable car down the mountain on the night the lifts close for winter, filmed from inside the cabin." />
           </div>
         </section>
 

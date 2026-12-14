@@ -119,55 +119,45 @@ export default function LaunchKit({ base, defaultTopic }: { base: Base; defaultT
         </p>
       </form>
 
-      <ul className="slips" key={round} aria-label="Launch copy">
-        {kit.titles.slice(0, 3).map((t, i) => (
-          <li key={`t${i}`} className="slip slip-title" style={{ "--h": `${30 + i * 4}svh` } as React.CSSProperties}>
-            <p className="slip-head">Title</p>
-            <p className="slip-dots" aria-hidden="true">
-              · · · · · · · · · · · ·
-            </p>
-            <p className="slip-body">
-              <DecryptedText text={t} animateOn="view" sequential revealDirection="start" speed={28} useOriginalCharsOnly encryptedClassName="slip-scramble" />
-            </p>
-            <p className="slip-meta">{t.length} characters. {fit(t)}</p>
-            <button type="button" className="slip-copy" onClick={() => copy(`t${i}`, t)} aria-label={`Copy title ${i + 1}`}>
-              <SwapText>{copied === `t${i}` ? "Copied" : "Copy"}</SwapText>
-            </button>
-          </li>
-        ))}
-        <li className="slip slip-desc" style={{ "--h": "44svh" } as React.CSSProperties}>
-          <p className="slip-head">Description</p>
-          <p className="slip-dots" aria-hidden="true">
-            · · · · · · · · · · · ·
-          </p>
-          <p className="slip-body slip-pre">{kit.description}</p>
-          <button type="button" className="slip-copy" onClick={() => copy("d", kit.description)} aria-label="Copy the description">
-            <SwapText>{copied === "d" ? "Copied" : "Copy"}</SwapText>
-          </button>
-        </li>
-        <li className="slip slip-tags" style={{ "--h": "28svh" } as React.CSSProperties}>
-          <p className="slip-head">Hashtags</p>
-          <p className="slip-dots" aria-hidden="true">
-            · · · · · · · · · · · ·
-          </p>
-          <p className="slip-body">{kit.hashtags.join(" ")}</p>
-          <p className="slip-meta">The first three show above the title</p>
-          <button type="button" className="slip-copy" onClick={() => copy("h", kit.hashtags.join(" "))} aria-label="Copy the hashtags">
-            <SwapText>{copied === "h" ? "Copied" : "Copy"}</SwapText>
-          </button>
-        </li>
-        <li className="slip slip-more" style={{ "--h": "36svh" } as React.CSSProperties}>
-          <p className="slip-head">More titles</p>
-          <p className="slip-dots" aria-hidden="true">
-            · · · · · · · · · · · ·
-          </p>
-          {kit.titles.slice(3).map((t, i) => (
-            <p key={i} className="slip-body">
-              {t}
-            </p>
+      <div className="kit-out" key={round}>
+        <h3 className="out-heading">Titles</h3>
+        <ul className="out-titles" aria-label="Title options">
+          {kit.titles.map((t, i) => (
+            <li key={`t${i}`} className="out-title" style={{ "--i": i } as React.CSSProperties}>
+              <p className="out-line">
+                <DecryptedText text={t} animateOn="view" sequential revealDirection="start" speed={24} useOriginalCharsOnly encryptedClassName="slip-scramble" />
+              </p>
+              <p className="out-meta">
+                <em>
+                  {t.length} characters. {fit(t)}
+                </em>
+                <button type="button" className="out-copy" onClick={() => copy(`t${i}`, t)} aria-label={`Copy title ${i + 1}`}>
+                  <SwapText>{copied === `t${i}` ? "Copied" : "Copy"}</SwapText>
+                </button>
+              </p>
+            </li>
           ))}
-        </li>
-      </ul>
+        </ul>
+        <div className="out-pair">
+          <div className="out-block">
+            <h3 className="out-heading">Description</h3>
+            <p className="out-pre">{kit.description}</p>
+            <button type="button" className="out-copy" onClick={() => copy("d", kit.description)} aria-label="Copy the description">
+              <SwapText>{copied === "d" ? "Copied" : "Copy the description"}</SwapText>
+            </button>
+          </div>
+          <div className="out-block">
+            <h3 className="out-heading">Hashtags</h3>
+            <p className="out-tags">{kit.hashtags.join(" ")}</p>
+            <p className="out-meta">
+              <em>The first three show above the title on YouTube.</em>
+            </p>
+            <button type="button" className="out-copy" onClick={() => copy("h", kit.hashtags.join(" "))} aria-label="Copy the hashtags">
+              <SwapText>{copied === "h" ? "Copied" : "Copy the hashtags"}</SwapText>
+            </button>
+          </div>
+        </div>
+      </div>
     </>
   );
 }

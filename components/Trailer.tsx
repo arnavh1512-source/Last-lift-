@@ -10,12 +10,14 @@ export default function Trailer({
   poster,
   youtubeId,
   title,
+  ambient = true,
   children,
 }: {
   src: string;
   poster: string;
   youtubeId: string;
   title: string;
+  ambient?: boolean;
   children: React.ReactNode;
 }) {
   const video = useRef<HTMLVideoElement>(null);
@@ -26,6 +28,7 @@ export default function Trailer({
     if (!youtubeId && video.current) {
       video.current.currentTime = 0;
       video.current.controls = true;
+      video.current.muted = false;
       video.current.play().catch(() => {});
     }
   };
@@ -37,12 +40,12 @@ export default function Trailer({
         className="watch-video"
         src={src}
         poster={poster}
-        muted
-        loop
+        muted={ambient || !open}
+        loop={ambient}
         playsInline
-        autoPlay
-        preload="metadata"
-        aria-label={`A loop from the film ${title}: the cable car travels down through falling snow`}
+        autoPlay={ambient}
+        preload={ambient ? "metadata" : "none"}
+        aria-label={ambient ? `A loop from the film ${title}: the cable car travels down through falling snow` : `The film ${title}`}
       />
       {open && youtubeId ? (
         <div className="watch-embed">

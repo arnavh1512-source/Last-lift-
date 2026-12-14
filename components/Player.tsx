@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import SwapText from "./SwapText";
+import Waveform from "./Waveform";
 
 function time(s: number) {
   if (!Number.isFinite(s)) return "0:00";
@@ -52,6 +53,7 @@ export default function Player({ src, title, artist, label, seconds }: { src: st
   return (
     <div className="player">
       <audio ref={audio} src={src} preload="metadata" />
+      <Waveform audio={audio} playing={playing} />
       <button type="button" className="player-button" onClick={toggle} aria-label={playing ? `Pause ${title}` : `Play ${title}`} aria-pressed={playing}>
         {/* Icon swap from transitions.dev: the two icons share one slot and cross-blur. */}
         <span className="t-icon-swap" data-state={playing ? "b" : "a"} aria-hidden="true">
