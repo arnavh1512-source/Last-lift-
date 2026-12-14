@@ -12,10 +12,10 @@ from PIL import Image, ImageFilter
 OUT = os.path.join(os.path.dirname(__file__), "..", "public", "media")
 os.makedirs(OUT, exist_ok=True)
 
-# Newsprint and brass, plus the cold blues of a mountain at dusk.
-PAPER = np.array([232, 232, 227], float)
-INK = np.array([24, 23, 21], float)
-BRASS = np.array([214, 196, 60], float)
+# Snow, midnight navy and signal orange: the colours of the release page.
+PAPER = np.array([243, 246, 249], float)
+INK = np.array([11, 26, 51], float)
+BRASS = np.array([255, 122, 46], float)
 
 
 def ridge(width, rng, base, amp, octaves=6, rough=0.47):
@@ -65,7 +65,7 @@ def paint_ridges(img, rng, layers):
     return img
 
 
-def cable(img, x0, y0, x1, y1, col=(30, 30, 30), thick=2):
+def cable(img, x0, y0, x1, y1, col=(14, 30, 56), thick=2):
     h, w, _ = img.shape
     n = int(abs(x1 - x0) * 2) + 2
     xs = np.linspace(x0, x1, n)
@@ -78,7 +78,7 @@ def cable(img, x0, y0, x1, y1, col=(30, 30, 30), thick=2):
     return xs, ys
 
 
-def cabin(img, cx, cy, size, lit=True, body=(28, 27, 25)):
+def cabin(img, cx, cy, size, lit=True, body=(240, 104, 34)):
     h, w, _ = img.shape
     s = size
     # hanger arm
@@ -92,13 +92,13 @@ def cabin(img, cx, cy, size, lit=True, body=(28, 27, 25)):
     if lit:
         for k in (-1, 0, 1):
             wx = cx + k * s * 0.36
-            img[int(cy - s * 0.2):int(cy + s * 0.12), int(wx - s * 0.13):int(wx + s * 0.13)] = BRASS
+            img[int(cy - s * 0.2):int(cy + s * 0.12), int(wx - s * 0.13):int(wx + s * 0.13)] = (255, 232, 200)
     return img
 
 
 def station(img, x, ground, s, lit=True):
     """The top station: a long low building with one lit window."""
-    body = (22, 22, 21)
+    body = (12, 26, 50)
     img[int(ground - s * 0.6):int(ground), int(x - s * 1.4):int(x + s * 1.4)] = body
     for i in range(int(s * 0.4)):
         y = int(ground - s * 0.6 - i)
@@ -125,7 +125,7 @@ def lights(img, rng, y0, y1, count):
         x = int(rng.normal(w * 0.5, w * 0.22)) % w
         y = int(rng.uniform(y0, y1) * h)
         s = int(rng.integers(1, 3))
-        img[y:y + s, x:x + s + 1] = BRASS * rng.uniform(0.7, 1.0)
+        img[y:y + s, x:x + s + 1] = np.array((255, 214, 170), float) * rng.uniform(0.7, 1.0)
     return img
 
 
@@ -151,12 +151,12 @@ def save(im, name, q=86):
 def cover():
     rng = np.random.default_rng(7)
     w = h = 1600
-    img = sky(w, h, (58, 66, 78), (196, 180, 140), glow=(226, 206, 120), glow_y=0.55, glow_strength=0.45)
+    img = sky(w, h, (26, 44, 78), (150, 182, 220), glow=(214, 234, 252), glow_y=0.55, glow_strength=0.45)
     img = paint_ridges(img, rng, [
-        (0.62, 0.30, (118, 126, 136), 0.16),
-        (0.72, 0.26, (78, 86, 96), 0.12),
-        (0.86, 0.22, (40, 44, 50), 0.05),
-        (0.97, 0.12, (24, 23, 21), 0),
+        (0.62, 0.30, (108, 132, 168), 0.16),
+        (0.72, 0.26, (62, 86, 122), 0.12),
+        (0.86, 0.22, (28, 46, 76), 0.05),
+        (0.97, 0.12, (11, 26, 51), 0),
     ])
     cable(img, -10, 330, w + 10, 1160, thick=3)
     cable(img, -10, 300, w + 10, 1130, thick=2)
@@ -169,11 +169,11 @@ def cover():
 def still_departure():
     rng = np.random.default_rng(11)
     w, h = 1600, 900
-    img = sky(w, h, (70, 78, 92), (212, 192, 140), glow=(230, 210, 120), glow_y=0.62, glow_strength=0.5)
+    img = sky(w, h, (30, 50, 86), (160, 192, 228), glow=(218, 236, 252), glow_y=0.62, glow_strength=0.5)
     img = paint_ridges(img, rng, [
-        (0.55, 0.28, (130, 136, 146), 0.14),
-        (0.72, 0.22, (86, 92, 102), 0.1),
-        (0.9, 0.12, (30, 30, 30), 0),
+        (0.55, 0.28, (118, 144, 180), 0.14),
+        (0.72, 0.22, (66, 92, 130), 0.1),
+        (0.9, 0.12, (14, 30, 56), 0),
     ])
     station(img, 1180, int(h * 0.88), 130)
     cable(img, 1300, int(h * 0.62), -10, int(h * 0.92), thick=2)
@@ -183,10 +183,10 @@ def still_departure():
 def still_halfway():
     rng = np.random.default_rng(23)
     w, h = 1600, 900
-    img = sky(w, h, (96, 104, 116), (176, 176, 168))
+    img = sky(w, h, (88, 116, 156), (184, 204, 228))
     img = paint_ridges(img, rng, [
-        (0.5, 0.3, (150, 154, 158), 0.2),
-        (0.75, 0.3, (104, 110, 116), 0.12),
+        (0.5, 0.3, (150, 172, 202), 0.2),
+        (0.75, 0.3, (96, 122, 160), 0.12),
     ])
     cable(img, -10, 120, w + 10, 520, thick=3)
     cabin(img, 820, 470, 230)
@@ -197,11 +197,11 @@ def still_halfway():
 def still_snowline():
     rng = np.random.default_rng(5)
     w, h = 1600, 900
-    img = sky(w, h, (18, 22, 30), (54, 62, 76))
+    img = sky(w, h, (8, 18, 38), (30, 52, 92))
     img = paint_ridges(img, rng, [
-        (0.48, 0.3, (88, 96, 110), 0.22),
-        (0.68, 0.24, (52, 58, 68), 0.12),
-        (0.88, 0.16, (22, 24, 28), 0.04),
+        (0.48, 0.3, (70, 96, 140), 0.22),
+        (0.68, 0.24, (36, 58, 96), 0.12),
+        (0.88, 0.16, (12, 24, 46), 0.04),
     ])
     img = snowfall(img, rng, 2600, (1, 4), 0.75)
     save(finish(img, rng, grain=9), "still-snowline.jpg")
@@ -210,11 +210,11 @@ def still_snowline():
 def still_valley():
     rng = np.random.default_rng(41)
     w, h = 1600, 900
-    img = sky(w, h, (14, 16, 22), (40, 44, 54))
+    img = sky(w, h, (6, 14, 32), (22, 40, 74))
     img = paint_ridges(img, rng, [
-        (0.42, 0.22, (58, 62, 72), 0.1),
-        (0.6, 0.16, (32, 34, 40), 0.04),
-        (0.8, 0.1, (20, 20, 22), 0),
+        (0.42, 0.22, (40, 62, 100), 0.1),
+        (0.6, 0.16, (20, 36, 66), 0.04),
+        (0.8, 0.1, (10, 22, 42), 0),
     ])
     img = lights(img, rng, 0.82, 0.98, 420)
     cable(img, -10, 40, 760, 600, col=(70, 70, 70), thick=2)
@@ -225,11 +225,11 @@ def still_valley():
 def still_first_snow():
     rng = np.random.default_rng(99)
     w, h = 1600, 900
-    img = sky(w, h, (200, 202, 200), (226, 226, 222))
+    img = sky(w, h, (214, 226, 240), (240, 245, 250))
     img = paint_ridges(img, rng, [
-        (0.5, 0.26, (190, 192, 192), 0.3),
-        (0.7, 0.22, (150, 152, 154), 0.2),
-        (0.86, 0.1, (224, 224, 220), 0),
+        (0.5, 0.26, (204, 218, 236), 0.3),
+        (0.7, 0.22, (160, 180, 206), 0.2),
+        (0.86, 0.1, (236, 242, 249), 0),
     ])
     station(img, 520, int(h * 0.86), 120, lit=False)
     img = snowfall(img, rng, 1400, (2, 4), 0.9)
@@ -242,17 +242,17 @@ def trailer():
     w, h = 1280, 720
     frames_dir = os.path.join(OUT, "_frames")
     os.makedirs(frames_dir, exist_ok=True)
-    base = sky(w * 2, h, (64, 72, 86), (200, 184, 140), glow=(226, 206, 120), glow_y=0.6, glow_strength=0.4)
+    base = sky(w * 2, h, (28, 46, 82), (152, 184, 222), glow=(214, 234, 252), glow_y=0.6, glow_strength=0.4)
     far = paint_ridges(base.copy(), np.random.default_rng(8), [
-        (0.58, 0.28, (124, 130, 140), 0.15),
-        (0.74, 0.22, (82, 88, 98), 0.1),
+        (0.58, 0.28, (112, 138, 176), 0.15),
+        (0.74, 0.22, (64, 90, 128), 0.1),
     ])
     near_rng = np.random.default_rng(9)
     near = np.zeros((h, w * 2, 3))
     near_mask = np.zeros((h, w * 2), bool)
     line = ridge(w * 2, near_rng, 0.92 * h, 0.16 * h)
     near_mask[np.arange(h)[:, None] >= line[None, :]] = True
-    near[:] = (26, 26, 25)
+    near[:] = (12, 26, 50)
     flakes = [(rng.uniform(0, w), rng.uniform(0, h), rng.uniform(1, 4), rng.uniform(0.6, 2.2)) for _ in range(500)]
     n = 240  # 10 seconds at 24 fps
     for i in range(n):

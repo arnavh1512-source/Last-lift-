@@ -32,15 +32,14 @@ export default function Reveal() {
       const root = getComputedStyle(document.documentElement);
       const tone = (name: string) => root.getPropertyValue(name).trim();
 
-      // the footage slows and the title lifts away as the first screen scrolls off
-      gsap.to(".hero-video", { scale: 1.08, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-      gsap.to(".hero-center", { yPercent: -18, opacity: 0.2, ease: "none", scrollTrigger: { trigger: ".hero", start: "40% top", end: "bottom top", scrub: true } });
+      // the film in the first screen drifts closer as the page starts its descent
+      gsap.to(".hero-video", { scale: 1.1, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
-      // night turns to paper as the listen section comes up, and back to night for the Launch kit
+      // snow turns to night as the listen section comes up
       gsap.fromTo(
         ".listen-section",
-        { backgroundColor: tone("--field"), color: tone("--field-ink") },
-        { backgroundColor: tone("--bg"), color: tone("--ink"), ease: "none", scrollTrigger: { trigger: ".listen-section", start: "top bottom", end: "top 30%", scrub: true } }
+        { backgroundColor: tone("--bg"), color: tone("--ink") },
+        { backgroundColor: tone("--field"), color: tone("--field-ink"), ease: "none", scrollTrigger: { trigger: ".listen-section", start: "top bottom", end: "top 30%", scrub: true } }
       );
 
       // the disc slides out of the sleeve as the section scrolls through
@@ -51,10 +50,8 @@ export default function Reveal() {
         gsap.fromTo(img, { yPercent: -8 }, { yPercent: 8, ease: "none", scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
       });
 
-      const card = document.querySelector<HTMLElement>(".reply-card");
-      if (card) {
-        gsap.fromTo(card, { rotate: 5, y: 80 }, { rotate: 2, y: 0, ease: "none", scrollTrigger: { trigger: ".cta", start: "top bottom", end: "center center", scrub: true } });
-      }
+      // the title at the foot of the page rises into place as the ride ends
+      gsap.fromTo(".footer-name", { yPercent: 40 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".footer", start: "top bottom", end: "bottom bottom", scrub: true } });
     });
     return () => ctx.revert();
   }, []);

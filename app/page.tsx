@@ -7,9 +7,8 @@ import Reveal from "@/components/Reveal";
 import SplitText from "@/components/react-bits/SplitText";
 import ScrollReveal from "@/components/react-bits/ScrollReveal";
 import CountUp from "@/components/react-bits/CountUp";
-import Noise from "@/components/react-bits/Noise";
 import DiscRing from "@/components/DiscRing";
-import VelocityBand from "@/components/VelocityBand";
+import Descent from "@/components/Descent";
 import { siteUrl } from "@/lib/site";
 
 // Structured data for search engines: the (sample) artist behind this release.
@@ -51,28 +50,17 @@ export default function Page() {
           <a href="#launch-kit">Launch kit</a>
         </nav>
       </header>
+      <Descent top={r.descent.top} valley={r.descent.valley} />
 
       <main id="main">
-        {/* The first screen is the film itself: the ride down, full bleed, with the title set over it. */}
-        <section className="hero" data-section aria-labelledby="release-title">
-          <video
-            className="hero-video"
-            src={r.trailer.src}
-            poster={r.trailer.poster}
-            muted
-            loop
-            playsInline
-            autoPlay
-            preload="metadata"
-            aria-hidden="true"
-          />
-          <div className="hero-shade" aria-hidden="true" />
-          <div className="hero-center">
+        {/* The first screen: the title set in snow on the left, the ride itself framed on the right. */}
+        <section className="hero" data-section data-station="Top station" aria-labelledby="release-title">
+          <div className="hero-copy">
             <p className="hero-artist" data-reveal>
               {r.artist}
             </p>
             <h1 id="release-title" className="hero-title">
-              <SplitText text={r.title} tag="span" splitType="chars" effect="rise" mask trigger="load" delay={45} duration={1.1} textAlign="center" />
+              <SplitText text={r.title} tag="span" splitType="chars" effect="rise" mask trigger="load" delay={45} duration={1.1} textAlign="left" />
             </h1>
             <p className="hero-sub" data-reveal>
               A single and a short film, out <time dateTime={r.releaseDate}>{r.releaseDateLabel}</time>
@@ -84,10 +72,24 @@ export default function Page() {
               <Player src={r.audio.src} title={r.title} artist={r.artist} label={r.audio.label} seconds={r.audio.seconds} />
             </div>
           </div>
+          <figure className="hero-film">
+            <video
+              className="hero-video"
+              src={r.trailer.src}
+              poster={r.trailer.poster}
+              muted
+              loop
+              playsInline
+              autoPlay
+              preload="metadata"
+              aria-hidden="true"
+            />
+            <figcaption>From the film: the last cabin of the season leaves the top station.</figcaption>
+          </figure>
         </section>
 
         {/* Listen: the sleeve with the disc sliding out, and the places to hear it set large. */}
-        <section id="listen" className="listen-section" data-section aria-labelledby="listen-title">
+        <section id="listen" className="listen-section" data-section data-station="Above the treeline" aria-labelledby="listen-title">
           <div className="sleeve">
             <div className="disc" aria-hidden="true">
               <DiscRing text={`${r.title}, by ${r.artist}. Out ${r.releaseDateLabel}. `} />
@@ -114,7 +116,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="intro" data-section aria-label={r.intro.heading}>
+        <section className="intro" data-section data-station="Pylon 4" aria-label={r.intro.heading}>
           <div className="intro-top">
             <ScrollReveal containerClassName="intro-title" textClassName="intro-title-text" baseOpacity={0.12} blurStrength={6} baseRotation={2}>
               {r.intro.heading}
@@ -133,9 +135,7 @@ export default function Page() {
           </dl>
         </section>
 
-        <VelocityBand lines={[`${r.title}  ${r.artist}`, `Out ${r.releaseDateLabel}`]} />
-
-        <section id="watch" className="watch" data-section aria-labelledby="watch-title">
+        <section id="watch" className="watch" data-section data-station="Halfway" aria-labelledby="watch-title">
           <Trailer src={r.trailer.src} poster="/media/still-valley.jpg" youtubeId={r.trailer.youtubeId} title={r.title} ambient={false}>
             <h2 id="watch-title" data-reveal>
               Watch the film
@@ -146,7 +146,7 @@ export default function Page() {
           </Trailer>
         </section>
 
-        <section id="credits" className="credits-section" data-section aria-labelledby="credits-title">
+        <section id="credits" className="credits-section" data-section data-station="Through the snowline" aria-labelledby="credits-title">
           <h2 id="credits-title" data-reveal>
             Who made it
           </h2>
@@ -155,7 +155,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section id="launch-kit" className="kit" data-section aria-labelledby="kit-title">
+        <section id="launch-kit" className="kit" data-section data-station="Above the valley lights" aria-labelledby="kit-title">
           <figure className="kit-still" aria-hidden="true">
             <img className="parallax-img" src="/media/still-snowline.jpg" alt="" width={1600} height={900} loading="lazy" />
           </figure>
@@ -172,31 +172,38 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="letter" data-section aria-labelledby="letter-title">
-          <article className="sheet" data-reveal>
-            <h2 id="letter-title">A note from the director</h2>
+        <section className="letter" data-section data-station="The last pylon" aria-labelledby="letter-title">
+          <h2 id="letter-title" className="letter-title" data-reveal>
+            A note from the director
+          </h2>
+          <div className="letter-body">
             {r.letter.paragraphs.map((p) => (
-              <p key={p.slice(0, 20)}>{p}</p>
+              <p key={p.slice(0, 20)} data-reveal>
+                {p}
+              </p>
             ))}
-            <p className="sign">
+            <p className="sign" data-reveal>
               <span className="sign-name">{r.letter.name}</span>
               <span className="sign-role">{r.letter.role}</span>
             </p>
-            <div className="tear">
-              <span>Press and interviews</span>
-              <a href={`mailto:${r.letter.contact}?subject=Last%20Lift%20press`}>{r.letter.contact}</a>
-            </div>
-          </article>
+            <p className="press" data-reveal>
+              Press and interviews: <a href={`mailto:${r.letter.contact}?subject=Last%20Lift%20press`}>{r.letter.contact}</a>
+            </p>
+          </div>
         </section>
 
-        <section id="premiere" className="cta" data-section aria-labelledby="cta-title">
-          <p className="cta-lead" data-reveal>
-            {r.cta.lead}
-          </p>
-          <div className="reply-card">
-            <h2 id="cta-title">{r.cta.heading}</h2>
-            <p>{r.cta.line}</p>
-            <a className="bar-button" href={r.premiere.url}>
+        <section id="premiere" className="cta" data-section data-station="Valley station" aria-labelledby="cta-title">
+          <h2 id="cta-title" className="cta-title" data-reveal>
+            {r.cta.heading}
+          </h2>
+          <div className="cta-side">
+            <p className="cta-line" data-reveal>
+              {r.cta.line}
+            </p>
+            <p className="cta-lead" data-reveal>
+              {r.cta.lead}
+            </p>
+            <a className="button button-ink" href={r.premiere.url} data-reveal>
               {r.cta.action}
             </a>
           </div>
@@ -204,26 +211,24 @@ export default function Page() {
       </main>
 
       <footer className="footer" data-section>
-        <div className="postcard" data-reveal>
-          <div className="postcard-message">
+        <div className="footer-top">
+          <div className="footer-message" data-reveal>
             <h2>{r.footer.signoff}</h2>
             <p>{r.footer.message}</p>
-            <p className="postcard-sign">{r.artist}</p>
           </div>
-          <div className="postcard-address">
-            <img className="stamp" src={r.cover.src} alt="Stamp: the Last Lift cover" width={88} height={117} loading="lazy" />
-            <ul>
-              {r.footer.links.map((l) => (
-                <li key={l.label}>
-                  <a href={l.url}>{l.label}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <p className="imprint">{r.footer.imprint}</p>
+          <ul className="footer-links" data-reveal>
+            {r.footer.links.map((l) => (
+              <li key={l.label}>
+                <a href={l.url}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
         </div>
+        <p className="footer-name" aria-hidden="true">
+          {r.title}
+        </p>
+        <p className="imprint">{r.footer.imprint}</p>
       </footer>
-      <Noise opacity={0.07} size={1.4} fps={12} blendMode="multiply" fixed zIndex={60} />
       <Reveal />
     </>
   );

@@ -31,6 +31,9 @@ export const release = {
     { value: "2,350 m", note: "The top station, where it was recorded", count: { to: 2350, suffix: " m" } },
   ],
 
+  // The page is the ride down: the readout on the right falls from the top station to the valley as you scroll.
+  descent: { top: 2350, valley: 840 },
+
   intro: {
     heading: "One night, one line",
     note: "The song was recorded in a single night at the top station. The film was shot on the same cable a week later, from the operator’s window on the way down.",
