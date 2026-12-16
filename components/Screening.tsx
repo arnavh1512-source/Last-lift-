@@ -2,10 +2,12 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { release } from "@/content/release";
+import RideImage from "./RideImage";
 import "./screening.css";
 
-const { title, trailer, credits, facts } = release;
-const clipLabel = trailer.youtubeId ? "Trailer" : "Silent trailer · 0:10";
+const { title, credits, facts } = release;
+const trailer = { ...release.trailer, poster: "/media/ride/window.webp", src: "/media/ride/sample.mp4" };
+const clipLabel = trailer.youtubeId ? "Trailer" : "Sample trailer · 0:24";
 
 type Props = { open: boolean; watch: () => void; close: () => void };
 
@@ -44,17 +46,19 @@ function Viewer({ close }: Pick<Props, "close">) {
           title={title + " trailer"} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen
           onLoad={() => setStatus("")} />
       ) : (
-        <video ref={video} controls playsInline src={trailer.src} poster={trailer.poster}
-          aria-label={title + " silent trailer"} aria-describedby="clip-description"
+        <video ref={video} controls playsInline poster={trailer.poster}
+          aria-label={title + " sample trailer"} aria-describedby="clip-description"
           onWaiting={() => setStatus("Buffering trailer…")}
           onPlaying={() => setStatus("")}
           onPause={event => { if (!event.currentTarget.error) setStatus(""); }}
           onError={() => setStatus("Trailer unavailable.")}
-          onEnded={() => setStatus("Trailer finished. Press play to replay.")} />
+          onEnded={() => setStatus("Trailer finished. Press play to replay.")}>
+          <source src="/media/ride/sample.webm" type="video/webm" />
+          <source src={trailer.src} type="video/mp4" />
+        </video>
       )}
       {!trailer.youtubeId && <span hidden id="clip-description">
-        An orange cabin with three lit windows travels down a diagonal cable from left to right.
-        Snow falls over layers of blue mountain ridges.
+        An orange gondola leaves the snowy station. Through its window, a line of lights leads to the village. The cabin passes above the roofs and stops at the platform. Instrumental music plays throughout.
       </span>}
       <div className="screening-bar">
         <span role="status">{status}</span>
@@ -73,24 +77,24 @@ export default function Screening({ open, watch, close }: Props) {
         <div className="screening-intro">
           <div>
             <small>{title} · {facts[2].value}</small>
-            <h2 id="screening-title">The short film</h2>
+            <h2 id="screening-title">The short <em>film</em></h2>
           </div>
           <p>On the night the lifts close for winter, the operator takes the last cabin down alone.
             Filmed from the cabin, the short lasts exactly as long as the ride.</p>
         </div>
         <button className="screening-poster" onClick={watch} aria-haspopup="dialog"
-          aria-label={trailer.youtubeId ? "Watch trailer" : "Watch trailer, silent, 10 seconds"}>
-          <img loading="lazy" width="1280" height="720" src={trailer.poster} alt="" />
+          aria-label={trailer.youtubeId ? "Watch trailer" : undefined}>
+          <RideImage shot="window" alt="" />
           <span className="screening-play">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3 21 12 6 21Z" fill="currentColor"/></svg>
             Watch trailer
           </span>
-          {!trailer.youtubeId && <span className="screening-duration">Silent · 0:10</span>}
+          {!trailer.youtubeId && <span className="screening-duration">Sample · 0:24</span>}
         </button>
         <dl id="credits" className="screening-credits" aria-label="Film credits">
           {credits.slice(2, 5).map(c => <div key={c.role}><dt>{c.role}</dt><dd>{c.name}</dd></div>)}
         </dl>
-        <a className="screening-note" href="#story">Explore the five stills <span aria-hidden="true">↓</span></a>
+        <a className="screening-note" href="#story">Follow the descent <span aria-hidden="true">↓</span></a>
         <a className="screening-note" href="#letter">Read the director’s note <span aria-hidden="true">↓</span></a>
       </div>
       {open && <Viewer close={close} />}

@@ -42,7 +42,7 @@ function PreviewStatus({sound}: {sound: RefObject<HTMLAudioElement | null>}) {
   return <div className="sound">
     <a href="#preview-controls" ><span className="sr-only">Audio preview controls </span>
       <span className={active && !loading && !muted ? "bars active" : "bars"} aria-hidden="true"><i/><i/><i/><i/><i/></span>
-      {loading ? "Loading…" : active || elapsed ? stamp(elapsed) + " / " + stamp(r.audio.seconds) : "Preview · " + stamp(r.audio.seconds)}
+      {loading ? "Loading…" : active || elapsed ? stamp(elapsed) + " / " + stamp(r.audio.seconds) : "Sample · " + stamp(r.audio.seconds)}
     </a>
     {(active || muted || elapsed > 0) && <button onClick={() => {
       if (sound.current) sound.current.muted = !muted;
@@ -76,7 +76,7 @@ export default function Journey() {
     <a className="skip" href="#preview-controls">Skip to music</a>
     <main id="main">
       <section className="hero" aria-label="Last Lift">
-        <img className="scene" fetchPriority="high" alt="A glowing orange cable car suspended above a snowy alpine valley at dusk" src="/media/alpine.webp"/>
+        <picture className="hero-photo"><source media="(max-aspect-ratio: 3/5)" srcSet="/media/ride/alpine-phone.webp"/><img className="scene" fetchPriority="high" alt="A glowing orange cable car suspended above a snowy alpine valley at dusk" src="/media/alpine.webp"/></picture>
         <div className="flurries" aria-hidden="true"/>
         <header>
           <Mark/>

@@ -25,7 +25,7 @@
   align-items:end;
   justify-content:space-between;
   width:100%;
-  aspect-ratio:2.25;
+  aspect-ratio:2.345;
   padding:clamp(18px,3.5vw,54px);
   background:#11263d;
 }
@@ -39,7 +39,7 @@
 .screening-poster::after {
   content:"";
   z-index:-1;
-  background:linear-gradient(transparent 54%,#020a17be 85%,#020a17ed);
+  background:linear-gradient(transparent 42%,#020a17c9 79%,#020a17ed);
 }
 .screening-play,.screening-duration {
   display:flex;
@@ -129,7 +129,7 @@
   .screening-poster { aspect-ratio:1.36; width:100%; padding:0 6vw 20px }
   .screening-poster img { object-position:35% center }
   .screening-play { gap:10px; font-size:15px }
-  .screening-duration { font-size:11px; letter-spacing:.08em }
+  .screening-duration { font-size:12px; letter-spacing:.08em }
   .screening-credits { display:block }
   .screening-credits div { display:flex; align-items:center; justify-content:space-between; padding:15px 0 }
   .screening-credits dd { font-size:17px; text-align:right }
@@ -137,8 +137,34 @@
   .screening-bar { font-size:13px }
 }
 .screening-note+.screening-note{margin-inline-start:30px}
-#screening-title{font-size:clamp(47px,5.7vw,102px)}
+#screening-title{font-size:clamp(47px,5.35vw,102px)}
 @media(max-width:560px){
   .screening-note{display:flex;width:fit-content}
   .screening-note+.screening-note{margin-left:6%}
+}
+#watch.screening{background:#040d18;padding:clamp(56px,6vw,96px) 0}
+.screening-poster picture{position:absolute;inset:0;z-index:-2}
+.screening-play svg{border:1px solid currentColor;background:#06111c8f;color:var(--paper)}
+.screening-poster:hover svg{color:var(--night);background:var(--amber)}
+.screening-play{font-size:clamp(16px,1.5vw,23px)}
+.screening-viewer video{aspect-ratio:2.345}
+.screening-credits dt{font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+@media(orientation:portrait){
+  .screening-poster{aspect-ratio:4/5}
+  .screening-poster img{object-position:center 53%}
+}
+@media(max-width:760px){
+  .screening-credits dt{margin:0;letter-spacing:.08em}
+  .screening-duration{letter-spacing:.04em}
+}
+@media(max-width:360px){
+  .screening-play{font-size:14px;gap:6px}
+  .screening-play svg{height:42px;padding:12px}
+}
+@media(min-width:761px) and (max-height:510px){
+  #watch.screening{padding:30px 0}
+  .screening-intro{margin-bottom:20px}
+  .screening-intro p{font-size:16px;line-height:1.45}
+  .screening-intro small{margin-bottom:8px}
+  .screening-poster{aspect-ratio:3.25;padding:0 24px 16px}
 }

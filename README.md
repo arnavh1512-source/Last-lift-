@@ -71,3 +71,11 @@ The two station elevations frame the visitor's route. A brief SVG cable animatio
 ### Alpine journal
 
 After PR #1, the live poster and player worked, but the preview lost its clock above the fold, the two chapters reused the same title and the gallery repeated its frame number. A continuous full-screen presentation would separate the illustrations from their notes on short screens. Keep one cinematic opening and follow it with an editorial sequence, as in [Heima](https://sigurros.com/film/heima/). The contact sheet uses existing stills with native buttons. It keeps the swipe and keyboard options and the text in view. The header reads the same media element as the player. The separate kit filters drafts locally and keeps exports complete.
+
+### Last descent
+
+The public page uses paired wide and portrait WebP frames from `public/media/ride`. The 24-second sample trailer animates the six views with the existing instrumental demo. The MP4 and WebM sources are mounted only when the viewer opens. The kit still uses the original assets. To replace the public samples, update the sources, durations and sample labels in Screening, Listening and Journey, and regenerate the waveform from the approved audio. Keep the premiere unconfirmed until the owner supplies a date, offset and link.
+
+FieldNotes uses normal document scrolling, a sticky stage and scroll-linked opacity. Wide desktops also scale the incoming image. Short windows and reduced motion show five stills in reading order. The altitude between stations is an interpolation of page progress. Only the endpoints are specified by the fictional release.
+
+The review used [Impeccable](https://github.com/pbakaus/impeccable) and [Playwright](https://github.com/microsoft/playwright-cli) tooling outside the application (both Apache-2.0). The route now carries the elevations directly. The poster's italic title and artist attribution are intentional. No runtime animation library is required.
