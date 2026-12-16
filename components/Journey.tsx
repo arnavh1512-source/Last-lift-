@@ -129,6 +129,7 @@ export default function Journey() {
         <nav aria-label="Footer">{nav}<a href="#credits">Film credits</a></nav>
       </div>
       <p>{r.footer.imprint}</p>
+      <p><a className="stream" href="/release-kit">Release kit</a></p>
     </footer>
   </>;
 }
