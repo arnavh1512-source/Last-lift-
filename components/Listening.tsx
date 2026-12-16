@@ -45,7 +45,15 @@ export default function Listening({ audio, playing, toggle, error, onPlay, onPau
       setAway(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
     });
     observer.observe(controls.current);
-    return () => observer.disconnect();
+    // Instant anchor jumps can skip the observed area entirely.
+    const syncPosition = () => {
+      if (controls.current) setAway(controls.current.getBoundingClientRect().bottom <= 0);
+    };
+    window.addEventListener("hashchange", syncPosition);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("hashchange", syncPosition);
+    };
   }, []);
 
   const percent = Math.min(100, time / duration * 100);
@@ -118,7 +126,7 @@ export default function Listening({ audio, playing, toggle, error, onPlay, onPau
       </div>
       {started && away && !error && (
         <aside className="ll-dock" aria-label="Audio preview">
-          <a href="#preview-controls" aria-label="Return to the full audio player">
+          <a href="#preview-controls" aria-label={r.title + " – return to the full audio player"}>
             <img src={r.cover.src} width="44" height="44" alt="" />
             <span>{r.title}<br/><span>{muted ? "Muted" : clock(time)} / {clock(duration)}</span></span>
           </a>
