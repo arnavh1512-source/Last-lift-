@@ -50,7 +50,7 @@ const formatWord: Record<Format, string> = {
 
 export function buildPrompt(r: KitRequest): string {
   const credits = r.credits.map((c) => `${c.role}: ${c.name}`).join("\n");
-  return `You write YouTube launch copy for an AI film and music studio.
+  return `You write YouTube launch copy for a film and music studio.
 
 Release: "${r.title}" by ${r.artist}
 What it is: ${formatWord[r.format]}
@@ -61,11 +61,11 @@ Credits:
 ${credits}
 
 Write:
-1. Five YouTube titles. Each under 100 characters, with "${r.artist}" and "${r.title}" inside the first 50 characters. Mix the shapes: one plain "Artist - Title (Format)", one that names what the viewer will see, one with a number or a time, one question or promise, one short. No clickbait: every title must be true to the topic.
+1. Five YouTube titles. Each under 100 characters, with "${r.artist}" and "${r.title}" inside the first 50 characters. Mix the shapes: one plain "Artist - Title (Format)", one that names what the viewer will see, one about the setting, one question or promise, one short. No clickbait: every title must be true to the topic.
 2. One description of 120 to 220 words. The first 150 characters must work alone as the hook, with the artist and title in the first 25 words. Then a short paragraph about the release, a credits block (one line per credit), one line asking viewers to subscribe or comment, and nothing else. No hashtags in the description. No links.
 3. Four hashtags without spaces, most specific first. No more than five.
 
-Write in plain, specific language. No emoji, no hype words and no stock marketing phrases.
+Never infer a date, distribution platform, external URL or contributor. Write in plain, specific language. No emoji, no hype words and no stock marketing phrases.
 
 Reply with JSON only, in this shape:
 {"titles": ["..."], "description": "...", "hashtags": ["#..."]}`;
@@ -81,7 +81,7 @@ export function parseKit(text: string): Omit<Kit, "mode"> | null {
     const titles = Array.isArray(raw.titles) ? raw.titles.map(String).map(clean).filter(Boolean) : [];
     const description = typeof raw.description === "string" ? raw.description.trim().slice(0, LIMITS.description) : "";
     const hashtags = Array.isArray(raw.hashtags) ? raw.hashtags.map(tag).filter(Boolean) : [];
-    if (!titles.length || !description) return null;
+    if (!titles.length || !description || !hashtags.length) return null;
     return {
       titles: titles.map((t: string) => t.slice(0, LIMITS.title)).slice(0, 5),
       description,
@@ -103,11 +103,11 @@ export function tag(s: unknown): string {
 
 // ---------- demo mode: written from templates, no AI call ----------
 
-const toneWords: Record<Tone, { adj: string; verb: string; close: string }> = {
-  quiet: { adj: "quiet", verb: "listen closely", close: "Put it on late, with the lights low." },
-  cinematic: { adj: "cinematic", verb: "watch it full screen", close: "Watch it full screen, with headphones." },
-  warm: { adj: "warm", verb: "share it with someone", close: "Send it to someone you would ride down with." },
-  bold: { adj: "bold", verb: "turn it up", close: "Turn it up and tell us where you were when you heard it." },
+const toneWords: Record<Tone, { adj: string; close: string }> = {
+  quiet: { adj: "quiet", close: "Put it on late, with the lights low." },
+  cinematic: { adj: "cinematic", close: "Watch it full screen, with headphones." },
+  warm: { adj: "warm", close: "Send it to someone you would ride down with." },
+  bold: { adj: "bold", close: "Turn it up and tell us where you were when you heard it." },
 };
 
 function firstClause(topic: string) {
@@ -124,26 +124,24 @@ export function demoKit(r: KitRequest): Kit {
 
   const titles = [
     `${r.artist} - ${r.title} (${f})`,
-    film
-      ? `${r.artist} - ${r.title} | ${capital(what)}`
-      : `${r.artist} - ${r.title} | ${capital(what)} [${year}]`,
+    `${r.artist} - ${r.title} | ${capital(what)}`,
     `${r.title} by ${r.artist}: a ${tw.adj} ${film ? "music film" : "new single"}${year ? ` for ${year}` : ""}`,
-    `${r.artist} - ${r.title} | ${film ? "Watch the film, then hear the song" : "Listen before it is everywhere"}`,
+    `${r.artist} - ${r.title} | ${film ? "The last ride before winter" : "A single from the top station"}`,
     `${r.title} - ${r.artist} [${f}]`,
   ].map((t) => (t.length > LIMITS.title ? t.slice(0, LIMITS.title - 1).replace(/\s+\S*$/, "") : t));
 
   const credits = r.credits.map((c) => `${c.role}: ${c.name}`).join("\n");
   const description = [
-    `${r.artist} - ${r.title} (${f}). ${capital(what)}.`,
+    `${r.artist} – ${r.title} (${f})`,
     "",
-    film
-      ? `${r.title} is a song and a short film that ${r.artist} made together, so ${tw.verb}. Out ${r.releaseDate}, everywhere.`
-      : `${r.title} is the new single from ${r.artist}, so ${tw.verb}. Out ${r.releaseDate}, everywhere.`,
+    r.topic.trim(),
+    "",
+    `Release date: ${r.releaseDate}`,
     "",
     "Credits",
     credits,
     "",
-    `${tw.close} Subscribe for the next release, and tell us in the comments where you were listening.`,
+    `${!film && r.tone === "cinematic" ? "Listen with headphones." : tw.close} Subscribe for the next release.`,
   ].join("\n");
 
   const hashtags = [tag(`${r.artist}${r.title}`), tag(r.artist), film ? "#ShortFilm" : "#NewMusic", film ? "#MusicVideo" : "#OfficialAudio"];
@@ -154,3 +152,4 @@ export function demoKit(r: KitRequest): Kit {
 function capital(s: string) {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
+

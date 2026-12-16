@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     url: "/",
     title: `${release.artist} - ${release.title}`,
     description: release.summary,
-    images: [{ url: release.cover.src, width: 1600, height: 1600, alt: release.cover.alt }],
+    images: [{ url: "/media/alpine.webp", alt: "An orange gondola above the snow at blue hour" }],
     type: "music.song",
   },
   twitter: { card: "summary_large_image" },
@@ -29,11 +29,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${display.variable} ${text.variable}`}>
       <body>
-        <noscript>
-          <style>{`.split-parent{visibility:visible!important}`}</style>
-        </noscript>
         {children}
       </body>
     </html>
   );
 }
+

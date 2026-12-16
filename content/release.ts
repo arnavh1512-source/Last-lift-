@@ -11,9 +11,9 @@ export const release = {
   // One sentence that says plainly what this is.
   summary:
     "Halden’s new single and its four-minute film follow the last cable car down the mountain on the night the lifts close for winter.",
-  releaseDate: "2027-01-09",
-  releaseDateLabel: "Friday 9 January 2027",
-  premiere: { label: "19:00 GMT on release day", url: "#premiere" },
+  releaseDate: "",
+  releaseDateLabel: "To be announced",
+  premiere: { label: "To be announced", url: "" },
 
   cover: { src: "/media/cover.jpg", alt: "Cover of Last Lift: a lit cable car crossing snowy ridges at dusk", width: 1600, height: 1600 },
   audio: { src: "/media/last-lift-preview.mp3", label: "Preview", seconds: 48 },
@@ -25,7 +25,7 @@ export const release = {
   },
 
   facts: [
-    { value: "9 Jan", note: "Out everywhere, Friday 2027" },
+    { value: "TBA", note: "Release date" },
     { value: "3:52", note: "The single" },
     { value: "4:10", note: "The short film" },
     { value: "2,350 m", note: "The top station, where it was recorded", count: { to: 2350, suffix: " m" } },
@@ -40,10 +40,10 @@ export const release = {
   },
 
   listen: [
-    { name: "Spotify", url: "#listen" },
-    { name: "Apple Music", url: "#listen" },
-    { name: "YouTube Music", url: "#listen" },
-    { name: "Bandcamp", url: "#listen" },
+    { name: "Spotify", url: "" },
+    { name: "Apple Music", url: "" },
+    { name: "YouTube Music", url: "" },
+    { name: "Bandcamp", url: "" },
   ],
 
   credits: [
@@ -64,26 +64,13 @@ export const release = {
     ],
     name: "Teo Lindqvist",
     role: "Director",
-    contact: "press@halden.example",
-  },
-
-  cta: {
-    lead: "The film premieres on YouTube on release day. Set a reminder and it plays the moment it lands.",
-    heading: "Premiere, 9 January",
-    line: "19:00 GMT on YouTube, with Halden in the chat.",
-    action: "Set a reminder",
+    contact: "",
   },
 
   footer: {
     signoff: "See you at the top",
-    message: "Thank you for riding down with us. The line opens again in spring.",
-    links: [
-      { label: "press@halden.example", url: "mailto:press@halden.example?subject=Last%20Lift%20press" },
-      { label: "Instagram", url: "#instagram" },
-      { label: "YouTube", url: "#youtube" },
-      { label: "Bandcamp", url: "#bandcamp" },
-    ],
-    imprint: "© 2027 Halden. A sample release; names, art and audio are placeholders made for this page.",
+    links: [] as {label: string; url: string}[],
+    imprint: "© Halden. A sample release with fictional credits and original demo media.",
   },
 } as const;
 

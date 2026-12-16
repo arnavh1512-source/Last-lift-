@@ -1,163 +1,135 @@
 "use client";
 
 import { useState } from "react";
-import SwapText from "./SwapText";
-import DecryptedText from "./react-bits/DecryptedText";
 import { demoKit, FORMATS, TONES, LIMITS, type Format, type Kit, type KitRequest, type Tone } from "@/lib/launchKit";
 
-type Base = Omit<KitRequest, "topic" | "format" | "tone">;
+type Props = {
+  base: Omit<KitRequest, "topic" | "format" | "tone">;
+  defaultTopic: string;
+  background: string;
+};
 
-function fit(t: string) {
-  if (t.length <= 50) return "Shows in full on phones.";
-  if (t.length <= 70) return "Shows in full on desktop.";
-  return "Cut short in search results.";
-}
-
-export default function LaunchKit({ base, defaultTopic }: { base: Base; defaultTopic: string }) {
+export default function LaunchKit({ base, defaultTopic, background }: Props) {
   const [topic, setTopic] = useState(defaultTopic);
   const [format, setFormat] = useState<Format>("both");
   const [tone, setTone] = useState<Tone>("quiet");
-  const [kit, setKit] = useState<Kit>(() => demoKit({ ...base, topic: defaultTopic, format: "both", tone: "quiet" }));
+  const [draft, setDraft] = useState({ topic, format, tone });
+  const [kit, setKit] = useState<Kit>(() => demoKit({ ...base, ...draft }));
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [copied, setCopied] = useState<string>("");
-  const [round, setRound] = useState(0);
+  const [message, setMessage] = useState("");
 
   async function write(e: React.FormEvent) {
     e.preventDefault();
     if (topic.trim().length < 3) {
-      setError("Describe the release in a few words first.");
+      setMessage("Describe the release in a few words first.");
       return;
     }
+    const request = { topic: topic.trim(), format, tone };
+    setMessage("");
     setBusy(true);
-    setError("");
     try {
       const res = await fetch("/api/launch-kit", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ topic, format, tone }),
+        body: JSON.stringify(request),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Something went wrong.");
-      setKit(data as Kit);
+      if (!res.ok) throw new Error();
+      setKit(await res.json());
     } catch {
-      // No server (a static preview) or no network: write it from the templates instead.
-      setKit({ ...demoKit({ ...base, topic, format, tone }), note: "Written from the templates, because the AI service could not be reached." });
+      setKit({ ...demoKit({ ...base, ...request }), note: "Server unavailable. Using local templates." });
     } finally {
+      setDraft(request);
       setBusy(false);
-      setRound((r) => r + 1);
     }
   }
 
-  async function copy(id: string, text: string) {
+  async function copy(label: string, text: string) {
     try {
       await navigator.clipboard.writeText(text);
-      setCopied(id);
-      setTimeout(() => setCopied((c) => (c === id ? "" : c)), 1600);
+      setMessage(`Copied ${label.toLowerCase()}.`);
     } catch {
-      setCopied("");
+      setMessage("Clipboard blocked. Select the text manually or download the kit.");
     }
   }
 
-  const allText = [kit.titles[0], "", kit.description, "", kit.hashtags.join(" ")].join("\n");
+  const name = `${base.title} by ${base.artist}`;
+  const kind = FORMATS.find(f => f.value === draft.format)!.label.toLowerCase();
+  const hook = {
+    quiet: "One last ride before winter.",
+    warm: "Who would you take on the last ride down?",
+    cinematic: "Snow on the ridge. A light in the cabin.",
+    bold: "Last ride. Then the line closes until spring.",
+  }[draft.tone];
+  const tags = kit.hashtags.join(" ");
+  const sections: [string, string][] = [
+    ["Short caption", `${hook}\n${name} · ${kind}`],
+    ["Social post", `${name} · ${kind}\n\n${draft.topic}\n\n${tags}`],
+    ["YouTube description", kit.description],
+    ["Hashtags", tags],
+    ["Press copy", `${name} · ${kind}\n\n${draft.topic}\n\n${background}\n\nRelease date: ${base.releaseDate}`],
+    ["Credits", base.credits.map(c => `${c.role}: ${c.name}`).join("\n")],
+  ];
+  const all = [["YouTube titles", kit.titles.join("\n")], ...sections]
+    .map(([label, body]) => `${label}\n${body}`).join("\n\n");
+  const copyButton = (label: string, text: string) => (
+    <button type="button" onClick={() => copy(label, text)} aria-label={`Copy ${label}`}>Copy</button>
+  );
 
   return (
-    <>
-      <form className="kit-form" onSubmit={write} aria-describedby="kit-mode">
-        <label htmlFor="kit-topic">What is the release about?</label>
-        <textarea
-          id="kit-topic"
-          value={topic}
-          maxLength={LIMITS.topic}
-          rows={3}
-          onChange={(e) => setTopic(e.target.value)}
-          aria-describedby="kit-topic-limit"
-        />
-        <p id="kit-topic-limit" className="kit-hint">
-          {topic.length} of {LIMITS.topic} characters
-        </p>
-        <div className="kit-row">
-          <fieldset>
-            <legend>Upload</legend>
-            <div className="chips">
-              {FORMATS.map((f) => (
-                <label key={f.value} className="chip">
-                  <input type="radio" name="format" value={f.value} checked={format === f.value} onChange={() => setFormat(f.value)} />
-                  <span>{f.label}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Tone</legend>
-            <div className="chips">
-              {TONES.map((t) => (
-                <label key={t.value} className="chip">
-                  <input type="radio" name="tone" value={t.value} checked={tone === t.value} onChange={() => setTone(t.value)} />
-                  <span>{t.label}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        </div>
-        <div className="kit-actions">
-          <button type="submit" className="button button-accent" disabled={busy}>
-            <SwapText>{busy ? "Writing…" : "Write the launch copy"}</SwapText>
-          </button>
-          <button type="button" className="button button-light" onClick={() => copy("all", allText)}>
-            <SwapText>{copied === "all" ? "Copied" : "Copy all"}</SwapText>
-          </button>
-        </div>
-        <p id="kit-mode" className="kit-hint" role="status">
-          <SwapText>
-            {busy
-              ? "Writing the titles, the description and the hashtags."
-              : error ||
-                kit.note ||
-                (kit.mode === "ai" ? "Written by AI just now. Read it before you paste it." : "Demo copy from templates. Add an API key to have AI write it.")}
-          </SwapText>
-        </p>
-      </form>
-
-      <div className="kit-out" key={round}>
-        <h3 className="out-heading">Titles</h3>
-        <ul className="out-titles" aria-label="Title options">
-          {kit.titles.map((t, i) => (
-            <li key={`t${i}`} className="out-title" style={{ "--i": i } as React.CSSProperties}>
-              <p className="out-line">
-                <DecryptedText text={t} animateOn="view" sequential revealDirection="start" speed={24} useOriginalCharsOnly encryptedClassName="slip-scramble" />
-              </p>
-              <p className="out-meta">
-                <em>
-                  {t.length} characters. {fit(t)}
-                </em>
-                <button type="button" className="out-copy" onClick={() => copy(`t${i}`, t)} aria-label={`Copy title ${i + 1}`}>
-                  <SwapText>{copied === `t${i}` ? "Copied" : "Copy"}</SwapText>
-                </button>
-              </p>
-            </li>
+    <div className="kit-grid">
+      <form onSubmit={write}>
+        <label htmlFor="kit-topic">Release brief</label>
+        <textarea id="kit-topic" value={topic} maxLength={LIMITS.topic} rows={5}
+          onChange={e => setTopic(e.target.value)} disabled={busy} aria-describedby="kit-limit" />
+        <p id="kit-limit">{topic.length} / {LIMITS.topic} characters</p>
+        <fieldset disabled={busy}>
+          <legend>Format</legend>
+          {FORMATS.map(f => (
+            <label key={f.value}>
+              <input type="radio" name="format" checked={format === f.value} onChange={() => setFormat(f.value)} />
+              <span>{f.label}</span>
+            </label>
           ))}
-        </ul>
-        <div className="out-pair">
-          <div className="out-block">
-            <h3 className="out-heading">Description</h3>
-            <p className="out-pre">{kit.description}</p>
-            <button type="button" className="out-copy" onClick={() => copy("d", kit.description)} aria-label="Copy the description">
-              <SwapText>{copied === "d" ? "Copied" : "Copy the description"}</SwapText>
-            </button>
-          </div>
-          <div className="out-block">
-            <h3 className="out-heading">Hashtags</h3>
-            <p className="out-tags">{kit.hashtags.join(" ")}</p>
-            <p className="out-meta">
-              <em>The first three show above the title on YouTube.</em>
-            </p>
-            <button type="button" className="out-copy" onClick={() => copy("h", kit.hashtags.join(" "))} aria-label="Copy the hashtags">
-              <SwapText>{copied === "h" ? "Copied" : "Copy the hashtags"}</SwapText>
-            </button>
-          </div>
+        </fieldset>
+        <fieldset disabled={busy}>
+          <legend>Tone</legend>
+          {TONES.map(t => (
+            <label key={t.value}>
+              <input type="radio" name="tone" checked={tone === t.value} onChange={() => setTone(t.value)} />
+              <span>{t.label}</span>
+            </label>
+          ))}
+        </fieldset>
+        <button disabled={busy} type="submit">{busy ? "Writing…" : "Update copy"}</button>
+        <p role="status">{busy ? "Preparing drafts…" : kit.note || (kit.mode === "ai"
+          ? "AI-assisted YouTube copy. Review before publishing."
+          : "Drafts use release templates.")}</p>
+      </form>
+      <section aria-label="Drafts" aria-busy={busy}>
+        <div className="kit-row">
+          <h2>Drafts</h2>
+          <button onClick={() => copy("all drafts", all)}>Copy all</button>
+          <a download="last-lift.txt" href={`data:text/plain;charset=utf-8,${encodeURIComponent(all)}`}>Download ↓ TXT</a>
         </div>
+        <article>
+          <h3>YouTube titles</h3>
+          {kit.titles.map((t, i) => (
+            <div className="kit-row" key={i}>
+              <p>{t}<span>{t.length} characters{t.length > 50 ? " · May truncate on small screens" : ""}</span></p>
+              {copyButton(`title ${i + 1}`, t)}
+            </div>
+          ))}
+        </article>
+        {sections.map(([label, text]) => (
+          <article key={label}>
+            <div className="kit-row"><h3>{label}</h3>{copyButton(label, text)}</div>
+            <p>{text}</p>
+          </article>
+        ))}
+      </section>
+      <div className="kit-feedback" role="status">
+        {message && <button onClick={() => setMessage("")}>{message} ×</button>}
       </div>
-    </>
+    </div>
   );
 }
