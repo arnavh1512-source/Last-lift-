@@ -54,3 +54,8 @@ html:has(.ll-dock) {scroll-padding-bottom:calc(98px + env(safe-area-inset-bottom
   .ll-dock {animation:arrive .25s var(--ease)}
 }
 @media(max-height:600px){.ll-controls{scroll-margin-top:12svh}}
+@media(prefers-reduced-motion:no-preference){
+  .ll-wave path+path{transition:clip-path .15s linear}
+  .ll-wave i{transition:left .15s linear}
+  .ll-wave:active :is(path,i){transition:none}
+}

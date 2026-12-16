@@ -27,3 +27,13 @@ test("calendar uses UTC, full runtime and a ten-minute alert", () => {
   assert.match(event, /DTSTART:20320229T063000Z\r\nDTEND:20320229T063410Z/);
   assert.match(event, /TRIGGER:-PT10M/);
 });
+
+test("a confirmed platform countdown extends the event and calendar", () => {
+  const schedule = getSchedule(iso, start + 250000, 120);
+  assert.equal(schedule.state, "live");
+  assert.equal(getSchedule(iso, start, 120).inLeadIn, true);
+  assert.equal(getSchedule(iso, start + 120000, 120).inLeadIn, false);
+  assert.equal(schedule.end, start + 370000);
+  assert.equal(getSchedule(iso, start + 370000, 120).state, "released");
+  assert.equal(getSchedule(iso, start, -1).state, "unconfirmed");
+});

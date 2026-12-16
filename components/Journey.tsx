@@ -71,12 +71,19 @@ export default function Journey() {
           {error && <span role="alert"><a href={r.audio.src}>Open audio file ↗</a></span>}
         </div>
         <div className="base">
-          <a href="#listen"><span aria-hidden="true">↓</span> Scroll to explore</a>
+          <a href="#listen"><span className="down" aria-hidden="true">↓</span> <span className="explore">Explore</span></a>
+          <div className="cable" aria-hidden="true">
+            <svg viewBox="0 0 32 36" width="27" height="31" fill="none">
+              <path d="M10 3h12M16 3v11" stroke="currentColor" strokeWidth="2"/>
+              <rect x="3" y="13" width="26" height="20" rx="4" fill="currentColor"/>
+              <path d="M6 16h5v9H6zm7 0h6v9h-6zm8 0h5v9h-5z" fill="#071421"/>
+            </svg>
+          </div>
           <div className="altitude">
             <svg width="72" height="30" viewBox="0 0 72 30" fill="none" stroke="currentColor" aria-hidden="true">
               <path d="m1 25 12-10 4 2L27 7l6 6L43 2l7 10 3-2 8 9 3-1 7 7M18 25l15-12 7 8 5-4 9 8M35 11l7-2 3 3 3-3"/>
             </svg>
-            2,350 m <b/> Top station
+            {r.descent.top.toLocaleString("en-US")} m <b/> Top station
           </div>
         </div>
       </section>
@@ -87,7 +94,14 @@ export default function Journey() {
       <FieldNotes/>
       <Premiere/>
     </main>
-    <footer><Mark/><nav aria-label="Footer">{nav}<a href="#credits">Film credits</a><a href="#main">Back to top ↑</a></nav>
+    <footer>
+      <a href="#main" className="signoff" aria-label={r.footer.signoff + " – back to top"}>
+        {r.footer.signoff} <span aria-hidden="true">↑</span>
+      </a>
+      <div className="colophon">
+        <Mark/>
+        <nav aria-label="Footer">{nav}<a href="#credits">Film credits</a></nav>
+      </div>
       <p>{r.footer.imprint}</p>
     </footer>
   </>;

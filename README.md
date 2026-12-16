@@ -55,3 +55,15 @@ The second pass screened 139 visible starred names. Source study only, no vendor
 | [transitions.dev](https://github.com/Jakubantalik/transitions.dev) | skills/transitions-dev/_root.css | Reuse the shared ease for dock and frame transitions (custom terms). |
 | [GSAP skills](https://github.com/greensock/gsap-skills) | skills/gsap-scrolltrigger/SKILL.md | Skip scroll pinning on short phones (MIT docs). |
 | [React Postprocessing](https://github.com/pmndrs/react-postprocessing) | src/EffectComposer.tsx | Avoid GPU frame loop for a single still (MIT). |
+
+### Final design pass
+
+The two station elevations frame the visitor's route. A brief SVG cable animation and fixed, named anchors keep the hero usable immediately. The closing illustration leaves space for the actual schedule. Set leadInSeconds in lib/schedule.ts only for a confirmed platform countdown; its duration is included in the calendar and the film start label.
+
+- [Details / Preymaker](https://www.details.so/inspo/site/preymaker-com) separates portfolio motion and navigation examples. Keep all controls visible without hover.
+- The supplied smoothy.federic.ooo failed to load. [Smooothy](https://smooothy.federic.ooo/) is a different spelling and documents snapping, drag strength and damping. One frame per horizontal gesture works here. annimate.com showed a domain sale page; no animation was sourced there.
+- [Osmo / Sony Walkman](https://www.osmo.supply/showcase/sony-walkman-2026) and [the project](https://sonywalkman.aiziza.com/) pair a music history with a numbered gallery. Keep explicit previous/next controls and no looping slideshow.
+- [MaxiBestOf](https://maxibestof.one/) provides section, type and palette studies. Compare [Silence Please](https://maxibestof.one/websites/81577-silence-please) and [Thick and Thin](https://maxibestof.one/websites/92170-thick-and-thin). The cool steel secondary text and ivory type keep amber distinctive against midnight.
+- [Stardew Valley](https://www.stardewvalley.net/press/) and [Shoelace](https://shoelace.style/components/copy-button) informed file details and feedback where the click happens.
+- [jakubkrehel/skills](https://github.com/jakubkrehel/skills) skills/better-accessibility/forms.md and skills/better-motion/icon-transitions.md informed focus restoration and fixed-width feedback. [Tweakpane](https://github.com/cocopon/tweakpane) packages/core/lib/sass/view/placeholder/_button.scss informed distinct control states. [Impeccable](https://github.com/pbakaus/impeccable) crates/html/tests/footer_headings.rs informed footer hierarchy.
+- CSS/SVG cover finite transitions. Motion and GSAP remain unused on these routes. Native scrolling preserves anchors without Lenis. No authored Lottie sequence or 3D scene warrants an extra player or Three.js renderer.
