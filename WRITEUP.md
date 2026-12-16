@@ -1,9 +1,13 @@
-# Submission write-up (draft)
+# Last Lift — TheMoonDevs submission
 
-I built the release page and put the idea machine inside it. Last Lift is a one-page site for a made-up single and short film: the cover, a preview player, a trailer loop, credits, links and a note from the director, and it works on phones. Its Launch kit panel turns a topic into YouTube titles, a description and hashtags for the release, using Claude or OpenAI with the key kept on the server, and a template mode when no key is set.
+[Live site](https://last-lift-orpin.vercel.app/) · [Release kit](https://last-lift-orpin.vercel.app/release-kit)
 
-UI/UX choices: I studied album sites on Awwwards (Önnu Jónu Son, David Kushner, Emmit Fenn, Audiograph) before the final design. The page opens on the film itself with the title centred over it, the places to listen are set large beside the sleeve as the vinyl slides out, the colour moves from night to paper and back like chapters, and the player's bars move with the music. The Launch kit stacks its titles large, each with its length and whether it shows in full on a phone, and the footer is the back of a postcard. One serif typeface, newsprint grey with a brass accent, and no gradients or shadows. Each section has its own phone layout.
+Last Lift imagines a single and short film by Halden, a fictional artist. On the night the lifts close for winter, the operator takes the final cable car down alone. I wanted visitors to feel the distance of that ride. At the top, the village is a thin line of lights. By the end, you can see the snow on individual roofs.
 
-Tools: Next.js, React, TypeScript, GSAP with ScrollTrigger, React Bits (SplitText, CircularText, ScrollReveal, ScrollVelocity, CountUp, DecryptedText, Noise), transitions.dev's icon and text swaps, the tasteskill design system, and the claude-youtube SEO rules. The art, trailer loop and audio are placeholders I generated in code.
+The descent runs from **2,350 m to 840 m**. Scrolling moves through five stills, with a slow push-in on desktop. The altitude follows scroll progress. With reduced motion enabled, the images appear in order without animation.
 
-Next I'd add a real trailer embed and streaming links, a way to save and compare launch kits, and thumbnail text ideas.
+I kept the original alpine opening and its two choices, listen or watch. I redesigned the record sleeve, player layout and film screening around the same orange cabin. The trailer poster puts you inside, looking through the operator’s window. In this branch, the director’s note sits on warm ivory paper, and the Premiere section closes on the village road.
+
+I used OpenAI Codex for implementation and review, and ChatGPT image generation for the new artwork. The site uses Next.js, React, TypeScript and CSS. I used FFmpeg to animate six stills and add the instrumental demo, then checked the site with Playwright, Lighthouse and Impeccable.
+
+The credits are fictional. The 48-second audio preview and 24-second trailer are samples. The premiere date and streaming links remain unconfirmed.
