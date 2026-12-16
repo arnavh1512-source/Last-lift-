@@ -64,10 +64,10 @@ export default function Premiere() {
 
   return (
     <section id="premiere" aria-labelledby="premiere-title">
-      <small>Film premiere</small>
+      <small>Last Lift · Short film</small>
       <h2 id="premiere-title" aria-live="polite">
         {now !== null && state === "live" ? "Now playing" :
-          now !== null && state === "released" ? "Film released" : "Last Lift"}
+          now !== null && state === "released" ? "Film released" : "Premiere"}
       </h2>
       {schedule.state === "unconfirmed" ? (
         <p>The premiere date and time are still to be confirmed.</p>

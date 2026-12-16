@@ -1,0 +1,32 @@
+#story{background:#eeede7;color:var(--night)}
+#story .spread{padding-bottom:5vw}
+#story .spread p,#story small{color:#344b62}
+#story small:before{background:#bf500c}
+#story :focus-visible{outline-color:#23466b}
+#story figure{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(215px,1fr);gap:5%;align-items:stretch}
+.frames{display:grid;overflow:hidden;touch-action:pan-y pinch-zoom;aspect-ratio:1.65;background:var(--night);align-self:center}
+.frames img{grid-area:1/1;width:100%;height:100%;min-height:0;opacity:1;transition:opacity .5s var(--ease)}
+.frames img[aria-hidden=true]{opacity:0}
+#story figcaption{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:26px;padding:2vw 0}
+#story h3{margin:0;font:400 clamp(34px,3.6vw,62px)/1.03 var(--display);letter-spacing:-.04em}
+#story figcaption p{margin:16px 0 24px;font-size:18px}
+#story figcaption strong+div{font-size:14px;color:#3d5367}
+.flip{display:flex;gap:18px;align-items:center;font-size:13px;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.flip button{border-color:#30475c}
+.flip button:hover{background:var(--night);color:var(--paper)}
+#letter{width:min(84%,1280px);margin:clamp(48px,7vw,120px) auto 0;border-top:1px solid #a2acb3;padding:clamp(54px,7vw,106px) 0;display:grid;grid-template-columns:38% 54%;column-gap:8%}
+#letter h2{font-size:clamp(42px,4.6vw,85px);margin:0 0 20px}
+#letter div+div p{font:clamp(19px,1.55vw,26px)/1.65 Georgia,serif;margin-bottom:1em}
+#letter blockquote{grid-column:1/-1;margin:5vw auto 0;max-width:30ch;text-align:center;font:400 italic clamp(31px,3.55vw,66px)/1.2 var(--display);letter-spacing:-.035em}
+#letter cite{display:block;font:500 15px/1.6 var(--font-text,Arial),sans-serif;letter-spacing:.02em;margin-top:25px}
+@media(max-width:760px){
+  #story .spread{padding-bottom:35px}
+  #story .spread p{margin:0}
+  #story figure,#letter{width:88%;display:block}
+  .frames{aspect-ratio:1.43}
+  #story figcaption{padding:0;flex-direction:column}
+  #story figcaption small{display:none}
+  .flip{width:100%;justify-content:space-between;border-bottom:1px solid #9dabb5;padding:12px 0}
+  #letter div:first-child{margin-bottom:30px}
+  #letter blockquote{margin-top:40px}
+}

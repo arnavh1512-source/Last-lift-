@@ -20,12 +20,12 @@ h1,h2{font:400 clamp(54px,6vw,108px)/1.08 var(--display);letter-spacing:-.055em}
 .skip{position:fixed;z-index:5;left:1rem;top:1rem;padding:1rem;background:var(--night);transform:translateY(-180%)}
 .skip:focus{transform:none}
 .hero{
-  min-height:max(690px,100svh);position:relative;isolation:isolate;
+  min-height:max(570px,100svh);position:relative;isolation:isolate;
   display:grid;grid-template-rows:auto 1fr auto;padding:0 var(--edge);
   overflow:hidden;background:#061626
 }
 .scene,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-position:68% center}
-.hero:after{content:"";z-index:-1;background:linear-gradient(180deg,#020e1e85,transparent 25%,transparent 62%,#020b16d9),linear-gradient(90deg,#06132580,transparent 69%)}
+.hero:after{content:"";z-index:-1;background:linear-gradient(180deg,#020e1e85,transparent 25%,transparent 62%,#071421),linear-gradient(90deg,#06132580,transparent 69%)}
 .hero header,.base,.brand,.sound,.actions,.primary,.secondary,.base a,.altitude,nav,figcaption,footer{
   display:flex;align-items:center
 }
@@ -35,7 +35,7 @@ h1,h2{font:400 clamp(54px,6vw,108px)/1.08 var(--display);letter-spacing:-.055em}
 .hero nav{position:absolute;left:50%;transform:translateX(-50%)}
 nav{gap:clamp(24px,3vw,65px);font-size:15px;font-weight:500}
 nav a,.sound{padding:12px 0}
-nav a:hover,.sound:hover,.base a:hover,.note:hover,.stream:hover{color:var(--orange)}
+nav a:hover,.sound:hover,.base a:hover,.stream:hover{color:var(--orange)}
 .sound{gap:12px;font-size:14px;min-width:100px;justify-content:flex-end}
 .bars{display:flex;align-items:center;gap:3px;height:22px}
 .bars i{height:7px;width:2px;background:var(--orange);border-radius:5px}
@@ -52,16 +52,16 @@ small{color:#ffab74;display:flex;align-items:center;gap:16px;margin-bottom:24px}
 h1{font-size:clamp(104px,12.3vw,235px);line-height:1.06;letter-spacing:-.065em;margin-left:-.045em;font-optical-sizing:auto}
 .opening p{font-size:clamp(19px,1.55vw,29px);margin-top:16px;color:#e1e9f0;letter-spacing:.005em}
 .actions{gap:15px;flex-wrap:wrap;margin-top:38px}
-.primary,.secondary,.poster span{min-height:54px;padding:0 29px;border-radius:100px;justify-content:center;gap:11px;font-size:15px;font-weight:600}
+.primary,.secondary{min-height:54px;padding:0 29px;border-radius:100px;justify-content:center;gap:11px;font-size:15px;font-weight:600}
 .primary{background:var(--orange);color:#091623;min-width:162px}
-.secondary,.poster span{border:1px solid #ffffff9c;background:#07142140;backdrop-filter:blur(10px)}
+.secondary{border:1px solid #ffffff9c;background:#07142140;backdrop-filter:blur(10px)}
 .primary:hover{background:#ffae77;transform:translateY(-2px)}
-.secondary:hover,.poster:hover span{background:#f8f6ed;color:var(--night)}
+.secondary:hover{background:#f8f6ed;color:var(--night)}
 .base{padding:25px 0 4.5vh;font-size:10px;letter-spacing:.17em}
 .base a,.altitude{gap:15px}
 .base a span,figcaption button{display:grid;place-items:center;border:1px solid #ffffff70;border-radius:50%;height:44px;width:44px;font:22px Arial;letter-spacing:0}
 .altitude b{width:34px;height:1px;background:var(--orange)}
-.spread,figure,#letter{width:min(84%,1280px);margin:auto}
+.spread,figure{width:min(84%,1280px);margin:auto}
 .spread{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:9%;padding:clamp(78px,10vw,164px) 0}
 .cover{width:100%;height:auto}
 .spread p,#premiere p{font-size:clamp(17px,1.3vw,22px);color:#c1cfdb;max-width:49ch;line-height:1.65;margin:26px 0}
@@ -72,20 +72,6 @@ dl{margin:32px 0 0}
 dl div{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-top:1px solid #ffffff38}
 dt{color:#c1cfdb}
 dd{text-align:right}
-#watch{background:#0e2236;padding-bottom:8vw}
-#watch .spread,#story .spread{padding-bottom:5vw}
-.poster{display:grid;position:relative;width:min(84%,1280px);margin:auto;place-items:center}
-.poster img,figure img{width:100%;aspect-ratio:2.15}
-.poster span{position:absolute;display:flex;align-items:center;background:#071421ad}
-#story{background:#ebeae5;color:var(--night)}
-#story small,#story .spread p{color:#30475c}
-#story small:before{background:#bc4d0a}
-#story :focus-visible{outline-color:#23466b}
-figcaption{padding:20px 0;text-align:center;gap:16px}
-figcaption button{border-color:#30475c;flex:none}
-figcaption button:hover{background:#d4dbe0}
-#letter{max-width:720px;padding:7vw 0 10vw}
-#letter p{font:clamp(22px,2vw,33px)/1.55 Georgia,serif;margin-bottom:1em}
 #premiere{text-align:center;padding:clamp(95px,12vw,230px) var(--edge);background:linear-gradient(#07142199,#071421eb),url(/media/still-valley.jpg) center/cover}
 #premiere small,#premiere .actions{justify-content:center}
 #premiere small:before{display:none}
@@ -94,17 +80,11 @@ figcaption button:hover{background:#d4dbe0}
 footer{padding:65px var(--edge);flex-wrap:wrap;gap:32px}
 footer nav{flex-wrap:wrap;gap:10px 28px}
 footer p{width:100%;border-top:1px solid #ffffff35;padding-top:24px;font-size:13px;color:#bbc8d5}
-dialog{padding:0 0 14px;width:min(96vw,1080px);border:none;background:var(--night);color:var(--paper)}
-dialog::backdrop{background:#000d}
-dialog button{display:block;margin-left:auto;padding:16px 24px}
-dialog video,iframe{width:100%;aspect-ratio:16/9;max-height:75vh;object-fit:contain;border:none}
-dialog p{padding:16px}
-dialog a{text-decoration:underline}
 @keyframes arrive{from{opacity:0;transform:translateY(18px)}}
 @keyframes settle{from{transform:scale(1.04)}}
 @keyframes pulse{to{transform:scaleY(.3)}}
 @media(prefers-reduced-motion:no-preference){
-  .scene{animation:settle 3.6s var(--ease)}
+  .scene{transform-origin:79.5% 49%;animation:settle 4.5s var(--ease)}
   .opening>*{animation:arrive .85s var(--ease) backwards}
   .opening h1{animation-delay:80ms}
   .opening p{animation-delay:160ms}
@@ -125,12 +105,12 @@ dialog a{text-decoration:underline}
 }
 @media(max-aspect-ratio:6/5){.scene{object-position:82% center}}
 @media(max-width:760px), (max-aspect-ratio:4/5){
-  .hero{min-height:max(730px,100svh)}
+  .hero{min-height:max(550px,100svh)}
   .hero header{height:108px;align-items:flex-start;padding-top:16px}
   .brand{min-height:44px}
   .hero nav{top:61px;width:100%;justify-content:space-between;gap:0;font-size:14px}
   .scene{height:74%;object-position:88% center}
-  .hero:after{background:linear-gradient(#051322d9,transparent 29%,#0513221a 38%,#061626 74%)}
+  .hero:after{background:linear-gradient(#051322d9,transparent 29%,#0513221a 38%,#061626 74%,#071421)}
   .opening{align-self:end;margin:0 0 3vh}
   .opening small{font-size:10px;letter-spacing:.14em;gap:10px;margin-bottom:13px}
   :where(#main) small:before{width:28px}
@@ -142,15 +122,10 @@ dialog a{text-decoration:underline}
   .altitude svg{display:none}
   .altitude,.base a{gap:8px}
   .altitude b{width:17px}
+}
+@media(max-width:760px){
   .spread{grid-template-columns:100%;gap:28px;padding:68px 0}
   .cover{max-width:500px;margin:auto}
-  #watch .spread,#story .spread{padding-bottom:36px}
-  #credits dl,#story .spread p{margin:0}
-  .poster,figure,#letter{width:88%}
-  .poster img,figure img{aspect-ratio:1.45}
-  figcaption{font-size:13px}
-  #letter{padding:60px 0 90px}
-  #watch{padding-bottom:68px}
 }
 @media(max-width:410px){
   .altitude{font-size:0;gap:0}
@@ -164,4 +139,55 @@ dialog a{text-decoration:underline}
   .opening .actions{gap:6px}
   .opening button{padding:0 10px;gap:5px}
   .opening small{font-size:9px}
+}
+
+/* A single brief layer of drifting snow. The underlying still remains visible. */
+@media(prefers-reduced-motion:no-preference){
+  .flurries{
+    position:absolute;inset:-90px -40px;pointer-events:none;opacity:0;z-index:-1;
+    background:
+      radial-gradient(circle at 12% 37%,#fff 1px,transparent 2px) 0 0/197px 243px,
+      radial-gradient(circle at 61% 72%,#e2f4ff 1px,transparent 3px) 0 0/413px 347px,
+      radial-gradient(circle at 84% 21%,#fff .8px,transparent 1.8px) 0 0/159px 177px;
+    animation:snowfall 4.8s linear;
+  }
+}
+@keyframes snowfall{
+  0%{transform:translate(26px,-86px)}
+  23%,65%{opacity:.48}
+  100%{transform:translate(-25px,86px)}
+}
+.hero .sound{font-variant-numeric:tabular-nums;text-shadow:0 1px 5px #061626}
+.hero .opening [role=alert]{display:block;padding-top:12px;text-decoration:underline}
+.hero h1{letter-spacing:-.053em;font-variation-settings:"opsz" 54}
+@media(max-height:700px) and (orientation:portrait){
+  .hero header{height:88px;padding-top:4px}
+  .hero nav{top:45px}
+  .opening{margin-bottom:6px}
+  .opening p{font-size:16px;margin-top:5px}
+  .opening .actions{margin-top:16px}
+  .opening small{margin-bottom:5px}
+  .hero h1{font-size:min(19vw,12svh)}
+  .base{padding:8px 0}
+  .scene{height:67%}
+  .hero:after{background:linear-gradient(#051322da,transparent 30%,#05132230 38%,#071421 67%)}
+}
+@media(max-height:510px) and (orientation:landscape){
+  .hero{min-height:max(320px,100svh);padding:0 4vw}
+  .hero header{height:52px;padding:0;align-items:center}
+  .hero nav{position:static;transform:none;width:auto;gap:16px;font-size:13px}
+  .brand{font-size:14px}
+  .hero .sound,.base{display:none}
+  .hero{grid-template-rows:auto 1fr}
+  .scene{height:100%;object-position:80% center}
+  .hero:after{background:linear-gradient(90deg,#051322ba,transparent 85%),linear-gradient(#05132299,transparent 30%,transparent 75%,#071421)}
+  .opening{align-self:center;margin:0 0 3vh}
+  .opening small{font-size:9px;margin-bottom:4px}
+  .hero h1{font-size:min(14vw,24svh)}
+  .opening p{font-size:16px;margin-top:6px}
+  .opening .actions{margin-top:15px;gap:9px}
+  .opening button{min-width:0;min-height:44px;padding:0 13px;gap:6px;font-size:13px}
+}
+@media(max-width:540px) and (orientation:landscape){
+  .hero .brand{font-size:0;gap:0}
 }
