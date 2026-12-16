@@ -35,3 +35,35 @@ Screened 140 public stars by name at [the connected profile](https://github.com/
 - [React Bits](https://github.com/DavidHDev/react-bits) — src/content/TextAnimations/BlurText/BlurText.jsx and src/demo/TextAnimations/BlurTextDemo.jsx. Stagger one entrance by reading order. Use whole lines with CSS and keep content visible without scroll triggers.
 - [transitions.dev](https://github.com/Jakubantalik/transitions.dev) — skills/transitions-dev/_root.css and agent/test/components/modal-tuned/styles.css. Shared ease-out curve and 250 ms dialog entrance with reduced-motion override.
 - [React Postprocessing](https://github.com/pmndrs/react-postprocessing) — src/EffectComposer.tsx. Per-frame compositing and pass management add cost for a static scene. Serve a single WebP with a finite transform instead.
+
+## Iteration 2 | Playback and illustrated journey
+
+The first redesign's live desktop composition, keyboard focus return, anchors, release state and separate kit were worth keeping. The header duplicated Play, native audio was stranded below the artwork on phones, the short trailer lacked a duration, and the carousel offered little production context. A 730px hero floor pushed both actions below short screens. Improvements keep the original WebP, clip, sleeve, MP3, illustrations and stack.
+
+- [Sigur Rós, Route One](https://sigurros.com/film/route-one/) and [NOWNESS](https://www.nowness.com/films/desk-distractions-sam-nicklin/) connect the making of the work to the landscape. Use the five stills in order and let the director's closing words stand alone.
+- [A24, Past Lives](https://a24films.com/films/past-lives) separates clip lengths from the film. [Video loading](https://web.dev/articles/lazy-loading-video) supports mounting the viewer only after a click. The 10s silent clip has a text alternative, status messages, and browser fullscreen controls. No extra video runtime.
+- [WaveSurfer](https://wavesurfer.xyz/docs/) and [WAI seek example](https://www.w3.org/WAI/ARIA/apg/patterns/slider/examples/slider-seek/) informed the played region and native range. The existing MP3 drives one clock; regenerate amplitudes in Listening.tsx if it changes. Mute and device volume avoid relying on programmatic mobile volume.
+- [Responsive art direction](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images#art_direction) informed the cabin focal point and short viewport layout. Limit snow to a finite CSS entrance and honor reduced motion.
+
+The second pass screened 139 visible starred names. Source study only, no vendored code or new packages.
+
+| Project | Source reviewed | Decision |
+| --- | --- | --- |
+| [Remotion](https://github.com/remotion-dev/remotion) | packages/media-utils/src/get-waveform-portion.ts, get-wave-form-samples.ts and packages/docs/docs/get-waveform-portion.mdx | Precompute normalized absolute amplitudes. No client decoding work for visualization or Remotion runtime (tiered license). |
+| [React Bits](https://github.com/DavidHDev/react-bits) | src/content/Components/Carousel/Carousel.jsx, src/demo/Components/CarouselDemo.jsx | Reject vertical swipes and respect reduced motion (MIT with Commons Clause). |
+| [OpenCut](https://github.com/OpenCut-app/OpenCut) | apps/web/src/components/ui/carousel.tsx | Local arrow keys and named carousel (MIT). |
+| [transitions.dev](https://github.com/Jakubantalik/transitions.dev) | skills/transitions-dev/_root.css | Reuse the shared ease for dock and frame transitions (custom terms). |
+| [GSAP skills](https://github.com/greensock/gsap-skills) | skills/gsap-scrolltrigger/SKILL.md | Skip scroll pinning on short phones (MIT docs). |
+| [React Postprocessing](https://github.com/pmndrs/react-postprocessing) | src/EffectComposer.tsx | Avoid GPU frame loop for a single still (MIT). |
+
+### Final design pass
+
+The two station elevations frame the visitor's route. A brief SVG cable animation and fixed, named anchors keep the hero usable immediately. The closing illustration leaves space for the actual schedule. Set leadInSeconds in lib/schedule.ts only for a confirmed platform countdown; its duration is included in the calendar and the film start label.
+
+- [Details / Preymaker](https://www.details.so/inspo/site/preymaker-com) separates portfolio motion and navigation examples. Keep all controls visible without hover.
+- The supplied smoothy.federic.ooo failed to load. [Smooothy](https://smooothy.federic.ooo/) is a different spelling and documents snapping, drag strength and damping. One frame per horizontal gesture works here. annimate.com showed a domain sale page; no animation was sourced there.
+- [Osmo / Sony Walkman](https://www.osmo.supply/showcase/sony-walkman-2026) and [the project](https://sonywalkman.aiziza.com/) pair a music history with a numbered gallery. Keep explicit previous/next controls and no looping slideshow.
+- [MaxiBestOf](https://maxibestof.one/) provides section, type and palette studies. Compare [Silence Please](https://maxibestof.one/websites/81577-silence-please) and [Thick and Thin](https://maxibestof.one/websites/92170-thick-and-thin). The cool steel secondary text and ivory type keep amber distinctive against midnight.
+- [Stardew Valley](https://www.stardewvalley.net/press/) and [Shoelace](https://shoelace.style/components/copy-button) informed file details and feedback where the click happens.
+- [jakubkrehel/skills](https://github.com/jakubkrehel/skills) skills/better-accessibility/forms.md and skills/better-motion/icon-transitions.md informed focus restoration and fixed-width feedback. [Tweakpane](https://github.com/cocopon/tweakpane) packages/core/lib/sass/view/placeholder/_button.scss informed distinct control states. [Impeccable](https://github.com/pbakaus/impeccable) crates/html/tests/footer_headings.rs informed footer hierarchy.
+- CSS/SVG cover finite transitions. Motion and GSAP remain unused on these routes. Native scrolling preserves anchors without Lenis. No authored Lottie sequence or 3D scene warrants an extra player or Three.js renderer.

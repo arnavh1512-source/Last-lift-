@@ -18,10 +18,10 @@ export default function ReleaseKit() {
         <h1>Release kit</h1>
         <p>Sample release. Check names, media and timing before publishing.</p>
         <nav aria-label="Download media">
-          <a href={r.cover.src} download>Cover art ↓ JPG</a>
-          <a href={r.trailer.poster} download>Film poster ↓ JPG</a>
-          <a href={r.trailer.src} download>Trailer ↓ MP4</a>
-          <a href={r.audio.src} download>Preview ↓ MP3</a>
+          <a href={r.cover.src} download>Cover art <span>JPG · 329 kB ↓</span></a>
+          <a href={r.trailer.poster} download>Film poster <span>JPG · 124 kB ↓</span></a>
+          <a href={r.trailer.src} download>Trailer <span>MP4 · 1.12 MB ↓</span></a>
+          <a href={r.audio.src} download>Audio preview <span>MP3 · 769 kB ↓</span></a>
         </nav>
       </header>
       <LaunchKit

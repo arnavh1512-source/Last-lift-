@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { demoKit, FORMATS, TONES, LIMITS, type Format, type Kit, type KitRequest, type Tone } from "@/lib/launchKit";
 
 type Props = {
@@ -16,16 +16,26 @@ export default function LaunchKit({ base, defaultTopic, background }: Props) {
   const [draft, setDraft] = useState({ topic, format, tone });
   const [kit, setKit] = useState<Kit>(() => demoKit({ ...base, ...draft }));
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("");
+  const brief = useRef<HTMLTextAreaElement>(null);
+  const [invalid, setInvalid] = useState(false);
+  const [feedback, setFeedback] = useState<{label: string; success: boolean} | null>(null);
+
+  useEffect(() => {
+    if (!feedback) return;
+    const timer = window.setTimeout(() => setFeedback(null), feedback.success ? 2200 : 10000);
+    return () => window.clearTimeout(timer);
+  }, [feedback]);
 
   async function write(e: React.FormEvent) {
     e.preventDefault();
+    if (busy) return;
     if (topic.trim().length < 3) {
-      setMessage("Describe the release in a few words first.");
+      setInvalid(true);
+      brief.current?.focus?.();
       return;
     }
     const request = { topic: topic.trim(), format, tone };
-    setMessage("");
+    setFeedback(null);
     setBusy(true);
     try {
       const res = await fetch("/api/launch-kit", {
@@ -44,11 +54,12 @@ export default function LaunchKit({ base, defaultTopic, background }: Props) {
   }
 
   async function copy(label: string, text: string) {
+    if (busy) return;
     try {
       await navigator.clipboard.writeText(text);
-      setMessage(`Copied ${label.toLowerCase()}.`);
+      setFeedback({label, success: true});
     } catch {
-      setMessage("Clipboard blocked. Select the text manually or download the kit.");
+      setFeedback({label, success: false});
     }
   }
 
@@ -72,15 +83,23 @@ export default function LaunchKit({ base, defaultTopic, background }: Props) {
   const all = [["YouTube titles", kit.titles.join("\n")], ...sections]
     .map(([label, body]) => `${label}\n${body}`).join("\n\n");
   const copyButton = (label: string, text: string) => (
-    <button type="button" onClick={() => copy(label, text)} aria-label={`Copy ${label}`}>Copy</button>
+    <button type="button" className="kit-copy" aria-disabled={busy}
+      onClick={() => copy(label, text)} aria-label={feedback?.label === label && feedback.success ? `Copied ${label}` : `Copy ${label}`}>
+      {feedback?.label === label && feedback.success ? "Copied" : "Copy"}
+    </button>
   );
+
+  const fallback = (label: string) => feedback?.label === label && !feedback.success &&
+    <p className="kit-error">Clipboard blocked. Select the text manually or download the TXT file.</p>;
 
   return (
     <div className="kit-grid">
       <form onSubmit={write}>
         <label htmlFor="kit-topic">Release brief</label>
-        <textarea id="kit-topic" value={topic} maxLength={LIMITS.topic} rows={5}
-          onChange={e => setTopic(e.target.value)} disabled={busy} aria-describedby="kit-limit" />
+        <textarea ref={brief} id="kit-topic" aria-invalid={invalid} value={topic} maxLength={LIMITS.topic} rows={5}
+          onChange={e => { setTopic(e.target.value); setInvalid(false); }} disabled={busy}
+          aria-describedby={invalid ? "kit-error kit-limit" : "kit-limit"} />
+        {invalid && <p className="kit-error" id="kit-error" role="alert">Enter at least three characters for the release brief.</p>}
         <p id="kit-limit">{topic.length} / {LIMITS.topic} characters</p>
         <fieldset disabled={busy}>
           <legend>Format</legend>
@@ -100,7 +119,7 @@ export default function LaunchKit({ base, defaultTopic, background }: Props) {
             </label>
           ))}
         </fieldset>
-        <button disabled={busy} type="submit">{busy ? "Writing…" : "Update copy"}</button>
+        <button aria-disabled={busy} type="submit">{busy ? "Writing…" : "Update copy"}</button>
         <p role="status">{busy ? "Preparing drafts…" : kit.note || (kit.mode === "ai"
           ? "AI-assisted YouTube copy. Review before publishing."
           : "Drafts use release templates.")}</p>
@@ -108,27 +127,35 @@ export default function LaunchKit({ base, defaultTopic, background }: Props) {
       <section aria-label="Drafts" aria-busy={busy}>
         <div className="kit-row">
           <h2>Drafts</h2>
-          <button onClick={() => copy("all drafts", all)}>Copy all</button>
-          <a download="last-lift.txt" href={`data:text/plain;charset=utf-8,${encodeURIComponent(all)}`}>Download ↓ TXT</a>
+          <button className="kit-copy" aria-disabled={busy} aria-label={feedback?.label === "all drafts" && feedback.success ? "Copied all" : "Copy all"} onClick={() => copy("all drafts", all)}>
+            {feedback?.label === "all drafts" && feedback.success ? "Copied" : "Copy all"}
+          </button>
+          <a aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); }} download="last-lift.txt" href={`data:text/plain;charset=utf-8,${encodeURIComponent(all)}`}>Download ↓ TXT</a>
         </div>
+        {fallback("all drafts")}
         <article>
           <h3>YouTube titles</h3>
           {kit.titles.map((t, i) => (
-            <div className="kit-row" key={i}>
-              <p>{t}<span>{t.length} characters{t.length > 50 ? " · May truncate on small screens" : ""}</span></p>
-              {copyButton(`title ${i + 1}`, t)}
+            <div key={i}>
+              <div className="kit-row">
+                <p>{t}<span>{t.length} characters{t.length > 50 ? " · May truncate on small screens" : ""}</span></p>
+                {copyButton(`title ${i + 1}`, t)}
+              </div>
+              {fallback(`title ${i + 1}`)}
             </div>
           ))}
         </article>
         {sections.map(([label, text]) => (
           <article key={label}>
             <div className="kit-row"><h3>{label}</h3>{copyButton(label, text)}</div>
+            {fallback(label)}
             <p>{text}</p>
           </article>
         ))}
       </section>
       <div className="kit-feedback" role="status">
-        {message && <button onClick={() => setMessage("")}>{message} ×</button>}
+        {feedback && (feedback.success ? `Copied ${feedback.label.toLowerCase()}.`
+          : "Clipboard blocked. Select the text manually or download the TXT file.")}
       </div>
     </div>
   );

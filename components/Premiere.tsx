@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { release } from "@/content/release";
 import { calendarEvent, countdown, getSchedule, premiere } from "../lib/schedule";
 
 const dateFormat = new Intl.DateTimeFormat(undefined, {
@@ -12,7 +13,7 @@ export default function Premiere() {
   const [now, setNow] = useState<number | null>(null);
   const [hideTimer, setHideTimer] = useState(false);
   const [notice, setNotice] = useState("");
-  const schedule = getSchedule(premiere.startsAt, now ?? 0);
+  const schedule = getSchedule(premiere.startsAt, now ?? 0, premiere.leadInSeconds);
   const state = schedule.state;
   const watch = /^https:\/\//i.test(premiere.url) ? premiere.url : "";
 
@@ -64,39 +65,42 @@ export default function Premiere() {
 
   return (
     <section id="premiere" aria-labelledby="premiere-title">
-      <small>Film premiere</small>
-      <h2 id="premiere-title" aria-live="polite">
-        {now !== null && state === "live" ? "Now playing" :
-          now !== null && state === "released" ? "Film released" : "Last Lift"}
-      </h2>
-      {schedule.state === "unconfirmed" ? (
-        <p>The premiere date and time are still to be confirmed.</p>
-      ) : now === null ? (
-        <p>Checking the premiere time…</p>
-      ) : (
-        <>
-          <p>
-            {state === "released" ? "Premiered " : ""}
-            <time dateTime={premiere.startsAt}>
-              {dateFormat.format(schedule.start)}
-            </time>
-          </p>
-          {state === "upcoming" && <>
-            {!hideTimer && <p className="countdown" role="timer">{countdown(schedule.seconds)}</p>}
-            <button className="timer-toggle" onClick={() => setHideTimer(v => !v)}>
-              {hideTimer ? "Show" : "Hide"} countdown
-            </button>
-          </>}
-        </>
-      )}
-      <div className="actions">
-        {watch && <a className="primary" href={watch}>{state === "released" ? "Watch film" : state === "live" ? "Watch now" : "Visit premiere"}</a>}
-        {now !== null && state === "upcoming" && (
-          <button className={watch ? "secondary" : "primary"} onClick={remind}>Add to calendar</button>
+      <img className="valley" loading="lazy" alt="" src={release.credits[3].still}/>
+      <div className="arrival">
+        <small>{release.descent.valley} m · Valley station</small>
+        <h2 id="premiere-title" aria-live="polite">
+          {now !== null && schedule.state === "live" ? (schedule.inLeadIn ? "Premiere live" : "Now playing") :
+            now !== null && state === "released" ? "Film released" : "Premiere"}
+        </h2>
+        {schedule.state === "unconfirmed" ? (
+          <p>The film’s premiere date and time have yet to be announced.</p>
+        ) : now === null ? (
+          <p>Checking the premiere time…</p>
+        ) : (
+          <>
+            <p>
+              {state === "released" ? "Premiered " : ""}
+              <time dateTime={premiere.startsAt}>
+                {dateFormat.format(schedule.start)}
+              </time>
+            </p>
+            {state === "upcoming" && <>
+              {!hideTimer && <p className="countdown" role="timer">{countdown(schedule.seconds)}</p>}
+              <button className="timer-toggle" onClick={() => setHideTimer(v => !v)}>
+                {hideTimer ? "Show" : "Hide"} countdown
+              </button>
+            </>}
+          </>
         )}
-        <button className="secondary" onClick={share}>Share Last Lift</button>
+        <div className="actions">
+          {watch && <a className="primary" href={watch}>{state === "released" ? "Watch film" : state === "live" ? "Watch now" : "Visit premiere"}</a>}
+          {now !== null && state === "upcoming" && (
+            <button className={watch ? "secondary" : "primary"} onClick={remind}>Add to calendar</button>
+          )}
+          <button className="secondary" onClick={share}>Share Last Lift</button>
+        </div>
+        <p role="status">{notice}</p>
       </div>
-      <p role="status">{notice}</p>
     </section>
   );
 }

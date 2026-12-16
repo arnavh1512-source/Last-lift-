@@ -1,18 +1,18 @@
 // Fill only after the release owner confirms both the day and time.
 // startsAt must be ISO 8601 with Z or an explicit ±HH:MM offset.
-export const premiere = { startsAt: "", url: "" };
+export const premiere = { startsAt: "", url: "", leadInSeconds: 0 };
 
 const runtimeMs = 250_000;
 
-export function getSchedule(iso: string, nowMs: number) {
+export function getSchedule(iso: string, nowMs: number, leadInSeconds = 0) {
   const match = /^(\d{4}-\d{2}-\d{2})T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d{1,3})?)?(?:Z|[+-](?:(?:0\d|1[0-3]):[0-5]\d|14:00))$/.exec(iso);
   const start = Date.parse(iso);
-  if (!match || !Number.isFinite(start) || new Date(match[1]).toISOString().slice(0, 10) !== match[1]) {
+  if (!Number.isSafeInteger(leadInSeconds) || leadInSeconds < 0 || leadInSeconds > 86400 || !match || !Number.isFinite(start) || new Date(match[1]).toISOString().slice(0, 10) !== match[1]) {
     return { state: "unconfirmed" } as const;
   }
-  const end = start + runtimeMs;
+  const end = start + leadInSeconds * 1000 + runtimeMs;
   const state = nowMs < start ? "upcoming" : nowMs < end ? "live" : "released";
-  return { state, start, end, seconds: Math.max(0, Math.ceil((start - nowMs) / 1000)) } as const;
+  return { state, start, end, inLeadIn: state === "live" && nowMs < start + leadInSeconds * 1000, seconds: Math.max(0, Math.ceil((start - nowMs) / 1000)) } as const;
 }
 
 export function countdown(seconds: number) {
