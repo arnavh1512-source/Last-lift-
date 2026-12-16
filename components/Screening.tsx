@@ -78,7 +78,7 @@ export default function Screening({ open, watch, close }: Props) {
         <div className="screening-intro">
           <div>
             <small>{title} · {facts[2].value}</small>
-            <h2 id="screening-title">The short <em>film</em></h2>
+            <h2 id="screening-title">The short film</h2>
           </div>
           <p>On the night the lifts close for winter, the operator takes the last cabin down alone.
             Filmed from the cabin, the short lasts exactly as long as the ride.</p>

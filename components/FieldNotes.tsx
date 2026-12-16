@@ -85,7 +85,7 @@ export default function FieldNotes() {
 
   return <section id="story" aria-labelledby="story-heading">
     <div className="story-head">
-      <div><h2 id="story-heading">The <em>descent</em></h2><div className="route">{metres(top)}<i/>{metres(valley)}</div></div>
+      <div><h2 id="story-heading">The descent</h2><div className="route">{metres(top)}<i/>{metres(valley)}</div></div>
       <p>A week after the recording, the crew returned to the same cable. From the platform, they could see the cabin’s amber glow through the curved row of windows.</p>
     </div>
     <div className={moving ? "ride moving" : "ride"} ref={track}>
@@ -140,7 +140,7 @@ export default function FieldNotes() {
     <article id="letter">
       <div>
         <small>From the cabin</small>
-        <h2>Director’s <em>note</em></h2>
+        <h2>Director’s note</h2>
         <p>{r.letter.name}</p>
       </div>
       <div>{r.letter.paragraphs.slice(0,-1).map(p=><p key={p}>{p}</p>)}</div>

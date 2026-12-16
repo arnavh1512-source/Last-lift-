@@ -1,5 +1,4 @@
 "use client";
-import RideImage from "./RideImage";
 
 import { useEffect, useState } from "react";
 import { release } from "@/content/release";
@@ -66,7 +65,9 @@ export default function Premiere({watchTrailer}: {watchTrailer: () => void}) {
 
   return (
     <section id="premiere" aria-labelledby="premiere-title">
-      <RideImage className="valley" shot="arrival" alt="" />
+      <div className="valley">
+        <img loading="lazy" src="/media/ride/valley.webp" width="1920" height="819" alt="" />
+      </div>
       <div className="arrival">
         <small>{release.descent.valley} m · Valley station</small>
         <h2 id="premiere-title" aria-live="polite">
