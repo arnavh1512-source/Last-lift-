@@ -1,6 +1,6 @@
 # Last Lift
 
-A fictional Halden single and short film for TheMoonDevs creative challenge. Names, music, credits and artwork are sample material. The original generated sleeve, stills, silent ten-second trailer and preview remain in public/media. The redesign adds a generated alpine scene (alpine.webp).
+A fictional Halden single and short film for TheMoonDevs creative challenge. Names, music, credits and artwork are sample material. The viewer and release kit share a 24-second sample trailer with instrumental audio. The original artwork and legacy clip remain in public/media.
 
 ## Development
 
@@ -41,7 +41,7 @@ Screened 140 public stars by name at [the connected profile](https://github.com/
 The first redesign's live desktop composition, keyboard focus return, anchors, release state and separate kit were worth keeping. The header duplicated Play, native audio was stranded below the artwork on phones, the short trailer lacked a duration, and the carousel offered little production context. A 730px hero floor pushed both actions below short screens. Improvements keep the original WebP, clip, sleeve, MP3, illustrations and stack.
 
 - [Sigur Rós, Route One](https://sigurros.com/film/route-one/) and [NOWNESS](https://www.nowness.com/films/desk-distractions-sam-nicklin/) connect the making of the work to the landscape. Use the five stills in order and let the director's closing words stand alone.
-- [A24, Past Lives](https://a24films.com/films/past-lives) separates clip lengths from the film. [Video loading](https://web.dev/articles/lazy-loading-video) supports mounting the viewer only after a click. The 10s silent clip has a text alternative, status messages, and browser fullscreen controls. No extra video runtime.
+- [A24, Past Lives](https://a24films.com/films/past-lives) separates clip lengths from the film. [Video loading](https://web.dev/articles/lazy-loading-video) supports mounting the viewer only after a click. The sample trailer has a text alternative, status messages, and browser fullscreen controls. No extra video runtime.
 - [WaveSurfer](https://wavesurfer.xyz/docs/) and [WAI seek example](https://www.w3.org/WAI/ARIA/apg/patterns/slider/examples/slider-seek/) informed the played region and native range. The existing MP3 drives one clock; regenerate amplitudes in Listening.tsx if it changes. Mute and device volume avoid relying on programmatic mobile volume.
 - [Responsive art direction](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images#art_direction) informed the cabin focal point and short viewport layout. Limit snow to a finite CSS entrance and honor reduced motion.
 
@@ -74,7 +74,7 @@ After PR #1, the live poster and player worked, but the preview lost its clock a
 
 ### Last descent
 
-The public page uses paired wide and portrait WebP frames from `public/media/ride`. The 24-second sample trailer animates the six views with the existing instrumental demo. The MP4 and WebM sources are mounted only when the viewer opens. The kit still uses the original assets. To replace the public samples, update the sources, durations and sample labels in Screening, Listening and Journey, and regenerate the waveform from the approved audio. Keep the premiere unconfirmed until the owner supplies a date, offset and link.
+The public page uses paired wide and portrait WebP frames from `public/media/ride`. The 24-second sample trailer animates the six views with the existing instrumental demo. The MP4 and WebM sources are mounted only when the viewer opens. The kit links to the same MP4 and poster. To replace the public samples, update the shared media in content/release.ts and the sample labels in the player, viewer and download links, and regenerate the waveform from the approved audio. Keep the premiere unconfirmed until the owner supplies a date, offset and link.
 
 FieldNotes uses normal document scrolling, a sticky stage and scroll-linked opacity. Wide desktops also scale the incoming image. Short windows and reduced motion show five stills in reading order. The altitude between stations is an interpolation of page progress. Only the endpoints are specified by the fictional release.
 

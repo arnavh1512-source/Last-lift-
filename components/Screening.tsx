@@ -5,9 +5,8 @@ import { release } from "@/content/release";
 import RideImage from "./RideImage";
 import "./screening.css";
 
-const { title, credits, facts } = release;
-const trailer = { ...release.trailer, poster: "/media/ride/window.webp", src: "/media/ride/sample.mp4" };
-const clipLabel = trailer.youtubeId ? "Trailer" : "Sample trailer · 0:24";
+const { title, credits, facts, trailer } = release;
+const clipLabel = trailer.youtubeId ? "Trailer" : `Sample trailer · ${trailer.duration}`;
 
 type Props = { open: boolean; watch: () => void; close: () => void };
 
@@ -47,18 +46,20 @@ function Viewer({ close }: Pick<Props, "close">) {
           onLoad={() => setStatus("")} />
       ) : (
         <video ref={video} controls playsInline poster={trailer.poster}
-          aria-label={title + " sample trailer"} aria-describedby="clip-description"
+          aria-label={title + " · " + clipLabel} aria-describedby="clip-description"
           onWaiting={() => setStatus("Buffering trailer…")}
           onPlaying={() => setStatus("")}
           onPause={event => { if (!event.currentTarget.error) setStatus(""); }}
           onError={() => setStatus("Trailer unavailable.")}
           onEnded={() => setStatus("Trailer finished. Press play to replay.")}>
-          <source src="/media/ride/sample.webm" type="video/webm" />
+          <source src={trailer.webm} type="video/webm" />
           <source src={trailer.src} type="video/mp4" />
         </video>
       )}
       {!trailer.youtubeId && <span hidden id="clip-description">
-        An orange gondola leaves the snowy station. Through its window, a line of lights leads to the village. The cabin passes above the roofs and stops at the platform. Instrumental music plays throughout.
+        Instrumental music accompanies six animated stills. An orange gondola leaves the upper station
+        and crosses a misty valley. Through the cabin window, a winding road glows below.
+        The cabin passes snow-covered firs and village rooftops, then hangs just above the lower platform.
       </span>}
       <div className="screening-bar">
         <span role="status">{status}</span>
@@ -89,7 +90,7 @@ export default function Screening({ open, watch, close }: Props) {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3 21 12 6 21Z" fill="currentColor"/></svg>
             Watch trailer
           </span>
-          {!trailer.youtubeId && <span className="screening-duration">Sample · 0:24</span>}
+          {!trailer.youtubeId && <span className="screening-duration">Sample · {trailer.duration}</span>}
         </button>
         <dl id="credits" className="screening-credits" aria-label="Film credits">
           {credits.slice(2, 5).map(c => <div key={c.role}><dt>{c.role}</dt><dd>{c.name}</dd></div>)}

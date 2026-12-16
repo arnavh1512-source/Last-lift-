@@ -86,7 +86,7 @@ export default function FieldNotes() {
   return <section id="story" aria-labelledby="story-heading">
     <div className="story-head">
       <div><h2 id="story-heading">The <em>descent</em></h2><div className="route">{metres(top)}<i/>{metres(valley)}</div></div>
-      <p>A week after the recording, the crew returned to the same cable. They had one cabin, one week and only the light from its three windows.</p>
+      <p>A week after the recording, the crew returned to the same cable. From the platform, they could see the cabin’s amber glow through the curved row of windows.</p>
     </div>
     <div className={moving ? "ride moving" : "ride"} ref={track}>
       <div className="stage" ref={stage} role="group" aria-label="The descent in five stills"

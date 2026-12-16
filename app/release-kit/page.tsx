@@ -19,8 +19,8 @@ export default function ReleaseKit() {
         <p>Sample release. Check names, media and timing before publishing.</p>
         <nav aria-label="Download media">
           <a href={r.cover.src} download>Cover art <span>JPG · 329 kB ↓</span></a>
-          <a href={r.trailer.poster} download>Film poster <span>JPG · 124 kB ↓</span></a>
-          <a href={r.trailer.src} download>Trailer <span>MP4 · 1.12 MB ↓</span></a>
+          <a href={r.trailer.poster} download>Trailer poster <span>WebP · 403 kB ↓</span></a>
+          <a href={r.trailer.src} download>Sample trailer <span>{r.trailer.duration} · MP4 · 9.74 MB ↓</span></a>
           <a href={r.audio.src} download>Audio preview <span>MP3 · 769 kB ↓</span></a>
         </nav>
       </header>

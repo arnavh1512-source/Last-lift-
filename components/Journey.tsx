@@ -89,7 +89,7 @@ export default function Journey() {
           <p>One final ride down the mountain.</p>
           <div className="actions">
             <button className="primary" onClick={toggle}><Play pause={playing}/>{playing ? "Pause" : "Play preview"}</button>
-            <button className="secondary" aria-haspopup="dialog" onClick={watch}>
+            <button className="secondary" aria-haspopup="dialog" aria-description={r.trailer.youtubeId ? undefined : `Sample trailer · ${r.trailer.duration}`} onClick={watch}>
               <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M10 7.7v8.6l6.5-4.3z"/></svg>
               Watch trailer
             </button>

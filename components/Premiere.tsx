@@ -98,7 +98,7 @@ export default function Premiere({watchTrailer}: {watchTrailer: () => void}) {
           {now !== null && state === "upcoming" && (
             <button className={watch ? "secondary" : "primary"} onClick={remind}>Add to calendar</button>
           )}
-          {state === "unconfirmed" && <button className="primary" onClick={watchTrailer} aria-haspopup="dialog">Watch trailer</button>}
+          {state === "unconfirmed" && <button className="primary" onClick={watchTrailer} aria-haspopup="dialog" aria-description={release.trailer.youtubeId ? undefined : `Sample trailer · ${release.trailer.duration}`}>Watch trailer</button>}
           <button className="secondary" onClick={share}>Share Last Lift</button>
         </div>
         <p role="status">{notice}</p>
