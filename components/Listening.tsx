@@ -72,10 +72,10 @@ export default function Listening({ audio, playing, viewing, toggle, error, onPl
 
   return (
     <section className="spread" id="listen" aria-labelledby="single-title">
-      <img loading="lazy" className="cover" src={r.cover.src} alt={r.cover.alt} width="1600" height="1600" />
+      <div className="sleeve"><img loading="lazy" fetchPriority="low" className="cover" srcSet="/media/ride/sleeve.webp 480w, /media/ride/departure-tall.webp 941w" sizes="(max-width:760px) 30vw, 45vw" src="/media/ride/departure-tall.webp" alt="A cabin leaves the lamp-lit platform above the valley" width="1600" height="1600" /><span aria-hidden="true">Last <em>Lift</em></span></div>
       <div>
         <small>{r.title} · {r.facts[1].value}</small>
-        <h2 id="single-title">The single</h2>
+        <h2 id="single-title">The <em>single</em></h2>
         <p>{r.artist} recorded the song in a single night at the top station, with two microphones and the hum of the wheel.</p>
         <audio id="preview" ref={audio} preload="metadata" src={r.audio.src}
           onLoadedMetadata={e => {
@@ -93,7 +93,7 @@ export default function Listening({ audio, playing, viewing, toggle, error, onPl
         />
         <div ref={controls} className="ll-controls" id="preview-controls" tabIndex={-1}>
           <div className="ll-status">
-            <span className="preview-label" role="status">{waiting && playing ? "Buffering…" : "Audio preview"}</span>
+            <span className="preview-label" role="status">{waiting && playing ? "Buffering…" : "Sample audio"}</span>
             <span>{clock(time)} / {clock(duration)}</span>
           </div>
           <div className="ll-strip">
@@ -137,9 +137,9 @@ export default function Listening({ audio, playing, viewing, toggle, error, onPl
         })}</dl>
       </div>
       {started && away && !viewing && !error && (
-        <aside className="ll-dock" aria-label="Audio preview">
+        <aside className="ll-dock" aria-label="Sample audio">
           <a href="#preview-controls" aria-label={r.title + " – return to the full audio player"}>
-            <img src={r.cover.src} width="44" height="44" alt="" />
+            <img src="/media/ride/sleeve.webp" width="44" height="44" alt="" />
             <span>{r.title}<br/><span>{clock(time)} / {clock(duration)}</span></span>
           </a>
           {muted && <button className="dock-unmute" onClick={() => {

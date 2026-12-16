@@ -42,7 +42,7 @@ function PreviewStatus({sound}: {sound: RefObject<HTMLAudioElement | null>}) {
   return <div className="sound">
     <a href="#preview-controls" ><span className="sr-only">Audio preview controls </span>
       <span className={active && !loading && !muted ? "bars active" : "bars"} aria-hidden="true"><i/><i/><i/><i/><i/></span>
-      {loading ? "Loading…" : active || elapsed ? stamp(elapsed) + " / " + stamp(r.audio.seconds) : "Preview · " + stamp(r.audio.seconds)}
+      {loading ? "Loading…" : active || elapsed ? stamp(elapsed) + " / " + stamp(r.audio.seconds) : "Sample · " + stamp(r.audio.seconds)}
     </a>
     {(active || muted || elapsed > 0) && <button onClick={() => {
       if (sound.current) sound.current.muted = !muted;
@@ -76,7 +76,7 @@ export default function Journey() {
     <a className="skip" href="#preview-controls">Skip to music</a>
     <main id="main">
       <section className="hero" aria-label="Last Lift">
-        <img className="scene" fetchPriority="high" alt="A glowing orange cable car suspended above a snowy alpine valley at dusk" src="/media/alpine.webp"/>
+        <picture className="hero-photo"><source media="(max-aspect-ratio: 3/5)" srcSet="/media/ride/alpine-phone.webp"/><img className="scene" fetchPriority="high" alt="A glowing orange cable car suspended above a snowy alpine valley at dusk" src="/media/alpine.webp"/></picture>
         <div className="flurries" aria-hidden="true"/>
         <header>
           <Mark/>
@@ -89,7 +89,7 @@ export default function Journey() {
           <p>One final ride down the mountain.</p>
           <div className="actions">
             <button className="primary" onClick={toggle}><Play pause={playing}/>{playing ? "Pause" : "Play preview"}</button>
-            <button className="secondary" aria-haspopup="dialog" onClick={watch}>
+            <button className="secondary" aria-haspopup="dialog" aria-description={r.trailer.youtubeId ? undefined : `Sample trailer · ${r.trailer.duration}`} onClick={watch}>
               <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M10 7.7v8.6l6.5-4.3z"/></svg>
               Watch trailer
             </button>

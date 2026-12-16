@@ -47,7 +47,7 @@ nav a:hover,.sound:hover,.base a:hover,.stream:hover{color:var(--orange)}
 .bars i:nth-child(4){height:12px;animation-delay:-.55s}
 .bars.active i{animation-name:pulse;animation-duration:.6s;animation-direction:alternate;animation-iteration-count:infinite}
 .opening{align-self:center;margin:3vh 0 5vh 2vw}
-small,.base,#listen .preview-label{font:600 11px/1.5 var(--font-text,Arial),sans-serif;letter-spacing:.19em;text-transform:uppercase}
+small,.base,#listen .preview-label{font:600 12px/1.5 var(--font-text,Arial),sans-serif;letter-spacing:.19em;text-transform:uppercase}
 small{color:#ffab74;display:flex;align-items:center;gap:16px;margin-bottom:24px}
 :where(#main) small:before{content:"";width:44px;height:1px;background:currentColor}
 .opening small{color:var(--paper);margin-bottom:19px}
@@ -60,7 +60,7 @@ h1{font-size:clamp(104px,12.3vw,235px);line-height:1.06;letter-spacing:-.065em;m
 .secondary{border:1px solid #ffffff9c;background:#07142140;backdrop-filter:blur(10px)}
 .primary:hover{background:#ffae77;transform:translateY(-2px)}
 .secondary:hover{background:#f8f6ed;color:var(--night)}
-.base{padding:25px 0 4.5vh;font-size:10px;letter-spacing:.17em}
+.base{padding:25px 0 4.5vh;font-size:12px;letter-spacing:.17em}
 .base a,.altitude{gap:15px}
 .base a .down,figcaption button{display:grid;place-items:center;border:1px solid #ffffff70;border-radius:50%;height:44px;width:44px;font:22px Arial;letter-spacing:0}
 .altitude b{width:34px;height:1px;background:var(--orange)}
@@ -107,13 +107,13 @@ dd{text-align:right}
   .scene{height:74%;object-position:88% center}
   .hero:after{background:linear-gradient(#051322d9,transparent 29%,#0513221a 38%,#061626 74%,#071421)}
   .opening{align-self:end;margin:0 0 3vh}
-  .opening small{font-size:10px;letter-spacing:.14em;gap:10px;margin-bottom:13px}
+  .opening small{font-size:12px;letter-spacing:.14em;gap:10px;margin-bottom:13px}
   :where(#main) small:before{width:28px}
   h1{font-size:clamp(70px,20vw,130px)}
   .opening p{margin-top:10px;font-size:18px}
   .actions{margin-top:26px;gap:10px}
   .primary,.secondary{padding:0 18px;min-height:50px;font-size:14px;min-width:0;gap:8px}
-  .base{padding:12px 0 24px;font-size:9px}
+  .base{padding:12px 0 24px;font-size:12px}
   .altitude svg{display:none}
   .altitude,.base a{gap:8px}
   .altitude b{width:17px}
@@ -123,7 +123,7 @@ dd{text-align:right}
   .cover{max-width:500px;margin:auto}
 }
 @media(max-width:410px){
-  .altitude{font-size:9px;letter-spacing:.09em;gap:6px}
+  .altitude{font-size:12px;letter-spacing:.09em;gap:6px}
   .altitude b{width:10px}
   .base a{gap:7px}
   .primary,.secondary{font-size:13px;padding:0 12px}
@@ -133,7 +133,7 @@ dd{text-align:right}
 @media(max-width:360px){
   .opening .actions{gap:6px}
   .opening button{padding:0 10px;gap:5px}
-  .opening small{font-size:9px}
+  .opening small{font-size:12px}
 }
 
 /* A single brief layer of drifting snow. The underlying still remains visible. */
@@ -177,7 +177,7 @@ dd{text-align:right}
   .scene{height:100%;object-position:80% center}
   .hero:after{background:linear-gradient(90deg,#051322ba,transparent 85%),linear-gradient(#05132299,transparent 30%,transparent 75%,#071421)}
   .opening{align-self:center;margin:0 0 3vh}
-  .opening small{font-size:9px;margin-bottom:4px}
+  .opening small{font-size:12px;margin-bottom:4px}
   .hero h1{font-size:min(14vw,24svh)}
   .opening p{font-size:16px;margin-top:6px}
   .opening .actions{margin-top:15px;gap:9px}
@@ -270,4 +270,27 @@ footer p{font-size:13px;color:var(--steel)}
 @media(max-height:510px) and (max-width:430px) and (orientation:landscape){
   .hero nav{gap:9px;font-size:12px}
   .hero .sound button{font-size:12px}
+}
+#main h2{text-wrap:balance}
+.hero header,.opening{text-shadow:0 1px 5px #0009}
+.hero .secondary,#premiere .secondary{background-color:#051222ce;color:var(--paper)}
+.hero .secondary:hover,#premiere .secondary:hover{background:var(--paper);color:var(--night)}
+#premiere:before{background:linear-gradient(90deg,transparent 24%,#031225ce 52%,#031225e6),linear-gradient(transparent 65%,var(--night))}
+@media(orientation:portrait){
+  #premiere .valley{position:static;height:66svh;object-position:center 58%;mask-image:linear-gradient(black 62%,transparent)}
+  #premiere .arrival{width:auto;margin:-4vw var(--edge) 0;padding:0 0 52px}
+  #premiere:before{display:none}
+}
+@media(max-width:480px){
+  .opening small,.base{letter-spacing:.09em}
+  .base .altitude{white-space:nowrap}
+}
+.hero-photo{display:contents}
+.opening button{white-space:nowrap}
+@media(min-width:761px) and (max-aspect-ratio:4/5){
+  .opening .primary{width:178px}
+}
+@media(max-height:510px) and (orientation:landscape){
+  .hero:after{background:linear-gradient(90deg,#051322a8,transparent 85%),linear-gradient(#051322d9,transparent 32%,transparent 75%,#071421)}
+  .opening{margin-bottom:1.5vh}
 }
