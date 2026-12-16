@@ -20,8 +20,8 @@ button{border:0;padding:0;background:none;cursor:pointer;font:inherit}
 img,video{display:block;max-width:100%;object-fit:cover}
 h1,h2,p,figure,dd{margin:0}
 h1,h2{font:400 clamp(54px,6vw,108px)/1.08 var(--display);letter-spacing:-.055em}
-.skip{position:fixed;z-index:5;left:1rem;top:1rem;padding:1rem;background:var(--night);transform:translateY(-180%)}
-.skip:focus{transform:none}
+.skip{position:fixed;z-index:5;left:1rem;top:1rem;padding:1rem;background:var(--night);clip-path:inset(50%)}
+.skip:focus{clip-path:none}
 .hero{
   min-height:max(570px,100svh);position:relative;isolation:isolate;
   display:grid;grid-template-rows:auto 1fr auto;padding:0 var(--edge);
