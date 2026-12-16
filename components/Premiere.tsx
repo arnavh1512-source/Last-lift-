@@ -9,7 +9,7 @@ const dateFormat = new Intl.DateTimeFormat(undefined, {
   hour: "numeric", minute: "2-digit", timeZoneName: "short",
 });
 
-export default function Premiere() {
+export default function Premiere({watchTrailer}: {watchTrailer: () => void}) {
   const [now, setNow] = useState<number | null>(null);
   const [hideTimer, setHideTimer] = useState(false);
   const [notice, setNotice] = useState("");
@@ -30,7 +30,7 @@ export default function Premiere() {
   }, [state]);
 
   function link() {
-    return watch || new URL("#premiere", window.location.href).href;
+    return watch || new URL("/#premiere", window.location.origin).href;
   }
 
   async function share() {
@@ -73,7 +73,7 @@ export default function Premiere() {
             now !== null && state === "released" ? "Film released" : "Premiere"}
         </h2>
         {schedule.state === "unconfirmed" ? (
-          <p>The film’s premiere date and time have yet to be announced.</p>
+          <p>Date and time to be announced.</p>
         ) : now === null ? (
           <p>Checking the premiere time…</p>
         ) : (
@@ -97,6 +97,7 @@ export default function Premiere() {
           {now !== null && state === "upcoming" && (
             <button className={watch ? "secondary" : "primary"} onClick={remind}>Add to calendar</button>
           )}
+          {state === "unconfirmed" && <button className="primary" onClick={watchTrailer} aria-haspopup="dialog">Watch trailer</button>}
           <button className="secondary" onClick={share}>Share Last Lift</button>
         </div>
         <p role="status">{notice}</p>

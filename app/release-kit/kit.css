@@ -69,3 +69,8 @@
   .kit header {padding:clamp(12px,4vw,24px)}
   .kit header {background-image: linear-gradient(#07142180,#071421eb),url(/media/still-valley.jpg)}
 }
+.draft-index{display:flex;flex-wrap:wrap;gap:6px;margin-top:28px}
+.kit .draft-index button{border:none;background:transparent;border-radius:0;padding:8px 10px;border-bottom:2px solid transparent}
+.kit .draft-index [aria-pressed=true]{color:var(--gold);border-color:currentColor}
+.scope{font-size:14px;margin-top:12px;color:var(--steel)}
+@media(max-width:390px){.kit .draft-index button{padding-inline:6px}}

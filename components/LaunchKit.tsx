@@ -15,6 +15,7 @@ export default function LaunchKit({ base, defaultTopic, background }: Props) {
   const [tone, setTone] = useState<Tone>("quiet");
   const [draft, setDraft] = useState({ topic, format, tone });
   const [kit, setKit] = useState<Kit>(() => demoKit({ ...base, ...draft }));
+  const [view, setView] = useState("All");
   const [busy, setBusy] = useState(false);
   const brief = useRef<HTMLTextAreaElement>(null);
   const [invalid, setInvalid] = useState(false);
@@ -80,6 +81,10 @@ export default function LaunchKit({ base, defaultTopic, background }: Props) {
     ["Press copy", `${name} · ${kind}\n\n${draft.topic}\n\n${background}\n\nRelease date: ${base.releaseDate}`],
     ["Credits", base.credits.map(c => `${c.role}: ${c.name}`).join("\n")],
   ];
+  const groups: Record<string,string> = {
+    "Short caption":"Social", "Social post":"Social", "Hashtags":"Social",
+    "YouTube description":"YouTube", "Press copy":"Press", "Credits":"Press",
+  };
   const all = [["YouTube titles", kit.titles.join("\n")], ...sections]
     .map(([label, body]) => `${label}\n${body}`).join("\n\n");
   const copyButton = (label: string, text: string) => (
@@ -133,7 +138,13 @@ export default function LaunchKit({ base, defaultTopic, background }: Props) {
           <a aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); }} download="last-lift.txt" href={`data:text/plain;charset=utf-8,${encodeURIComponent(all)}`}>Download ↓ TXT</a>
         </div>
         {fallback("all drafts")}
-        <article>
+        <div className="draft-index" role="group" aria-label="Filter drafts">
+          {["All","YouTube","Social","Press"].map(group =>
+            <button key={group} aria-pressed={group === view} onClick={() => setView(group)}>{group}</button>
+          )}
+        </div>
+        {view !== "All" && <p className="scope">Copy all and TXT include every draft.</p>}
+        <article hidden={view !== "All" && view !== "YouTube"}>
           <h3>YouTube titles</h3>
           {kit.titles.map((t, i) => (
             <div key={i}>
@@ -146,7 +157,7 @@ export default function LaunchKit({ base, defaultTopic, background }: Props) {
           ))}
         </article>
         {sections.map(([label, text]) => (
-          <article key={label}>
+          <article key={label} hidden={view !== "All" && groups[label] !== view}>
             <div className="kit-row"><h3>{label}</h3>{copyButton(label, text)}</div>
             {fallback(label)}
             <p>{text}</p>

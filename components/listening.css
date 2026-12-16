@@ -59,3 +59,16 @@ html:has(.ll-dock) {scroll-padding-bottom:calc(98px + env(safe-area-inset-bottom
   .ll-wave i{transition:left .15s linear}
   .ll-wave:active :is(path,i){transition:none}
 }
+#listen .cover{box-shadow:0 22px 48px #0004}
+#listen .ll-controls{padding:18px 0;border-block:1px solid var(--rule)}
+#listen dl{margin-top:14px}
+#listen dl div:first-child{border-top:0}
+#listen .ll-controls:focus-visible{outline-offset:6px}
+@media(max-width:760px){
+  #listen dl{margin-top:0}
+  #listen .ll-controls{padding:14px 0}
+}
+.ll-dock .dock-unmute{width:auto;font-size:13px;color:var(--amber)}
+@media(max-width:380px){
+  .ll-dock:has(.dock-unmute) img{display:none}
+}

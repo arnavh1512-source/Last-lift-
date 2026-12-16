@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { release as r } from "@/content/release";
 import Listening from "./Listening";
 import Screening from "./Screening";
@@ -19,6 +19,35 @@ function Play({pause = false}) {
   return <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
     <path d={pause ? "M4 3h4v14H4zM12 3h4v14h-4z" : "M4 2.8q0-1.4 1.3-.7L18 9.3q1 .7 0 1.4L5.3 18Q4 18.7 4 17.3z"}/>
   </svg>;
+}
+
+function PreviewStatus({sound}: {sound: RefObject<HTMLAudioElement | null>}) {
+  const [elapsed, setElapsed] = useState(0);
+  const [muted, setMuted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [active, setActive] = useState(false);
+  useEffect(() => {
+    const player = sound.current!;
+    const update = () => {
+      setMuted(player.muted);
+      setElapsed(Math.floor(player.currentTime));
+      setActive(!player.paused);
+      setLoading(!player.paused && player.readyState < 3);
+    };
+    const events = ["play","playing","pause","waiting","timeupdate","volumechange","error"];
+    events.forEach(event => player.addEventListener(event,update));
+    return () => events.forEach(event => player.removeEventListener(event,update));
+  }, [sound]);
+  const stamp = (seconds:number) => Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2,"0");
+  return <div className="sound">
+    <a href="#preview-controls" ><span className="sr-only">Audio preview controls </span>
+      <span className={active && !loading && !muted ? "bars active" : "bars"} aria-hidden="true"><i/><i/><i/><i/><i/></span>
+      {loading ? "Loading…" : active || elapsed ? stamp(elapsed) + " / " + stamp(r.audio.seconds) : "Preview · " + stamp(r.audio.seconds)}
+    </a>
+    {(active || muted || elapsed > 0) && <button onClick={() => {
+      if (sound.current) sound.current.muted = !muted;
+    }}>{muted ? "Unmute" : "Mute"}</button>}
+  </div>;
 }
 
 export default function Journey() {
@@ -52,14 +81,11 @@ export default function Journey() {
         <header>
           <Mark/>
           <nav aria-label="Main">{nav}</nav>
-          <a className="sound" href="#preview-controls">
-            <span className={playing ? "bars active" : "bars"} aria-hidden="true"><i/><i/><i/><i/><i/></span>
-            {playing ? "Now playing" : "Preview · 0:48"}
-          </a>
+          <PreviewStatus sound={sound}/>
         </header>
         <div className="opening">
           <small>A single &amp; short film by {r.artist}</small>
-          <h1>{r.title}</h1>
+          <h1>{r.title.split(" ")[0]} <em>{r.title.split(" ").slice(1).join(" ")}</em></h1>
           <p>One final ride down the mountain.</p>
           <div className="actions">
             <button className="primary" onClick={toggle}><Play pause={playing}/>{playing ? "Pause" : "Play preview"}</button>
@@ -68,7 +94,7 @@ export default function Journey() {
               Watch trailer
             </button>
           </div>
-          {error && <span role="alert"><a href={r.audio.src}>Open audio file ↗</a></span>}
+          {error && <span className="audio-fallback"><a href={r.audio.src}>Open audio file ↗</a></span>}
         </div>
         <div className="base">
           <a href="#listen"><span className="down" aria-hidden="true">↓</span> <span className="explore">Explore</span></a>
@@ -87,12 +113,12 @@ export default function Journey() {
           </div>
         </div>
       </section>
-      <Listening audio={sound} playing={playing} toggle={toggle} error={error}
+      <Listening audio={sound} playing={playing} toggle={toggle} error={error} viewing={open}
         onPlay={() => {setPlaying(true);setError("");}} onPause={() => setPlaying(false)}
         onError={() => {setPlaying(false);setError("Preview unavailable.");}}/>
       <Screening open={open} watch={watch} close={() => setOpen(false)}/>
       <FieldNotes/>
-      <Premiere/>
+      <Premiere watchTrailer={watch}/>
     </main>
     <footer>
       <a href="#main" className="signoff" aria-label={r.footer.signoff + " – back to top"}>

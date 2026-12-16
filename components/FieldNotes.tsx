@@ -22,15 +22,26 @@ export default function FieldNotes() {
   return <section id="story" aria-labelledby="story-heading">
     <div className="spread">
       <div><small>Behind the scenes</small><h2 id="story-heading">{r.intro.heading}</h2></div>
-      <p>{r.intro.note}</p>
+      <p>A week after the recording, the crew returned to the same cable. They had one cabin, one week and only the light from its three windows.</p>
     </div>
     <figure aria-label="The descent in five illustrations" aria-roledescription="carousel"
       onKeyDown={e => {
         if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
           e.preventDefault();
-          move(e.key === "ArrowLeft" ? -1 : 1);
+          const step = e.key === "ArrowLeft" ? -1 : 1;
+          const strip = (e.target as HTMLElement).closest(".filmstrip");
+          if (strip) {
+            const buttons = Array.from(strip.querySelectorAll("button"));
+            const from = buttons.indexOf(e.target as HTMLButtonElement);
+            const next = (from + step + frames.length) % frames.length;
+            buttons[next].focus();
+            setIndex(next);
+            return;
+          }
+          move(step);
         }
       }}>
+      <div className="contact-sheet">
       <div className="frames"
         onTouchStart={e => {
           const t = e.touches[0];
@@ -48,6 +59,13 @@ export default function FieldNotes() {
         {frames.map((frame,i) => <img key={frame.title} loading="lazy" decoding="async"
           alt={r.credits[i].stillAlt} src={r.credits[i].still} aria-hidden={i!==index}/>)}
       </div>
+      <div className="filmstrip" role="group" aria-label="Choose a still">
+        {frames.map((frame,i) => <button key={frame.title} aria-label={frame.title}
+          aria-pressed={index === i} onClick={() => setIndex(i)}>
+          <img loading="lazy" alt="" src={r.credits[i].still}/>
+        </button>)}
+      </div>
+      </div>
       <figcaption>
         <div className="flip">
           <button aria-label="Previous still" onClick={()=>move(-1)}>←</button>
@@ -55,7 +73,7 @@ export default function FieldNotes() {
           <button aria-label="Next still" onClick={()=>move(1)}>→</button>
         </div>
         <div aria-live="polite" aria-atomic="true">
-          <small>Frame 0{index+1}</small>
+          <small>Production notes</small>
           <h3>{frames[index].title}</h3>
           <p>{frames[index].detail}.</p>
           <strong>{credit.name}</strong>

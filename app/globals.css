@@ -153,8 +153,8 @@ dd{text-align:right}
   100%{transform:translate(-25px,86px)}
 }
 .hero .sound{font-variant-numeric:tabular-nums;text-shadow:0 1px 5px #061626}
-.hero .opening [role=alert]{display:block;padding-top:12px;text-decoration:underline}
-.hero h1{letter-spacing:-.053em;font-variation-settings:"opsz" 54}
+.hero .opening .audio-fallback{display:block;padding-top:12px;text-decoration:underline}
+.hero h1{letter-spacing:-.053em;font-variation-settings:"opsz" 40}
 @media(max-height:700px) and (orientation:portrait){
   .hero header{height:88px;padding-top:4px}
   .hero nav{top:45px}
@@ -235,4 +235,39 @@ footer p{font-size:13px;color:var(--steel)}
   footer{gap:22px;padding-top:24px}
   footer nav{display:grid;grid-template-columns:1fr 1fr;margin-top:16px}
   .signoff{font-size:clamp(36px,8.6vw,60px);gap:12px}
+}
+
+/* A stable measure for transport controls, even as playback changes state. */
+.hero h1 em{font-weight:400;letter-spacing:-.07em}
+.hero .sound{padding:0;gap:10px}
+.sound a,.sound button{display:flex;min-height:44px;gap:10px;align-items:center}
+.sound button{text-decoration:underline;text-underline-offset:4px}
+.opening .primary{width:178px}
+.audio-fallback a{display:inline-block;padding:12px 0;text-decoration:underline}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+  .opening .primary{width:147px}
+  .opening p{max-width:34ch}
+}
+@media(max-width:410px){
+  .hero .sound{font-size:12px;gap:6px}
+  .sound a{gap:5px}
+  .sound:has(button) .bars{display:none}
+  .opening .primary{width:132px}
+  .hero header .brand{letter-spacing:.14em}
+}
+@media(max-width:360px){
+  .opening .primary{width:123px}
+  .hero header .brand{font-size:14px}
+  .hero header .brand svg{width:29px}
+}
+@media(max-height:510px) and (orientation:landscape){
+  .hero .sound:has(button){display:flex}
+  .hero .sound a{display:none}
+  .opening .primary{width:135px}
+}
+.sr-only{position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap;width:1px;height:1px}
+.hero .sound{min-width:0;white-space:nowrap}
+@media(max-height:510px) and (max-width:430px) and (orientation:landscape){
+  .hero nav{gap:9px;font-size:12px}
+  .hero .sound button{font-size:12px}
 }

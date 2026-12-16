@@ -7,6 +7,7 @@ import "./listening.css";
 type Props = {
   audio: RefObject<HTMLAudioElement | null>;
   playing: boolean;
+  viewing: boolean;
   toggle: () => void;
   error: string;
   onPlay: () => void;
@@ -30,7 +31,7 @@ function clock(t: number) {
   return `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2,"0")}`;
 }
 
-export default function Listening({ audio, playing, toggle, error, onPlay, onPause, onError }: Props) {
+export default function Listening({ audio, playing, viewing, toggle, error, onPlay, onPause, onError }: Props) {
   const controls = useRef<HTMLDivElement>(null);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState<number>(r.audio.seconds);
@@ -56,6 +57,10 @@ export default function Listening({ audio, playing, toggle, error, onPlay, onPau
     };
   }, []);
 
+  useEffect(() => {
+    if (viewing) setStarted(false);
+  }, [viewing]);
+
   const percent = Math.min(100, time / duration * 100);
   const playButton = (
     <button className="ll-play" onClick={toggle} aria-label={playing ? "Pause preview" : "Play preview"}>
@@ -69,8 +74,8 @@ export default function Listening({ audio, playing, toggle, error, onPlay, onPau
     <section className="spread" id="listen" aria-labelledby="single-title">
       <img loading="lazy" className="cover" src={r.cover.src} alt={r.cover.alt} width="1600" height="1600" />
       <div>
-        <small>The single · {r.facts[1].value}</small>
-        <h2 id="single-title" aria-label={r.title + " single"}>{r.title}</h2>
+        <small>{r.title} · {r.facts[1].value}</small>
+        <h2 id="single-title">The single</h2>
         <p>{r.artist} recorded the song in a single night at the top station, with two microphones and the hum of the wheel.</p>
         <audio id="preview" ref={audio} preload="metadata" src={r.audio.src}
           onLoadedMetadata={e => {
@@ -99,11 +104,18 @@ export default function Listening({ audio, playing, toggle, error, onPlay, onPau
                 <path d={bars} stroke="var(--orange)" style={{clipPath:`inset(0 ${100-percent}% 0 0)`}}/>
               </svg>
               <i style={{left: `${percent}%`}}/>
-              <input aria-label="Seek audio preview" type="range" value={time} min="0" max={duration} step="0.1"
+              <input aria-label="Seek audio preview" type="range" value={time} min="0" max={duration} step="0.1" onKeyDown={e => {
+                  if (!audio.current || !["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)) return;
+                  e.preventDefault();
+                  audio.current.currentTime = Math.min(duration, Math.max(0, time + (["ArrowRight","ArrowUp"].includes(e.key) ? 1 : -1)));
+                  setTime(audio.current.currentTime);
+                }}
                 aria-valuetext={`${Math.floor(time)} seconds of ${Math.floor(duration)}`}
                 onChange={e => {
                   const t = e.currentTarget.valueAsNumber;
-                  if (audio.current) audio.current.currentTime = t;
+                  if (audio.current) {
+                    audio.current.currentTime = t;
+                  }
                   setTime(t);
                 }}
               />
@@ -124,12 +136,15 @@ export default function Listening({ audio, playing, toggle, error, onPlay, onPau
           return <div key={c.role}><dt>{c.role}</dt><dd>{c.name}</dd></div>;
         })}</dl>
       </div>
-      {started && away && !error && (
+      {started && away && !viewing && !error && (
         <aside className="ll-dock" aria-label="Audio preview">
           <a href="#preview-controls" aria-label={r.title + " – return to the full audio player"}>
             <img src={r.cover.src} width="44" height="44" alt="" />
-            <span>{r.title}<br/><span>{muted ? "Muted" : clock(time)} / {clock(duration)}</span></span>
+            <span>{r.title}<br/><span>{clock(time)} / {clock(duration)}</span></span>
           </a>
+          {muted && <button className="dock-unmute" onClick={() => {
+            if (audio.current) audio.current.muted = false;
+          }}>Unmute</button>}
           {playButton}
           <button aria-label="Stop preview and close player" onClick={() => {
             audio.current?.pause();

@@ -136,3 +136,9 @@
   .screening-viewer { width:100vw }
   .screening-bar { font-size:13px }
 }
+.screening-note+.screening-note{margin-inline-start:30px}
+#screening-title{font-size:clamp(47px,5.7vw,102px)}
+@media(max-width:560px){
+  .screening-note{display:flex;width:fit-content}
+  .screening-note+.screening-note{margin-left:6%}
+}

@@ -72,11 +72,11 @@ export default function Screening({ open, watch, close }: Props) {
       <div className="screening-inner">
         <div className="screening-intro">
           <div>
-            <small>The short film · {facts[2].value}</small>
-            <h2 id="screening-title" aria-label={title + " short film"}>{title}</h2>
+            <small>{title} · {facts[2].value}</small>
+            <h2 id="screening-title">The short film</h2>
           </div>
           <p>On the night the lifts close for winter, the operator takes the last cabin down alone.
-            The camera rides with them.</p>
+            Filmed from the cabin, the short lasts exactly as long as the ride.</p>
         </div>
         <button className="screening-poster" onClick={watch} aria-haspopup="dialog"
           aria-label={trailer.youtubeId ? "Watch trailer" : "Watch trailer, silent, 10 seconds"}>
@@ -90,6 +90,7 @@ export default function Screening({ open, watch, close }: Props) {
         <dl id="credits" className="screening-credits" aria-label="Film credits">
           {credits.slice(2, 5).map(c => <div key={c.role}><dt>{c.role}</dt><dd>{c.name}</dd></div>)}
         </dl>
+        <a className="screening-note" href="#story">Explore the five stills <span aria-hidden="true">↓</span></a>
         <a className="screening-note" href="#letter">Read the director’s note <span aria-hidden="true">↓</span></a>
       </div>
       {open && <Viewer close={close} />}
