@@ -101,6 +101,7 @@ a.folder:focus-visible{outline-offset:-4px}
 /* The open folder is the ticket */
 .ticket{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);padding:32px;color:var(--ink)}
 .ticket-media{position:relative;margin:0;aspect-ratio:1688/720;overflow:hidden;background:var(--night)}
+@media (min-width:1000px){.ticket-media{aspect-ratio:auto;min-height:320px;height:100%}.ticket-media video{position:absolute;inset:0}}
 .ticket-media video,.ticket-media img{width:100%;height:100%;object-fit:cover}
 .ticket-media figcaption{position:absolute;left:0;bottom:0;padding:10px 14px;background:var(--night);color:var(--snow);font-size:var(--step-small)}
 .ticket-body{display:flex;flex-direction:column;justify-content:space-between;gap:28px}
@@ -117,6 +118,7 @@ a.folder:focus-visible{outline-offset:-4px}
 .reveal-part{transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
 .js .reveal-part{opacity:0;transform:translateY(24px)}
 .js .reveal-part.in{opacity:1;transform:none}
+@media (max-width:640px){.js .reveal-part{opacity:1;transform:translateY(32px)}.js .reveal-part.in{transform:none}}
 
 /* ---------- Music: square plate, spare text ---------- */
 .music{background:var(--sand);color:var(--ink);display:grid;grid-template-columns:1fr 1fr;min-height:88svh;padding:0;align-items:stretch}
@@ -150,6 +152,15 @@ input[type=range]::-moz-range-progress{height:6px;background:var(--c,var(--ink))
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--c,var(--ink));transition:transform .2s var(--ease)}
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--c,var(--ink))}
 input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
+
+
+/* ---------- Waveform player ---------- */
+.player{display:grid;gap:8px}
+.wave{position:relative;height:72px}
+.wave canvas{position:absolute;inset:0;width:100%;height:100%}
+.wave input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0}
+.wave:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
+.times{display:flex;justify-content:space-between;font-size:var(--step-small);color:var(--muted)}
 
 /* ---------- Intro: title, note, facts row ---------- */
 .intro{background:var(--frost);color:var(--ink);padding-block:140px 120px}
@@ -242,8 +253,9 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
 .premiere{background:var(--cabin-deep);color:var(--ink);min-height:80svh;padding:140px var(--edge) 0;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;overflow:hidden}
 .premiere .say{grid-column:1/5;align-self:end;padding-bottom:64px;font-size:var(--step-lead);line-height:1.45}
 .premiere .say h2{font-size:var(--step-head);margin-bottom:24px}
-.reply{grid-column:6/13;align-self:end;background:var(--paper);aspect-ratio:7/5;transform:rotate(2deg) translateY(60px);transform-origin:bottom center;padding:48px 48px 108px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;transition:transform .6s var(--ease)}
-.reply:hover{transform:rotate(.5deg) translateY(44px)}
+.reply{grid-column:6/13;align-self:end;background:var(--paper);aspect-ratio:7/5;rotate:2deg;translate:0 60px;transform-origin:bottom center;padding:48px 48px 108px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;transition:transform .6s var(--ease)}
+.reply{transition:rotate .6s var(--ease),translate .6s var(--ease),opacity .8s var(--ease),transform .8s var(--ease)}
+.reply:hover{rotate:.5deg;translate:0 44px}
 .reply h3{font-size:var(--step-lead)}
 .reply p{max-width:38ch}
 .reply .btn{width:100%;min-height:56px}
@@ -264,6 +276,52 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
 .imprint{grid-column:1/-1;text-align:center;font-size:var(--step-small);color:var(--muted);margin-top:24px}
 .big-name{margin:72px 0 0;font-size:var(--step-display);line-height:.85;letter-spacing:-.05em;font-weight:500;color:var(--snow);text-align:center;white-space:nowrap}
 
+
+/* ---------- Through the window: the film scene ---------- */
+.window-scene{position:relative;background:var(--night)}
+.window-stage{position:relative;overflow:hidden;padding:clamp(72px,9vw,140px) var(--edge);display:grid;gap:40px;justify-items:center}
+.window-box{position:relative;width:min(92vw,1400px);aspect-ratio:1600/682;transform-origin:50% 50%;will-change:transform}
+.glass{position:absolute;left:10.78%;top:1.71%;width:79.37%;height:91.7%;border-radius:8.5%/20%;overflow:hidden;background:var(--night-2)}
+.glass video{width:100%;height:100%;object-fit:cover}
+.frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.window-copy{width:min(92vw,1400px);display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.window-copy h2{font-size:var(--step-head)}
+.window-copy p{max-width:42ch;margin-top:16px;color:var(--soft)}
+.window-hint{position:absolute;left:var(--edge);bottom:28px;font-size:var(--step-small);color:var(--soft);opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .js .window-scene{height:260svh}
+  .js .window-stage{position:sticky;top:0;height:100svh;padding:0;display:block}
+  .js .window-box{position:absolute;left:50%;top:50%;width:min(86vw,1300px);margin:0;translate:-50% calc(-50% + var(--y,0px));transform:scale(var(--s,1))}
+  .js .frame{opacity:var(--fo,1)}
+  .js .window-box.through .frame{visibility:hidden}
+  .js .window-copy{position:absolute;left:var(--edge);right:var(--edge);bottom:clamp(24px,4vh,48px);width:auto;opacity:var(--co,0);transform:translateY(calc((1 - var(--co,0)) * 24px));pointer-events:none}
+  .js .window-copy.live{pointer-events:auto}
+  .js .window-copy h2,.js .window-copy p{color:var(--snow)}
+  .js .window-hint{opacity:var(--ho,0)}
+  .js .window-hint{opacity:calc(1 - var(--co,0))}
+}
+
+/* ---------- Ticket stub and punch ---------- */
+.ticket{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) 180px}
+.stub-col{position:relative;border-left:8px dotted var(--frost);padding-left:28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.stub-col b{display:block;font-size:var(--step-lead);font-weight:500;line-height:1.1}
+.stub-col span{display:block;font-size:var(--step-small);color:var(--muted);margin-top:8px}
+.hole-punch{width:44px;height:44px;border-radius:50%;background:var(--night);opacity:0;transform:scale(.4);transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .2s}
+.punched .hole-punch{transform:scale(1);opacity:1}
+.punched .stub-col .valid{color:var(--ink)}
+
+/* ---------- Snow over the hero ---------- */
+.snow{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+
+/* ---------- Heading reveals: a line rising out of a mask ---------- */
+.js .mask-line{display:block;overflow:clip;padding-bottom:.08em;margin-bottom:-.08em}
+.js .mask-line > span{display:block;transform:translateY(105%);transition:transform 1.1s var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
+.js .in .mask-line > span,.js .mask-line.in > span{transform:none}
+@media (prefers-reduced-motion:no-preference){
+  .js .masthead h1 .mask-line > span{animation:lift 1.2s var(--ease) .1s both;transform:none}
+}
+@keyframes lift{from{transform:translateY(105%)}}
+
 /* ---------- Trailer dialog ---------- */
 dialog{border:0;padding:0;background:transparent;width:min(1100px,92vw);max-height:92vh;color:var(--snow)}
 dialog::backdrop{background:#050b14e6}
@@ -277,7 +335,7 @@ dialog[open]{animation:pop .3s var(--ease)}
 
 /* ---------- Load motion ---------- */
 @media (prefers-reduced-motion:no-preference){
-  .js .masthead h1,.js .masthead p,.js .topbar{animation:rise 1s var(--ease) both}
+  .js .masthead p,.js .topbar{animation:rise 1s var(--ease) both}
   .js .masthead p{animation-delay:.12s}
   .js .topbar{animation-delay:.05s}
   .js .folder{animation:slide 1s var(--ease) both;animation-delay:calc(.25s + var(--n) * 90ms)}
@@ -294,15 +352,18 @@ dialog[open]{animation:pop .3s var(--ease)}
 /* ---------- Tablet & phone compositions ---------- */
 @media (max-width:999px){
   .ticket{grid-template-columns:1fr}
+  .stub-col{border-left:0;border-top:8px dotted var(--frost);padding:24px 0 0;flex-direction:row;align-items:center}
   .music{grid-template-columns:1fr}
   .music-text{padding:0 var(--edge) 56px}
   .plate{padding:24px var(--edge)}
   .viewer{grid-template-columns:1fr}
-  .tiles{grid-template-columns:repeat(3,1fr)}
+  .tiles{grid-template-columns:repeat(5,1fr);gap:8px}
+  .card{min-height:0}
   .card{grid-template-columns:1fr 160px}
   .premiere{grid-template-columns:1fr;padding-inline:var(--edge)}
   .premiere .say{grid-column:1;padding-bottom:24px}
-  .reply{grid-column:1;width:min(90%,620px);justify-self:center;transform:rotate(1deg) translateY(48px);aspect-ratio:auto}
+  .reply{grid-column:1;width:min(90%,620px);justify-self:center;rotate:1deg;translate:0 48px;aspect-ratio:auto}
+  .premiere{min-height:0;padding-top:96px}
   .intro-row h2,.intro-row p{grid-column:1/-1}
   .intro-picture figure,.intro-picture .aside{grid-column:1/-1}
   .facts{display:grid;grid-template-columns:1fr 1fr;row-gap:32px}
@@ -353,6 +414,7 @@ dialog[open]{animation:pop .3s var(--ease)}
     <source media="(max-width: 640px)" srcset="media/alpine-phone.webp">
     <img src="media/alpine.webp" width="1600" height="900" alt="A glowing orange cable car above a snowy alpine valley at night" fetchpriority="high">
   </picture>
+  <canvas class="snow" aria-hidden="true"></canvas>
   <div class="topbar">
     <a class="wordmark" href="#top" aria-label="Halden, back to top">
       <svg width="34" height="22" viewBox="0 0 49 31" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M1 27 16 6l5 7M10 27 27 2l20 25H20l8-12 5 7"/></svg>Halden
@@ -361,7 +423,7 @@ dialog[open]{animation:pop .3s var(--ease)}
   </div>
 
   <div class="masthead">
-    <h1>Last Lift</h1>
+    <h1><span class="mask-line"><span>Last Lift</span></span></h1>
     <p>Halden’s new single and its four-minute film follow the last cable car down the mountain on the night the lifts close.</p>
   </div>
   </div>
@@ -396,12 +458,38 @@ dialog[open]{animation:pop .3s var(--ease)}
             <button class="btn btn-ink" type="button" data-trailer aria-haspopup="dialog">Watch trailer · 0:24</button>
           </div>
         </div>
+        <div class="stub-col">
+          <div><b>Admit one</b><span>Last run of the season</span></div>
+          <span class="hole-punch" aria-hidden="true"></span>
+          <span class="valid" data-valid>Punched when you press play</span>
+        </div>
       </div>
     </div>
   </nav>
 </header>
 
 <main id="main">
+
+  <section class="window-scene" id="window" aria-labelledby="window-title">
+    <div class="window-stage">
+      <div class="window-box">
+        <div class="glass">
+          <video muted loop playsinline preload="metadata" poster="media/trailer-poster.jpg" data-scene-video aria-label="The trailer, playing silently through the cabin window: the lit cabin descends over the snowy valley">
+            <source src="media/trailer.mp4" type="video/mp4">
+          </video>
+        </div>
+        <img class="frame" src="media/window-frame.webp" width="1600" height="682" alt="" aria-hidden="true">
+      </div>
+      <p class="window-hint" aria-hidden="true">Keep scrolling to go through the window.</p>
+      <div class="window-copy">
+        <div class="say">
+          <h2 id="window-title">Shot from this window</h2>
+          <p>The whole film was made from inside the cabin, at the speed it really travels. Four minutes and ten seconds, top to bottom.</p>
+        </div>
+        <button class="btn btn-cabin" type="button" data-trailer aria-haspopup="dialog">Watch the trailer with sound</button>
+      </div>
+    </div>
+  </section>
 
   <section class="music reveal" id="music" aria-labelledby="music-title">
     <div class="plate">
@@ -413,7 +501,7 @@ dialog[open]{animation:pop .3s var(--ease)}
     <div class="music-text">
       <div class="tabs reveal-part" style="--i:1" role="tablist" aria-label="About the single">
         <button role="tab" id="t-single" aria-controls="p-single" aria-selected="true">The single</button>
-        <button role="tab" id="t-preview" aria-controls="p-preview" aria-selected="false" tabindex="-1">Preview</button>
+        <button role="tab" id="t-preview" aria-controls="p-preview" aria-selected="false" tabindex="-1">The recording</button>
         <button role="tab" id="t-listen" aria-controls="p-listen" aria-selected="false" tabindex="-1">Where to listen</button>
       </div>
 
@@ -423,13 +511,8 @@ dialog[open]{animation:pop .3s var(--ease)}
           <p>Recorded in a single night in the staff room of the top station, with two microphones and the hum of the cable wheel underneath.</p>
         </div>
         <div class="panel" role="tabpanel" id="p-preview" aria-labelledby="t-preview" hidden>
-          <h2>A 48-second preview</h2>
-          <p>The opening of the song, from the first turn of the wheel to the doors closing.</p>
-          <div class="scrub">
-            <span data-elapsed>0:00</span>
-            <input type="range" min="0" max="48" step="0.1" value="0" aria-label="Seek the preview" data-seek>
-            <span>0:48</span>
-          </div>
+          <h2>Two microphones, one night</h2>
+          <p>Mira Sato set one microphone by the piano and one by the drive wheel, so the hum of the cable runs under the whole song. Mastered by Jules Arden to stay as quiet as the mountain.</p>
         </div>
         <div class="panel" role="tabpanel" id="p-listen" aria-labelledby="t-listen" hidden>
           <h2>Out on release day</h2>
@@ -442,7 +525,14 @@ dialog[open]{animation:pop .3s var(--ease)}
         </div>
       </div>
 
-      <div class="cells reveal-part" style="--i:3">
+      <div class="player reveal-part" style="--i:3">
+        <div class="wave">
+          <canvas data-wave aria-hidden="true"></canvas>
+          <input type="range" min="0" max="48" step="0.1" value="0" aria-label="Seek the 48-second preview" data-seek>
+        </div>
+        <div class="times"><span data-elapsed>0:00</span><span>0:48 preview of 3:52</span></div>
+      </div>
+      <div class="cells reveal-part" style="--i:4">
         <button class="cell btn-ink" type="button" data-play><span data-play-label>Play the single</span> <small>0:48 preview</small></button>
         <a class="cell btn-tone" href="media/preview.mp3" download="last-lift-preview.mp3">Download preview <small>MP3</small></a>
       </div>
@@ -452,14 +542,14 @@ dialog[open]{animation:pop .3s var(--ease)}
   <section class="intro reveal" id="story" aria-labelledby="story-title">
     <div class="wrap">
       <div class="intro-row">
-        <h2 id="story-title" class="reveal-part" style="--i:0">One night, one line</h2>
+        <h2 id="story-title"><span class="mask-line reveal-line"><span>One night, one line</span></span></h2>
         <p class="reveal-part" style="--i:1">The song was recorded in a single night at the top station. The film was shot on the same cable a week later, from the operator’s window on the way down.</p>
       </div>
       <div class="facts reveal-part" style="--i:2">
         <div class="fact"><b>To be announced</b><span>Release date</span></div>
-        <div class="fact"><b>3:52</b><span>The single</span></div>
-        <div class="fact"><b>4:10</b><span>The short film</span></div>
-        <div class="fact"><b>2,350 m</b><span>The top station, where it was recorded</span></div>
+        <div class="fact"><b data-count="232" data-clock>3:52</b><span>The single</span></div>
+        <div class="fact"><b data-count="250" data-clock>4:10</b><span>The short film</span></div>
+        <div class="fact"><b data-count="2350" data-suffix=" m">2,350 m</b><span>The top station, where it was recorded</span></div>
       </div>
       <div class="intro-picture">
         <p class="aside reveal-part" style="--i:3">Every shot was taken from inside the cabin, by the warm light of its ceiling lamps.</p>
@@ -474,8 +564,8 @@ dialog[open]{animation:pop .3s var(--ease)}
   <section class="ride section reveal" id="ride" aria-labelledby="ride-title">
     <div class="wrap">
       <div class="ride-head">
-        <h2 id="ride-title" class="reveal-part" style="--i:0">Ride the line down</h2>
-        <p class="reveal-part" style="--i:1">Drag the cabin from the top station to the valley. The ride takes as long as the film: four minutes and ten seconds.</p>
+        <h2 id="ride-title"><span class="mask-line reveal-line"><span>Ride the line down</span></span></h2>
+        <p class="reveal-part" style="--i:1">Drag the cabin from the top station to the valley, or let the preview carry it down. The real ride takes as long as the film: four minutes and ten seconds.</p>
       </div>
 
       <div class="viewer reveal-part" style="--i:2">
@@ -494,7 +584,7 @@ dialog[open]{animation:pop .3s var(--ease)}
         </div>
       </div>
       <div class="ride-controls">
-        <button class="btn btn-cabin ride-play" type="button" data-ride>Ride it down</button>
+        <button class="btn btn-cabin ride-play" type="button" data-ride aria-pressed="false">Ride it down with the song</button>
         <input type="range" min="0" max="250" step="1" value="0" data-ride-range aria-label="Position on the ride, in seconds" aria-valuetext="0:00, top station, 2,350 metres">
         <output data-ride-time>0:00 / 4:10</output>
       </div>
@@ -542,7 +632,7 @@ dialog[open]{animation:pop .3s var(--ease)}
   <section class="credits section" id="credits" aria-labelledby="credits-title">
     <div class="pin">
       <div class="stage wrap">
-        <div class="credits-head"><h2 id="credits-title">Who made it</h2></div>
+        <div class="credits-head"><h2 id="credits-title"><span class="mask-line reveal-line"><span>Who made it</span></span></h2></div>
         <div class="deck" data-deck>
           <article class="card"><div class="card-text"><h3>Halden</h3><p>Music and vocals. Written in the station’s staff room.</p><span class="foot">The single, 3:52</span></div><img data-frame="departure" src="media/departure.webp" width="1400" height="597" alt="The top station at dusk with one lit lamp" loading="lazy"></article>
           <article class="card"><div class="card-text"><h3>Mira Sato</h3><p>Production. Two microphones and the hum of the wheel.</p><span class="foot">Recorded at 2,350 m</span></div><img data-frame="halfway" src="media/halfway.webp" width="1400" height="597" alt="The cabin halfway down over a sea of mist" loading="lazy"></article>
@@ -593,9 +683,7 @@ dialog[open]{animation:pop .3s var(--ease)}
     <h2 id="dialog-title">Last Lift, trailer · 0:24</h2>
     <button class="close" type="button" data-close>Close</button>
   </div>
-  <video controls playsinline preload="none" poster="media/trailer-poster.jpg" data-trailer-video>
-    <source src="media/trailer.mp4" type="video/mp4">
-  </video>
+  <video controls playsinline preload="none" poster="media/trailer-poster.jpg" data-trailer-video></video>
   <p>A 24-second sample with instrumental audio. The cabin leaves the top station and drops toward the lit valley road.</p>
 </dialog>
 
@@ -613,7 +701,7 @@ dialog[open]{animation:pop .3s var(--ease)}
   /* Reveal sections once as they enter */
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }), {threshold: 0, rootMargin: "0px 0px -6% 0px"});
+  }), {threshold: 0, rootMargin: "0px 0px 8% 0px"});
   $$(".reveal-part").forEach(s => io.observe(s));
 
   /* Audio preview, shared by every play control */
@@ -637,6 +725,41 @@ dialog[open]{animation:pop .3s var(--ease)}
   }));
   seek.addEventListener("input", () => { audio.currentTime = +seek.value; tick(); });
 
+
+  /* Waveform of the real preview: decoded once, played part drawn in ink */
+  const wave = $("[data-wave]"), wx = wave.getContext("2d");
+  let peaks = null;
+  function drawWave() {
+    const r = wave.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    if (!r.width) return;
+    wave.width = r.width * dpr; wave.height = r.height * dpr; wx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.floor(r.width / 6), done = (audio.currentTime || 0) / 48;
+    wx.clearRect(0, 0, r.width, r.height);
+    for (let i = 0; i < n; i++) {
+      const v = peaks ? peaks[Math.floor(i / n * peaks.length)] : .18 + .12 * Math.sin(i * .7);
+      const h = Math.max(4, v * r.height);
+      wx.fillStyle = i / n < done ? "#17130f" : "rgba(23,19,15,.28)";
+      wx.fillRect(i * 6, (r.height - h) / 2, 3, h);
+    }
+  }
+  (async () => {
+    try {
+      const src = $("source", audio).getAttribute("src");
+      const buf = await (await fetch(src)).arrayBuffer();
+      const ac = new (window.AudioContext || window.webkitAudioContext)();
+      const data = (await ac.decodeAudioData(buf)).getChannelData(0);
+      const N = 240, size = Math.floor(data.length / N); peaks = [];
+      for (let i = 0; i < N; i++) { let m = 0; for (let j = i * size; j < (i + 1) * size; j += 16) m = Math.max(m, Math.abs(data[j])); peaks.push(m); }
+      const top = Math.max(...peaks); peaks = peaks.map(v => .12 + .88 * v / top);
+      ac.close();
+    } catch (e) { /* the placeholder shape stays; seeking still works */ }
+    drawWave();
+  })();
+  audio.addEventListener("timeupdate", drawWave);
+  addEventListener("resize", drawWave);
+  new IntersectionObserver(([e]) => e.isIntersecting && drawWave()).observe(wave);
+  seek.addEventListener("input", drawWave);
+
   /* Tabs, with arrow keys */
   const tabs = $$("[role=tab]");
   function select(tab) {
@@ -659,12 +782,14 @@ dialog[open]{animation:pop .3s var(--ease)}
   const dialog = $("[data-dialog]"), video = $("[data-trailer-video]");
   let opener = null;
   $$("[data-trailer]").forEach(b => b.addEventListener("click", () => {
-    opener = b; audio.pause(); dialog.showModal(); d.body.classList.add("locked");
+    opener = b; audio.pause(); sv.pause();
+    if (!video.src) video.src = $("source", sv).getAttribute("src");
+    dialog.showModal(); d.body.classList.add("locked");
     video.play().catch(() => {});
   }));
   $("[data-close]").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
-  dialog.addEventListener("close", () => { video.pause(); d.body.classList.remove("locked"); opener && opener.focus(); });
+  dialog.addEventListener("close", () => { video.pause(); d.body.classList.remove("locked"); opener && opener.focus(); windowScene(); if (!reduce.matches && scene.getBoundingClientRect().top < innerHeight) sv.play().catch(() => {}); });
 
   /* The ride: one range from 0 to 250 seconds drives frame, altitude and time */
   const frames = [
@@ -721,21 +846,25 @@ dialog[open]{animation:pop .3s var(--ease)}
     $(".viewer").scrollIntoView({behavior: reduce.matches ? "auto" : "smooth", block: "center"});
   }));
 
-  /* "Ride it down": plays the whole descent in 12 seconds */
-  let rideRaf = 0, riding = false;
-  function stopRide() { riding = false; cancelAnimationFrame(rideRaf); rideBtn.textContent = "Ride it down"; }
+  /* "Ride it down": the preview plays and the cabin descends in time with it */
+  let riding = false;
+  function stopRide() {
+    if (!riding) return;
+    riding = false; rideBtn.textContent = "Ride it down with the song"; rideBtn.setAttribute("aria-pressed", "false");
+    audio.pause();
+  }
+  audio.addEventListener("timeupdate", () => {
+    if (!riding) return;
+    setRide(audio.currentTime / 48 * RUN, false);
+  });
+  audio.addEventListener("pause", () => { if (riding && !audio.ended) { riding = false; rideBtn.textContent = "Ride it down with the song"; rideBtn.setAttribute("aria-pressed", "false"); } });
+  audio.addEventListener("ended", () => { if (riding) { setRide(RUN, true); riding = false; rideBtn.textContent = "Ride it down with the song"; rideBtn.setAttribute("aria-pressed", "false"); } });
   rideBtn.addEventListener("click", () => {
     if (riding) return stopRide();
-    if (reduce.matches) { setRide(+range.value >= RUN ? 0 : RUN, true); return; }
-    riding = true; rideBtn.textContent = "Stop the cabin";
-    let from = +range.value >= RUN ? 0 : +range.value, start = performance.now();
-    const go = now => {
-      if (!riding) return;
-      const t = from + (now - start) / 12000 * RUN;
-      setRide(t, false);
-      if (t < RUN) rideRaf = requestAnimationFrame(go); else { stopRide(); announce.textContent = "Arrival, 840 metres"; }
-    };
-    rideRaf = requestAnimationFrame(go);
+    const t = +range.value >= RUN ? 0 : +range.value;
+    audio.currentTime = t / RUN * 48;
+    riding = true; rideBtn.textContent = "Stop the cabin"; rideBtn.setAttribute("aria-pressed", "true");
+    audio.play().catch(() => stopRide());
   });
   setRide(0, false);
 
@@ -763,6 +892,84 @@ dialog[open]{animation:pop .3s var(--ease)}
   addEventListener("scroll", layout, {passive: true});
   addEventListener("resize", () => { active = -1; layout(); });
   layout();
+
+
+  /* Mask-line headings reveal once */
+  $$(".reveal-line").forEach(l => io.observe(l));
+
+  /* Facts count up when they enter */
+  const counter = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    counter.unobserve(e.target);
+    const el = e.target, to = +el.dataset.count, clock = "clock" in el.dataset, suf = el.dataset.suffix || "";
+    const show = v => el.textContent = clock ? stamp(v) : Math.round(v).toLocaleString("en-US") + suf;
+    if (reduce.matches) return show(to);
+    const t0 = performance.now(), dur = 1400;
+    const step = now => { const k = Math.min(1, (now - t0) / dur), e3 = 1 - Math.pow(1 - k, 3); show(to * e3); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), {threshold: .6});
+  $$("[data-count]").forEach(c => counter.observe(c));
+
+  /* Punch the ticket the first time the single plays */
+  audio.addEventListener("play", () => {
+    const f = $(".f-film");
+    if (!f.classList.contains("punched")) { f.classList.add("punched"); $("[data-valid]").textContent = "Punched. Enjoy the ride."; }
+  });
+
+  /* Snow over the hero: light, paused off screen and for reduced motion */
+  const cv = $(".snow"), cx = cv.getContext("2d"), sky = $(".sky");
+  let flakes = [], snowing = false, snowRaf = 0;
+  function sizeSnow() {
+    const r = sky.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = r.width * dpr; cv.height = r.height * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(r.width * r.height / 9000);
+    flakes = Array.from({length: n}, () => ({x: Math.random() * r.width, y: Math.random() * r.height, r: .6 + Math.random() * 1.8, v: .25 + Math.random() * .7, w: Math.random() * 6.28}));
+  }
+  function snow() {
+    const w = cv.width / (Math.min(2, devicePixelRatio || 1)), h = cv.height / (Math.min(2, devicePixelRatio || 1));
+    cx.clearRect(0, 0, w, h); cx.fillStyle = "rgba(238,241,244,.8)";
+    for (const f of flakes) {
+      f.y += f.v; f.w += .01; f.x += Math.sin(f.w) * .3;
+      if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+      cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fill();
+    }
+    if (snowing) snowRaf = requestAnimationFrame(snow);
+  }
+  if (!reduce.matches) {
+    sizeSnow(); addEventListener("resize", sizeSnow);
+    new IntersectionObserver(([e]) => { snowing = e.isIntersecting; cancelAnimationFrame(snowRaf); if (snowing) snow(); }).observe(sky);
+  }
+
+  /* Through the window: scroll scales the cabin window until the glass fills the screen */
+  const scene = $(".window-scene"), box = $(".window-box"), copy = $(".window-copy"), sv = $("[data-scene-video]");
+  const vis = new IntersectionObserver(([e]) => { if (e.isIntersecting && !reduce.matches) sv.play().catch(() => {}); else sv.pause(); });
+  vis.observe(scene);
+  function windowScene() {
+    if (reduce.matches) return;
+    const r = scene.getBoundingClientRect(), span = r.height - innerHeight;
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const p = Math.min(1, Math.max(0, -r.top / span));
+    const bw = box.offsetWidth, bh = box.offsetHeight;
+    // Final frame: the glass spans the width as a wide screen at the top, leaving a night band for the words
+    const band = Math.max(copy.offsetHeight + 72, innerHeight * .26);
+    const fitH = (innerHeight - band) / bh;
+    const end = innerWidth < innerHeight ? fitH * .9 : Math.min(innerWidth * 1.04 / (bw * .7937), fitH);
+    const k = Math.min(1, p / .75), ease = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    const sc = 1 + (end - 1) * ease, gh = bh * .917 * end;
+    const lift = ((innerHeight - band) / 2 - innerHeight / 2) * ease;
+    box.style.setProperty("--s", sc.toFixed(4));
+    box.style.setProperty("--y", lift.toFixed(1) + "px");
+    const fo = Math.max(0, 1 - Math.max(0, k - .7) / .3);
+    box.style.setProperty("--fo", fo.toFixed(3));
+    box.classList.toggle("through", fo === 0);
+    const co = Math.min(1, Math.max(0, (p - .74) / .16));
+    copy.style.setProperty("--co", co.toFixed(3));
+    $(".window-hint").style.setProperty("--co", Math.min(1, p * 6).toFixed(3));
+    copy.classList.toggle("live", co > .5);
+  }
+  addEventListener("scroll", windowScene, {passive: true});
+  addEventListener("resize", windowScene);
+  windowScene();
 
   /* Respect reduced motion for the looping clip */
   const loop = $(".ticket-media video");
