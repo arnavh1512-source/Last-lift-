@@ -4,7 +4,17 @@ A fictional Halden single and short film for TheMoonDevs creative challenge. Nam
 
 ## Development
 
-Use Node 24, npm ci, then npm run dev. Run npm run build and npm start for production. Run node --test scripts/schedule.test.mjs for the clock and calendar tests. The project uses Next App Router, TypeScript and React. The earlier design writeup is historical.
+Use Node 24, npm ci, then npm run dev. Run npm run build and npm start for production. Run node --test scripts/schedule.test.mjs for the clock and calendar tests. The project uses Next App Router, TypeScript and React. The earlier design writeup and the design notes below describe previous versions of the home page.
+
+## Home page
+
+The home page is built as the last-ride ticket: a folder stack over the alpine photograph, the ride ticket with its stub, a scroll scene through the cabin window, the single with a waveform of the real preview, a ride scrubber that can follow the song, the director's letter, folding credits, the premiere card and a postcard footer.
+
+- Markup: components/Home.tsx. Title, summary, streaming links, credits, the letter and the footer imprint come from content/release.ts.
+- Styles: app/home.css, set in Literata (loaded in app/layout.tsx). The release kit keeps app/globals.css and its own kit.css.
+- Behaviour: lib/homeEffects.ts, run by components/HomeEffects.tsx, which removes its listeners and observers on unmount.
+- Media: public/media/site. Every effect has a reduced-motion version.
+- A self-contained copy of the page lives in standalone/: edit standalone/index.html and run node standalone/build.mjs to write standalone/last-lift.html.
 
 ## Release setup
 

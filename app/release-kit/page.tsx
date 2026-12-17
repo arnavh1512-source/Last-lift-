@@ -1,6 +1,7 @@
 import Link from "next/link";
 import LaunchKit from "@/components/LaunchKit";
 import { release as r } from "@/content/release";
+import "../globals.css";
 import "./kit.css";
 
 export const metadata = {
