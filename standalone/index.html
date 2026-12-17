@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Lift · Halden</title>
+<meta name="description" content="Halden’s new single and its four-minute film follow the last cable car down the mountain on the night the lifts close for winter.">
+<meta name="theme-color" content="#0a1626">
+<style>
+@font-face{font-family:"Literata";font-style:normal;font-weight:400 600;font-display:swap;src:url(media/literata.woff2) format("woff2")}
+@font-face{font-family:"Literata";font-style:italic;font-weight:400 600;font-display:swap;src:url(media/literata-italic.woff2) format("woff2")}
+
+:root{
+  /* Colours taken from the film: night sky, snow paper, cabin glass */
+  --night:#0a1626;
+  --night-2:#13243b;
+  --snow:#eef1f4;
+  --paper:#eef1f4;
+  --paper-2:#dde3ea;
+  --ink:#17130f;
+  --muted:#5b534c;
+  --soft:#b8c4d2;
+  --cabin:#ff8a3d;
+  --cabin-deep:#ff8a3d;
+  --sand:#f2bf8c;
+  --frost:#c4d0dc;
+  --dusk:#4f6f96;
+
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+  --step-small:clamp(.875rem,.85rem + .1vw,.9375rem);
+  --step-body:clamp(1.0625rem,1rem + .3vw,1.25rem);
+  --step-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);
+  --step-head:clamp(2.25rem,1.4rem + 3.4vw,4.25rem);
+  --step-display:clamp(4.5rem,10vw,10rem);
+
+  --edge:clamp(20px,3vw,40px);
+  --gap:clamp(120px,14vw,200px);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-in-out:cubic-bezier(.65,0,.35,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--snow);font:400 var(--step-body)/1.6 var(--serif);font-optical-sizing:auto;font-variant-numeric:lining-nums tabular-nums;overflow-x:clip}
+body.locked{overflow:hidden}
+h1,h2,h3,p,figure,dl,dd,blockquote{margin:0}
+h1,h2,h3{font-weight:500;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--cabin);outline-offset:4px}
+::selection{background:var(--cabin);color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;z-index:20;left:var(--edge);top:12px;padding:12px 16px;background:var(--paper);color:var(--ink);clip-path:inset(50%)}
+.skip:focus{clip-path:none}
+.wrap{padding-inline:var(--edge)}
+
+/* ---------- Buttons: one shape, square, filled ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 28px;font-weight:600;font-size:var(--step-body);text-decoration:none;transition:transform .25s var(--ease),background-color .25s,color .25s}
+.btn svg{flex:none}
+.btn-cabin{background:var(--cabin);color:var(--ink)}
+.btn-cabin:hover{background:#ffa266}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:#2f2721}
+.btn-tone{background:var(--paper-2);color:var(--ink)}
+.btn-tone:hover{background:#ddd3c2}
+.btn:active{transform:scale(.97)}
+.text-link{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;transition:color .2s}
+.text-link:hover{color:var(--cabin)}
+
+/* ---------- Hero: the folder stack ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;background:var(--night);isolation:isolate}
+.sky{position:relative;isolation:isolate;min-height:clamp(520px,66svh,760px);display:flex;flex-direction:column}
+.sky picture{position:absolute;inset:0;z-index:-2}
+.sky img{width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.sky:after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(6,14,26,.42)}
+.js .sky img{animation:settle 2.8s var(--ease) both}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px var(--edge) 0;font-size:var(--step-small)}
+.wordmark{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:var(--step-body);text-decoration:none}
+.wordmark svg{color:var(--cabin)}
+.topbar .text-link{justify-self:end;text-decoration:none;font-size:var(--step-small);padding:12px 0}
+.topbar .text-link:hover{text-decoration:underline}
+.masthead{margin-top:auto;padding:64px var(--edge) clamp(96px,13vh,140px)}
+.masthead h1{font-size:var(--step-display);letter-spacing:-.045em;line-height:.95;font-weight:500}
+.masthead p{max-width:40ch;margin-top:28px;font-size:var(--step-lead);line-height:1.45;color:var(--snow)}
+
+.folders{position:relative;width:min(86vw,1400px);margin:-64px auto 0;flex:1;display:flex;flex-direction:column}
+.folder{--tab-x:6%;position:relative;display:block;height:56px;text-decoration:none;color:var(--ink);background:var(--f);transition:transform .35s var(--ease)}
+.folder + .folder{margin-top:0}
+.tab{position:absolute;left:var(--tab-x);bottom:100%;height:40px;padding:0 34px;display:flex;align-items:center;background:var(--f);font-size:var(--step-body);font-weight:500;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 100%,0 100%);white-space:nowrap}
+a.folder:hover,a.folder:focus-visible{transform:translateY(-10px)}
+a.folder:focus-visible{outline-offset:-4px}
+.f-premiere{--f:var(--cabin-deep);--tab-x:72%}
+.f-letter{--f:var(--dusk);--tab-x:52%;color:var(--snow)}
+.f-ride{--f:var(--frost);--tab-x:32%}
+.f-music{--f:var(--sand);--tab-x:13%}
+.f-premiere{z-index:1}.f-letter{z-index:2}.f-ride{z-index:3}.f-music{z-index:4}.f-film{z-index:5}
+.f-film{--f:var(--paper);--tab-x:0%;height:auto;flex:1;margin-top:40px}
+.f-film .tab{left:0}
+
+/* The open folder is the ticket */
+.ticket{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);padding:32px;color:var(--ink)}
+.ticket-media{position:relative;margin:0;aspect-ratio:1688/720;overflow:hidden;background:var(--night)}
+.ticket-media video,.ticket-media img{width:100%;height:100%;object-fit:cover}
+.ticket-media figcaption{position:absolute;left:0;bottom:0;padding:10px 14px;background:var(--night);color:var(--snow);font-size:var(--step-small)}
+.ticket-body{display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.ticket-body h2{font-size:var(--step-lead)}
+.ticket-actions{display:flex;flex-wrap:wrap;gap:12px}
+.route{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:var(--step-body)}
+.route dt{color:var(--muted)}
+.route dd{font-weight:500}
+.punch{position:relative}
+.punch:before,.punch:after{content:"";position:absolute;top:-16px;width:32px;height:32px;border-radius:50%;background:var(--night)}
+
+/* ---------- Sections general ---------- */
+.section{position:relative;padding-block:var(--gap) clamp(96px,10vw,160px)}
+.reveal-part{transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
+.js .reveal-part{opacity:0;transform:translateY(24px)}
+.js .reveal-part.in{opacity:1;transform:none}
+
+/* ---------- Music: square plate, spare text ---------- */
+.music{background:var(--sand);color:var(--ink);display:grid;grid-template-columns:1fr 1fr;min-height:88svh;padding:0;align-items:stretch}
+.plate{padding:clamp(40px,5vw,72px) 40px;display:flex;align-items:center;justify-content:center}
+.record{position:relative;width:100%;max-width:680px;aspect-ratio:1;margin:0;overflow:hidden}
+.record img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.record:after{content:"";position:absolute;inset:7%;border-radius:50%;border:6px solid var(--paper);pointer-events:none;opacity:.9}
+.record .hole{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--paper);z-index:1}
+.music.playing .record img{animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.music-text{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:clamp(40px,5vw,72px) var(--edge) clamp(40px,5vw,72px) 0}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 28px;font-size:var(--step-body)}
+.tabs button{padding:10px 0;color:var(--muted);transition:color .2s}
+.tabs button[aria-selected="true"]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.tabs button:hover{color:var(--ink)}
+.panel h2{font-size:var(--step-head)}
+.panel p{max-width:34ch;margin-top:32px}
+.panel[hidden]{display:none}
+.stream-list{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:10px;max-width:420px}
+.stream-list li{display:flex;justify-content:space-between;gap:16px;padding:14px 18px;background:var(--paper-2)}
+.stream-list span{color:var(--muted)}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cell{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 24px;font-weight:600;text-align:left;text-decoration:none;transition:transform .25s var(--ease),background-color .25s}
+.cell:active{transform:scale(.98)}
+.cell small{font-weight:400;font-size:var(--step-small)}
+.scrub{margin-top:28px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;font-size:var(--step-small);max-width:520px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--track,#c79a6e)}
+input[type=range]::-moz-range-track{height:6px;background:var(--track,#c79a6e)}
+input[type=range]::-moz-range-progress{height:6px;background:var(--c,var(--ink))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--c,var(--ink));transition:transform .2s var(--ease)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--c,var(--ink))}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
+
+/* ---------- Intro: title, note, facts row ---------- */
+.intro{background:var(--frost);color:var(--ink);padding-block:140px 120px}
+.intro-row{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.intro-row h2{grid-column:1/8;font-size:var(--step-head);font-weight:400}
+.intro-row p{grid-column:9/13;font-size:var(--step-body)}
+.facts{display:flex;justify-content:space-between;gap:32px;margin-top:120px}
+.fact b{display:block;font-weight:400;font-size:var(--step-lead);letter-spacing:-.01em;line-height:1.2}
+.fact span{display:block;margin-top:8px;font-size:var(--step-small);color:var(--muted)}
+.intro-picture{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:72px}
+.intro-picture figure{grid-column:6/13}
+.intro-picture img{width:100%;aspect-ratio:1400/597;object-fit:cover}
+.intro-picture figcaption,.intro-picture p{font-size:var(--step-small);color:var(--muted);margin-top:12px}
+.intro-picture .aside{grid-column:1/5;align-self:end;font-size:var(--step-lead);line-height:1.45;color:var(--ink)}
+
+/* ---------- The ride: live scrubber and tiles with label strips ---------- */
+.ride{background:var(--night);color:var(--snow)}
+.ride-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.ride-head h2{font-size:var(--step-head)}
+.ride-head p{max-width:40ch;color:var(--soft)}
+.viewer{position:relative;margin-top:48px;display:grid;grid-template-columns:minmax(0,3fr) minmax(260px,1fr);gap:clamp(16px,2vw,32px);align-items:stretch}
+.screen{position:relative;margin:0;aspect-ratio:1400/597;overflow:hidden;background:var(--night-2)}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s var(--ease),transform 8s linear}
+.screen img.out{opacity:0}
+.screen.drift img{transform:scale(1.06)}
+.readout{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:28px;background:var(--night-2)}
+.alt{font-size:var(--step-head);line-height:1;letter-spacing:-.04em;font-weight:500;color:var(--cabin)}
+.alt small{font-size:var(--step-small);letter-spacing:0;margin-left:6px;color:var(--snow)}
+.readout h3{font-size:var(--step-lead);font-weight:500;margin-top:16px;color:var(--snow)}
+.readout p{color:var(--soft);font-size:var(--step-small);margin-top:8px}
+.ride-controls{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;margin-top:20px;--c:var(--cabin);--track:#2a3d58}
+.ride-controls output{font-size:var(--step-small);color:var(--soft);min-width:9ch;text-align:right}
+.ride-play{min-height:52px;padding:0 22px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:72px}
+.tile{display:block;text-align:left;width:100%;transition:transform .35s var(--ease)}
+.tile:hover{transform:translateY(-6px)}
+.tile img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.strip{min-height:92px;padding:12px;display:grid;gap:6px;font-size:var(--step-small);line-height:1.35;background:var(--sb);color:var(--st)}
+.strip .row{display:flex;justify-content:space-between;gap:8px}
+.strip .name{font-weight:600}
+.tile:nth-child(5n+1){--sb:var(--paper);--st:var(--ink)}
+.tile:nth-child(5n+2){--sb:var(--dusk);--st:var(--snow)}
+.tile:nth-child(5n+3){--sb:var(--cabin);--st:var(--ink)}
+.tile:nth-child(5n+4){--sb:var(--frost);--st:var(--ink)}
+.tile:nth-child(5n+5){--sb:var(--sand);--st:var(--ink)}
+.tile[aria-pressed="true"] .strip{outline:3px solid var(--snow);outline-offset:-3px}
+
+/* ---------- Letter: scalloped sheet with tear-off ---------- */
+.letter{background:var(--dusk);padding-block:clamp(96px,9vw,140px)}
+.sheet{width:min(640px,100%);margin:0 auto;background:var(--paper);color:var(--ink);padding:60px 60px 84px;
+  --s:16px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--s)),
+  97.5% 100%,95% calc(100% - var(--s)),92.5% 100%,90% calc(100% - var(--s)),87.5% 100%,85% calc(100% - var(--s)),82.5% 100%,80% calc(100% - var(--s)),77.5% 100%,75% calc(100% - var(--s)),72.5% 100%,70% calc(100% - var(--s)),67.5% 100%,65% calc(100% - var(--s)),62.5% 100%,60% calc(100% - var(--s)),57.5% 100%,55% calc(100% - var(--s)),52.5% 100%,50% calc(100% - var(--s)),47.5% 100%,45% calc(100% - var(--s)),42.5% 100%,40% calc(100% - var(--s)),37.5% 100%,35% calc(100% - var(--s)),32.5% 100%,30% calc(100% - var(--s)),27.5% 100%,25% calc(100% - var(--s)),22.5% 100%,20% calc(100% - var(--s)),17.5% 100%,15% calc(100% - var(--s)),12.5% 100%,10% calc(100% - var(--s)),7.5% 100%,5% calc(100% - var(--s)),2.5% 100%,0 calc(100% - var(--s)))}
+.sheet h2{font-size:var(--step-lead);margin-bottom:28px}
+.sheet p{font-size:var(--step-body);line-height:1.6}
+.sheet p + p{margin-top:1.3em}
+.mark{background:#ffd2b0;padding:0 .15em}
+.sign{margin-top:36px}
+.sign em{display:block;font-size:var(--step-lead)}
+.sign span{font-size:var(--step-small);color:var(--muted)}
+.stub{width:min(640px,100%);margin:0 auto;border-top:8px dotted var(--dusk);background:var(--paper);color:var(--ink);min-height:72px;padding:14px 14px 14px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+
+/* ---------- Credits: cards that fold into spines ---------- */
+.credits{background:var(--night)}
+.credits-head h2{font-size:var(--step-head)}
+.deck{display:grid;gap:12px;margin-top:48px}
+.card{--t:var(--night-2);background:var(--t);color:var(--snow);padding:32px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;min-height:300px;overflow:hidden}
+.card:nth-child(3n+2){--t:#1b3150}
+.card:nth-child(3n+3){--t:#243d61}
+.card h3{font-size:var(--step-lead);line-height:1.1}
+.card p{margin-top:12px;color:var(--snow)}
+.card img{width:100%;height:100%;min-height:200px;object-fit:cover}
+.card .card-text{display:flex;flex-direction:column}
+.card .foot{margin-top:auto;padding-top:24px;color:var(--soft);font-size:var(--step-small)}
+.deck-note{margin-top:48px;color:var(--soft)}
+@media (min-width:1000px) and (prefers-reduced-motion:no-preference){
+  .js .credits{padding:0}
+  .js .pin{height:190svh}
+  .js .stage{position:sticky;top:0;height:100svh;padding:120px var(--edge) 0;display:flex;flex-direction:column}
+  .js .deck{position:relative;height:360px;display:flex;gap:0;margin-top:48px;overflow:clip}
+  .js .card{flex:0 0 auto;width:620px;height:360px;min-height:0;margin-right:0;transition:width .7s var(--ease),padding .7s var(--ease),transform .7s var(--ease);cursor:default}
+  .js .card.spine{width:120px;padding-inline:24px;cursor:pointer}
+  .js .card.spine img,.js .card.spine p,.js .card.spine .foot{display:none}
+  .js .card.spine{grid-template-columns:1fr}
+  .js .card.spine h3{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+  .js .card.ahead{transform:translateX(40vw);opacity:0;pointer-events:none}
+  .js .card{grid-template-columns:minmax(0,1fr) 200px}
+}
+
+/* ---------- Premiere: the reply card ---------- */
+.premiere{background:var(--cabin-deep);color:var(--ink);min-height:80svh;padding:140px var(--edge) 0;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;overflow:hidden}
+.premiere .say{grid-column:1/5;align-self:end;padding-bottom:64px;font-size:var(--step-lead);line-height:1.45}
+.premiere .say h2{font-size:var(--step-head);margin-bottom:24px}
+.reply{grid-column:6/13;align-self:end;background:var(--paper);aspect-ratio:7/5;transform:rotate(2deg) translateY(60px);transform-origin:bottom center;padding:48px 48px 108px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;transition:transform .6s var(--ease)}
+.reply:hover{transform:rotate(.5deg) translateY(44px)}
+.reply h3{font-size:var(--step-lead)}
+.reply p{max-width:38ch}
+.reply .btn{width:100%;min-height:56px}
+.reply .when{font-size:var(--step-lead);font-weight:600;color:var(--cabin-deep)}
+
+/* ---------- Footer: the back of the card ---------- */
+.footer{background:var(--night);padding:140px var(--edge) 56px}
+.back{width:min(1200px,100%);margin:0 auto;background:var(--paper);color:var(--ink);padding:72px clamp(28px,5vw,64px) 32px;display:grid;grid-template-columns:1fr 1fr;gap:48px;position:relative;
+}
+.back:before{content:"";position:absolute;left:0;right:0;top:-1px;height:50px;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 50%27%3E%3Ccircle cx=%2750%27 cy=%270%27 r=%2746%27 fill=%27%230a1626%27/%3E%3C/svg%3E") 0 0/calc(100% / 12) 50px repeat-x}
+.back h2{font-size:var(--step-lead)}
+.back .msg p{margin-top:16px;max-width:36ch}
+.addr{display:grid;gap:12px;align-content:start;padding-top:8px}
+.addr a{text-decoration:none;width:max-content}
+.addr a:hover{text-decoration:underline;text-underline-offset:6px}
+.stamp{position:absolute;right:clamp(28px,5vw,64px);top:64px;width:88px;padding:6px;background:var(--paper);outline:2px dotted var(--muted);outline-offset:-2px}
+.stamp img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.imprint{grid-column:1/-1;text-align:center;font-size:var(--step-small);color:var(--muted);margin-top:24px}
+.big-name{margin:72px 0 0;font-size:var(--step-display);line-height:.85;letter-spacing:-.05em;font-weight:500;color:var(--snow);text-align:center;white-space:nowrap}
+
+/* ---------- Trailer dialog ---------- */
+dialog{border:0;padding:0;background:transparent;width:min(1100px,92vw);max-height:92vh;color:var(--snow)}
+dialog::backdrop{background:#050b14e6}
+dialog[open]{animation:pop .3s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.dialog-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:14px}
+.dialog-bar h2{font-size:var(--step-lead)}
+.dialog video{width:100%;background:#000;aspect-ratio:1688/720}
+.close{min-height:48px;padding:0 18px;background:var(--paper);color:var(--ink);font-weight:600}
+.dialog p{margin-top:12px;color:var(--soft);font-size:var(--step-small)}
+
+/* ---------- Load motion ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .js .masthead h1,.js .masthead p,.js .topbar{animation:rise 1s var(--ease) both}
+  .js .masthead p{animation-delay:.12s}
+  .js .topbar{animation-delay:.05s}
+  .js .folder{animation:slide 1s var(--ease) both;animation-delay:calc(.25s + var(--n) * 90ms)}
+  .js .ticket-media video{animation:settle 2.4s var(--ease) both}
+}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes slide{from{opacity:0;transform:translateY(120px)}}
+@keyframes settle{from{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .js .reveal .reveal-part{opacity:1;transform:none}
+}
+
+/* ---------- Tablet & phone compositions ---------- */
+@media (max-width:999px){
+  .ticket{grid-template-columns:1fr}
+  .music{grid-template-columns:1fr}
+  .music-text{padding:0 var(--edge) 56px}
+  .plate{padding:24px var(--edge)}
+  .viewer{grid-template-columns:1fr}
+  .tiles{grid-template-columns:repeat(3,1fr)}
+  .card{grid-template-columns:1fr 160px}
+  .premiere{grid-template-columns:1fr;padding-inline:var(--edge)}
+  .premiere .say{grid-column:1;padding-bottom:24px}
+  .reply{grid-column:1;width:min(90%,620px);justify-self:center;transform:rotate(1deg) translateY(48px);aspect-ratio:auto}
+  .intro-row h2,.intro-row p{grid-column:1/-1}
+  .intro-picture figure,.intro-picture .aside{grid-column:1/-1}
+  .facts{display:grid;grid-template-columns:1fr 1fr;row-gap:32px}
+}
+@media (max-width:640px){
+  .sky{min-height:78svh}
+  .masthead{padding-bottom:104px}
+  .masthead p{margin-top:20px}
+  .topbar .text-link span{display:none}
+  .folders{width:100%;margin-top:64px}
+  .folder{height:48px}
+  .tab{height:32px;padding:0 20px;font-size:var(--step-small)}
+  .f-premiere{--tab-x:62%}.f-letter{--tab-x:40%}.f-ride{--tab-x:20%}
+  .f-film{margin-top:32px}
+  .ticket{padding:20px var(--edge) 32px}
+  .ticket-actions .btn{width:100%}
+  .route{grid-template-columns:auto 1fr;gap:8px 16px}
+  .intro{padding-block:96px 88px}
+  .facts{margin-top:64px}
+  .cells{grid-template-columns:1fr}
+  .cell{min-height:60px}
+  .tabs{gap:20px;font-size:1.0625rem}
+  .tiles{grid-template-columns:repeat(2,1fr);gap:8px}
+  .tile:last-child{grid-column:1/-1}
+  .tile:last-child img{aspect-ratio:16/9}
+  .ride-controls{grid-template-columns:1fr auto;}
+  .ride-controls .ride-play{grid-column:1/-1;width:100%}
+  .sheet{padding:40px 24px 64px}
+  .stub{flex-direction:column;align-items:stretch;padding:20px 24px}
+  .stub .btn{width:100%}
+  .card{grid-template-columns:1fr;padding:24px}
+  .card img{min-height:0;aspect-ratio:16/9}
+  .reply{width:92%;padding:32px 24px 88px}
+  .back{grid-template-columns:1fr;padding-top:64px}
+  .back:before{background-size:calc(100% / 6) 50px}
+  .stamp{width:64px;top:56px;right:24px}
+  .back h2{max-width:8ch}
+  .big-name{font-size:23vw}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero" id="top">
+  <div class="sky">
+  <picture>
+    <source media="(max-width: 640px)" srcset="media/alpine-phone.webp">
+    <img src="media/alpine.webp" width="1600" height="900" alt="A glowing orange cable car above a snowy alpine valley at night" fetchpriority="high">
+  </picture>
+  <div class="topbar">
+    <a class="wordmark" href="#top" aria-label="Halden, back to top">
+      <svg width="34" height="22" viewBox="0 0 49 31" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M1 27 16 6l5 7M10 27 27 2l20 25H20l8-12 5 7"/></svg>Halden
+    </a>
+    <a class="text-link" href="#premiere">Premiere<span>: to be announced</span></a>
+  </div>
+
+  <div class="masthead">
+    <h1>Last Lift</h1>
+    <p>Halden’s new single and its four-minute film follow the last cable car down the mountain on the night the lifts close.</p>
+  </div>
+  </div>
+
+  <nav class="folders" aria-label="Sections">
+    <a class="folder f-premiere" href="#premiere" style="--n:0"><span class="tab">Premiere</span></a>
+    <a class="folder f-letter" href="#letter" style="--n:1"><span class="tab">Director’s letter</span></a>
+    <a class="folder f-ride" href="#ride" style="--n:2"><span class="tab">The ride</span></a>
+    <a class="folder f-music" href="#music" style="--n:3"><span class="tab">The single</span></a>
+    <div class="folder f-film" id="film" style="--n:4">
+      <span class="tab">The film</span>
+      <div class="ticket">
+        <figure class="ticket-media">
+          <video muted loop playsinline autoplay preload="metadata" poster="media/loop-poster.jpg" aria-label="Looping clip from the trailer: the lit cabin leaves the top station over a snowy valley">
+            <source src="media/loop.mp4" type="video/mp4">
+          </video>
+          <figcaption>From the trailer</figcaption>
+        </figure>
+        <div class="ticket-body">
+          <h2>One ride, single journey</h2>
+          <dl class="route">
+            <dt>From</dt><dd>Top station, 2,350 m</dd>
+            <dt>To</dt><dd>The valley, 840 m</dd>
+            <dt>Ride</dt><dd>4 min 10 s, the length of the film</dd>
+            <dt>Last run</dt><dd>Second Sunday of November</dd>
+          </dl>
+          <div class="ticket-actions">
+            <button class="btn btn-cabin" type="button" data-play>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="ico" d="M4 2.8q0-1.4 1.3-.7L18 9.3q1 .7 0 1.4L5.3 18Q4 18.7 4 17.3z"/></svg>
+              <span data-play-label>Play the single</span>
+            </button>
+            <button class="btn btn-ink" type="button" data-trailer aria-haspopup="dialog">Watch trailer · 0:24</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="music reveal" id="music" aria-labelledby="music-title">
+    <div class="plate">
+      <figure class="record reveal-part" style="--i:0">
+        <img src="media/cover.webp" width="1000" height="1000" alt="Cover of Last Lift: a lit cable car crossing snowy ridges at dusk" loading="lazy">
+        <span class="hole" aria-hidden="true"></span>
+      </figure>
+    </div>
+    <div class="music-text">
+      <div class="tabs reveal-part" style="--i:1" role="tablist" aria-label="About the single">
+        <button role="tab" id="t-single" aria-controls="p-single" aria-selected="true">The single</button>
+        <button role="tab" id="t-preview" aria-controls="p-preview" aria-selected="false" tabindex="-1">Preview</button>
+        <button role="tab" id="t-listen" aria-controls="p-listen" aria-selected="false" tabindex="-1">Where to listen</button>
+      </div>
+
+      <div class="reveal-part" style="--i:2">
+        <div class="panel" role="tabpanel" id="p-single" aria-labelledby="t-single">
+          <h2 id="music-title">Last Lift, 3:52</h2>
+          <p>Recorded in a single night in the staff room of the top station, with two microphones and the hum of the cable wheel underneath.</p>
+        </div>
+        <div class="panel" role="tabpanel" id="p-preview" aria-labelledby="t-preview" hidden>
+          <h2>A 48-second preview</h2>
+          <p>The opening of the song, from the first turn of the wheel to the doors closing.</p>
+          <div class="scrub">
+            <span data-elapsed>0:00</span>
+            <input type="range" min="0" max="48" step="0.1" value="0" aria-label="Seek the preview" data-seek>
+            <span>0:48</span>
+          </div>
+        </div>
+        <div class="panel" role="tabpanel" id="p-listen" aria-labelledby="t-listen" hidden>
+          <h2>Out on release day</h2>
+          <ul class="stream-list">
+            <li>Spotify <span>Link on release</span></li>
+            <li>Apple Music <span>Link on release</span></li>
+            <li>YouTube Music <span>Link on release</span></li>
+            <li>Bandcamp <span>Link on release</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cells reveal-part" style="--i:3">
+        <button class="cell btn-ink" type="button" data-play><span data-play-label>Play the single</span> <small>0:48 preview</small></button>
+        <a class="cell btn-tone" href="media/preview.mp3" download="last-lift-preview.mp3">Download preview <small>MP3</small></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro reveal" id="story" aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="intro-row">
+        <h2 id="story-title" class="reveal-part" style="--i:0">One night, one line</h2>
+        <p class="reveal-part" style="--i:1">The song was recorded in a single night at the top station. The film was shot on the same cable a week later, from the operator’s window on the way down.</p>
+      </div>
+      <div class="facts reveal-part" style="--i:2">
+        <div class="fact"><b>To be announced</b><span>Release date</span></div>
+        <div class="fact"><b>3:52</b><span>The single</span></div>
+        <div class="fact"><b>4:10</b><span>The short film</span></div>
+        <div class="fact"><b>2,350 m</b><span>The top station, where it was recorded</span></div>
+      </div>
+      <div class="intro-picture">
+        <p class="aside reveal-part" style="--i:3">Every shot was taken from inside the cabin, by the warm light of its ceiling lamps.</p>
+        <figure class="reveal-part" style="--i:4">
+          <img src="media/window.webp" width="1400" height="597" alt="The view through the cabin's orange window frame: snowy pines and the lit road in the valley" loading="lazy">
+          <figcaption>The operator’s window, halfway down.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="ride section reveal" id="ride" aria-labelledby="ride-title">
+    <div class="wrap">
+      <div class="ride-head">
+        <h2 id="ride-title" class="reveal-part" style="--i:0">Ride the line down</h2>
+        <p class="reveal-part" style="--i:1">Drag the cabin from the top station to the valley. The ride takes as long as the film: four minutes and ten seconds.</p>
+      </div>
+
+      <div class="viewer reveal-part" style="--i:2">
+        <figure class="screen drift" aria-live="off">
+          <img data-a data-frame="departure" src="media/departure.webp" width="1400" height="597" alt="The top station: the last cabin leaves the lamp-lit platform">
+          <img data-b class="out" width="1400" height="597" alt="" aria-hidden="true">
+        </figure>
+        <div class="readout">
+          <div>
+            <p class="sr-only" aria-live="polite" data-announce></p>
+            <div class="alt" aria-hidden="true"><span data-alt>2,350</span><small>m</small></div>
+            <h3 data-place>The top station</h3>
+            <p data-caption>The last cabin leaves the lamp-lit platform.</p>
+          </div>
+          <p>Altitude above sea level, falling 1,510 m along the cable.</p>
+        </div>
+      </div>
+      <div class="ride-controls">
+        <button class="btn btn-cabin ride-play" type="button" data-ride>Ride it down</button>
+        <input type="range" min="0" max="250" step="1" value="0" data-ride-range aria-label="Position on the ride, in seconds" aria-valuetext="0:00, top station, 2,350 metres">
+        <output data-ride-time>0:00 / 4:10</output>
+      </div>
+
+      <div class="tiles" role="group" aria-label="Five frames from the ride">
+        <button class="tile reveal-part" style="--i:3" type="button" data-t="0" aria-pressed="true">
+          <img src="media/departure-tall.webp" width="720" height="1279" alt="" loading="lazy">
+          <span class="strip"><span class="row"><span>2,350 m</span><span>0:00</span></span><span class="name">The top station</span></span>
+        </button>
+        <button class="tile reveal-part" style="--i:4" type="button" data-t="60" aria-pressed="false">
+          <img src="media/halfway-tall.webp" width="720" height="1279" alt="" loading="lazy">
+          <span class="strip"><span class="row"><span>1,988 m</span><span>1:00</span></span><span class="name">Halfway down</span></span>
+        </button>
+        <button class="tile reveal-part" style="--i:5" type="button" data-t="120" aria-pressed="false">
+          <img src="media/snowline-tall.webp" width="720" height="1281" alt="" loading="lazy">
+          <span class="strip"><span class="row"><span>1,625 m</span><span>2:00</span></span><span class="name">The snowline</span></span>
+        </button>
+        <button class="tile reveal-part" style="--i:6" type="button" data-t="190" aria-pressed="false">
+          <img src="media/valley-tall.webp" width="720" height="1279" alt="" loading="lazy">
+          <span class="strip"><span class="row"><span>1,202 m</span><span>3:10</span></span><span class="name">Above the valley</span></span>
+        </button>
+        <button class="tile reveal-part" style="--i:7" type="button" data-t="250" aria-pressed="false">
+          <img src="media/arrival-tall.webp" width="720" height="1279" alt="" loading="lazy">
+          <span class="strip"><span class="row"><span>840 m</span><span>4:10</span></span><span class="name">Arrival</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="letter reveal" id="letter" aria-labelledby="letter-title">
+    <article class="sheet reveal-part" style="--i:0">
+      <h2 id="letter-title">A note from the director</h2>
+      <p>The cable car on our mountain runs until the second Sunday of November. After that the operator rides the last cabin down alone, and the line stays still until spring.</p>
+      <p>Halden asked whether we could film that ride. We had one week and one cabin. We filmed by the warm light of the ceiling lamps.</p>
+      <p>We shot the whole film from inside the car, at the speed it really travels. <span class="mark">Four minutes and ten seconds is how long the ride takes</span>, so that is how long the film is.</p>
+      <p>If you watch it with the song, the last chorus lands as the cabin reaches the valley. We did not plan that. The mountain did.</p>
+      <div class="sign"><em>Teo Lindqvist</em><span>Director</span></div>
+    </article>
+        <div class="stub reveal-part" style="--i:1">
+      <span>Keep this stub for the premiere.</span>
+      <a class="btn btn-ink" href="#premiere">See the premiere</a>
+    </div>
+  </section>
+
+  <section class="credits section" id="credits" aria-labelledby="credits-title">
+    <div class="pin">
+      <div class="stage wrap">
+        <div class="credits-head"><h2 id="credits-title">Who made it</h2></div>
+        <div class="deck" data-deck>
+          <article class="card"><div class="card-text"><h3>Halden</h3><p>Music and vocals. Written in the station’s staff room.</p><span class="foot">The single, 3:52</span></div><img data-frame="departure" src="media/departure.webp" width="1400" height="597" alt="The top station at dusk with one lit lamp" loading="lazy"></article>
+          <article class="card"><div class="card-text"><h3>Mira Sato</h3><p>Production. Two microphones and the hum of the wheel.</p><span class="foot">Recorded at 2,350 m</span></div><img data-frame="halfway" src="media/halfway.webp" width="1400" height="597" alt="The cabin halfway down over a sea of mist" loading="lazy"></article>
+          <article class="card"><div class="card-text"><h3>Teo Lindqvist</h3><p>Direction. Shot in one week, before the line closed.</p><span class="foot">The film, 4:10</span></div><img data-frame="snowline" src="media/snowline.webp" width="1400" height="597" alt="Snowy pines and the cabin at the snowline" loading="lazy"></article>
+          <article class="card"><div class="card-text"><h3>Ana Ruiz</h3><p>Cinematography. Amber light on the cabin glass.</p><span class="foot">Shot from the operator’s window</span></div><img src="media/window.webp" width="1400" height="597" alt="The view through the cabin window" loading="lazy"></article>
+          <article class="card"><div class="card-text"><h3>Kofi Mensah</h3><p>Edit and colour. Cut to the length of one ride.</p><span class="foot">One continuous descent</span></div><img data-frame="valley" src="media/valley.webp" width="1400" height="597" alt="The cabin above the valley's lit chalets" loading="lazy"></article>
+          <article class="card"><div class="card-text"><h3>Jules Arden</h3><p>Mastering. Kept as quiet as the mountain.</p><span class="foot">The last chorus meets the valley</span></div><img data-frame="arrival" src="media/arrival.webp" width="1400" height="597" alt="The cabin hanging above the valley platform" loading="lazy"></article>
+        </div>
+        <p class="deck-note">Six credits for one single and one short film. <a class="text-link" href="#premiere">Go to the premiere</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="premiere reveal" id="premiere" aria-labelledby="premiere-title">
+    <div class="say reveal-part" style="--i:0">
+      <h2 id="premiere-title">The premiere</h2>
+      <p>The film and the single arrive together. The date will be posted here once the line is ready for the season.</p>
+    </div>
+    <div class="reply reveal-part" style="--i:1">
+      <h3>Last Lift, a film by Teo Lindqvist</h3>
+      <p class="when">Date to be announced</p>
+      <p>4 minutes 10 seconds, with the single by Halden. Watch the 24-second trailer while you wait.</p>
+      <button class="btn btn-ink" type="button" data-trailer aria-haspopup="dialog">Watch the trailer</button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="back">
+    <div class="msg">
+      <h2>See you at the top</h2>
+      <p>The line stays still until spring. Until then, the song and the film carry the last ride down.</p>
+    </div>
+    <div class="addr" aria-label="Footer">
+      <a href="#music">The single</a>
+      <a href="#film">The film</a>
+      <a href="#ride">The ride</a>
+      <a href="#credits">Film credits</a>
+    </div>
+    <figure class="stamp" aria-hidden="true"><img src="media/cover.webp" width="1000" height="1000" alt="" loading="lazy"></figure>
+    <p class="imprint">© Halden. A sample release with fictional credits and original demo media. Set in Literata (SIL Open Font Licence).</p>
+  </div>
+  <p class="big-name" aria-hidden="true">Last Lift</p>
+</footer>
+
+<dialog class="dialog" aria-labelledby="dialog-title" data-dialog>
+  <div class="dialog-bar">
+    <h2 id="dialog-title">Last Lift, trailer · 0:24</h2>
+    <button class="close" type="button" data-close>Close</button>
+  </div>
+  <video controls playsinline preload="none" poster="media/trailer-poster.jpg" data-trailer-video>
+    <source src="media/trailer.mp4" type="video/mp4">
+  </video>
+  <p>A 24-second sample with instrumental audio. The cabin leaves the top station and drops toward the lit valley road.</p>
+</dialog>
+
+<audio preload="none" data-audio><source src="media/preview.mp3" type="audio/mpeg"></audio>
+
+<script>
+(() => {
+  const d = document, root = d.documentElement;
+  root.classList.add("js");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const $ = (s, c = d) => c.querySelector(s), $$ = (s, c = d) => [...c.querySelectorAll(s)];
+  // taste-skill-ignore: m:ss clock
+  const stamp = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+
+  /* Reveal sections once as they enter */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), {threshold: 0, rootMargin: "0px 0px -6% 0px"});
+  $$(".reveal-part").forEach(s => io.observe(s));
+
+  /* Audio preview, shared by every play control */
+  const audio = $("[data-audio]"), seek = $("[data-seek]"), elapsed = $("[data-elapsed]"), music = $("#music");
+  const PLAY = "M4 2.8q0-1.4 1.3-.7L18 9.3q1 .7 0 1.4L5.3 18Q4 18.7 4 17.3z", PAUSE = "M4 3h4v14H4zM12 3h4v14h-4z";
+  function paint() {
+    const on = !audio.paused;
+    $$("[data-play-label]").forEach(l => l.textContent = on ? "Pause the single" : "Play the single");
+    $$(".ico").forEach(p => p.setAttribute("d", on ? PAUSE : PLAY));
+    music.classList.toggle("playing", on && !reduce.matches);
+  }
+  function tick() {
+    const t = audio.currentTime || 0;
+    seek.value = t;
+    elapsed.textContent = stamp(t);
+  }
+  ["play", "pause", "ended"].forEach(e => audio.addEventListener(e, paint));
+  audio.addEventListener("timeupdate", tick);
+  $$("[data-play]").forEach(b => b.addEventListener("click", () => {
+    if (audio.paused) audio.play().catch(() => {}); else audio.pause();
+  }));
+  seek.addEventListener("input", () => { audio.currentTime = +seek.value; tick(); });
+
+  /* Tabs, with arrow keys */
+  const tabs = $$("[role=tab]");
+  function select(tab) {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+      d.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => select(t));
+    t.addEventListener("keydown", e => {
+      const k = {ArrowRight: 1, ArrowLeft: -1}[e.key];
+      if (!k) return;
+      const n = tabs[(i + k + tabs.length) % tabs.length]; select(n); n.focus();
+    });
+  });
+
+  /* Trailer dialog */
+  const dialog = $("[data-dialog]"), video = $("[data-trailer-video]");
+  let opener = null;
+  $$("[data-trailer]").forEach(b => b.addEventListener("click", () => {
+    opener = b; audio.pause(); dialog.showModal(); d.body.classList.add("locked");
+    video.play().catch(() => {});
+  }));
+  $("[data-close]").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener("close", () => { video.pause(); d.body.classList.remove("locked"); opener && opener.focus(); });
+
+  /* The ride: one range from 0 to 250 seconds drives frame, altitude and time */
+  const frames = [
+    {t: 0, key: "departure", place: "The top station", caption: "The last cabin leaves the lamp-lit platform."},
+    {t: 60, key: "halfway", place: "Halfway down", caption: "A single orange cabin hangs over a sea of mist."},
+    {t: 120, key: "snowline", place: "The snowline", caption: "Fresh snow catches the light from the cabin windows."},
+    {t: 190, key: "valley", place: "Above the valley", caption: "Street lamps trace a curve between snow-covered roofs."},
+    {t: 250, key: "arrival", place: "Arrival", caption: "The cabin hangs just above the valley platform."}
+  ];
+  const TOP = 2350, VALLEY = 840, RUN = 250;
+  const range = $("[data-ride-range]"), out = $("[data-ride-time]"), altEl = $("[data-alt]");
+  const imgA = $("[data-a]"), imgB = $("[data-b]"), place = $("[data-place]"), caption = $("[data-caption]");
+  const tiles = $$(".tile"), announce = $("[data-announce]"), rideBtn = $("[data-ride]");
+  let current = 0, shownAlt = TOP, altTarget = TOP, altRaf = 0, front = imgA, back = imgB;
+  const fmt = n => Math.round(n).toLocaleString("en-US");
+  const altAt = t => TOP - (TOP - VALLEY) * t / RUN;
+  const srcOf = {};
+  $$("img[data-frame]").forEach(i => srcOf[i.dataset.frame] = i.getAttribute("src"));
+  frames.forEach(f => f.src = srcOf[f.key]);
+
+  function frameAt(t) { let k = 0; frames.forEach((f, i) => { if (t >= f.t - 30) k = i; }); return k; }
+  function spinAlt() {
+    cancelAnimationFrame(altRaf);
+    const step = () => {
+      shownAlt += (altTarget - shownAlt) * .18;
+      if (Math.abs(altTarget - shownAlt) < 1) shownAlt = altTarget;
+      altEl.textContent = fmt(shownAlt);
+      if (shownAlt !== altTarget) altRaf = requestAnimationFrame(step);
+    };
+    if (reduce.matches) { shownAlt = altTarget; altEl.textContent = fmt(shownAlt); } else step();
+  }
+  function setRide(t, speak) {
+    t = Math.max(0, Math.min(RUN, t));
+    range.value = t;
+    altTarget = altAt(t); spinAlt();
+    out.textContent = stamp(t) + " / 4:10";
+    const k = frameAt(t), f = frames[k];
+    range.setAttribute("aria-valuetext", stamp(t) + ", " + f.place + ", " + fmt(altAt(t)) + " metres");
+    if (k !== current) {
+      current = k;
+      back.src = f.src; back.alt = f.place + ": " + f.caption; back.removeAttribute("aria-hidden");
+      front.setAttribute("aria-hidden", "true"); front.alt = "";
+      back.classList.remove("out"); front.classList.add("out");
+      [front, back] = [back, front];
+      place.textContent = f.place; caption.textContent = f.caption;
+      tiles.forEach((b, i) => b.setAttribute("aria-pressed", i === k));
+      if (speak) announce.textContent = f.place + ", " + fmt(altAt(t)) + " metres";
+    }
+  }
+  range.addEventListener("input", () => { stopRide(); setRide(+range.value, false); });
+  range.addEventListener("change", () => { const f = frames[current]; announce.textContent = f.place + ", " + fmt(altAt(+range.value)) + " metres"; });
+  tiles.forEach(b => b.addEventListener("click", () => {
+    stopRide(); setRide(+b.dataset.t, true);
+    $(".viewer").scrollIntoView({behavior: reduce.matches ? "auto" : "smooth", block: "center"});
+  }));
+
+  /* "Ride it down": plays the whole descent in 12 seconds */
+  let rideRaf = 0, riding = false;
+  function stopRide() { riding = false; cancelAnimationFrame(rideRaf); rideBtn.textContent = "Ride it down"; }
+  rideBtn.addEventListener("click", () => {
+    if (riding) return stopRide();
+    if (reduce.matches) { setRide(+range.value >= RUN ? 0 : RUN, true); return; }
+    riding = true; rideBtn.textContent = "Stop the cabin";
+    let from = +range.value >= RUN ? 0 : +range.value, start = performance.now();
+    const go = now => {
+      if (!riding) return;
+      const t = from + (now - start) / 12000 * RUN;
+      setRide(t, false);
+      if (t < RUN) rideRaf = requestAnimationFrame(go); else { stopRide(); announce.textContent = "Arrival, 840 metres"; }
+    };
+    rideRaf = requestAnimationFrame(go);
+  });
+  setRide(0, false);
+
+  /* Credits: cards fold into spines while the stage is pinned */
+  const deck = $("[data-deck]"), cards = $$(".card", deck), pin = $(".pin");
+  const wide = matchMedia("(min-width: 1000px)");
+  let active = -1;
+  function layout() {
+    if (!wide.matches || reduce.matches) { cards.forEach(c => c.classList.remove("spine", "ahead")); active = -1; return; }
+    const r = pin.getBoundingClientRect(), span = r.height - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / span));
+    const a = Math.min(cards.length - 1, Math.floor(p * cards.length));
+    if (a === active) return;
+    active = a;
+    cards.forEach((c, i) => {
+      c.classList.toggle("spine", i < a);
+      c.classList.toggle("ahead", i > a + 1);
+    });
+  }
+  cards.forEach((c, i) => c.addEventListener("click", () => {
+    if (!c.classList.contains("spine")) return;
+    const r = pin.getBoundingClientRect(), span = r.height - innerHeight;
+    scrollTo({top: scrollY + r.top + span * (i + .5) / cards.length, behavior: reduce.matches ? "auto" : "smooth"});
+  }));
+  addEventListener("scroll", layout, {passive: true});
+  addEventListener("resize", () => { active = -1; layout(); });
+  layout();
+
+  /* Respect reduced motion for the looping clip */
+  const loop = $(".ticket-media video");
+  if (reduce.matches) loop.removeAttribute("autoplay"), loop.pause();
+})();
+</script>
+</body>
+</html>
