@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Instrument_Sans } from "next/font/google";
+import { Bodoni_Moda, Instrument_Sans, Literata } from "next/font/google";
 import { release } from "@/content/release";
 import { siteUrl } from "@/lib/site";
-import "./globals.css";
 
-// Display: a high-contrast Didone at its light, hairline optical size. Text: a plain, open sans.
+// Release kit display: a high-contrast Didone at its light, hairline optical size. Text: a plain, open sans.
 const display = Bodoni_Moda({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-display", display: "swap" });
 const text = Instrument_Sans({ subsets: ["latin"], variable: "--font-text", display: "swap" });
+// The home page is set in one face: Literata, a screen serif with optical sizes.
+const literata = Literata({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-literata", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -23,11 +24,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#0b1a33", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0a1626", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable}`}>
+    <html lang="en" className={`${display.variable} ${text.variable} ${literata.variable}`} suppressHydrationWarning>
       <body>
         {children}
       </body>
